@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Category, Product } from '../../types/database';
+import { Category, Product, BusinessType } from '../../types/database';
 import { api } from '../../lib/api';
 import { formatVND, parseVND } from '../../lib/money';
+import { getIndustryConfig } from '../../lib/industry';
 import {
   UtensilsCrossed,
+  Shirt,
   Plus,
   Edit2,
   Eye,
@@ -12,7 +14,13 @@ import {
   Trash2,
 } from 'lucide-react';
 
-export const MenuAdmin: React.FC = () => {
+interface MenuAdminProps {
+  businessType?: BusinessType;
+}
+
+export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
+  const industry = getIndustryConfig(businessType);
+  const MenuIcon = businessType === 'fashion' ? Shirt : UtensilsCrossed;
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [selectedCatId, setSelectedCatId] = useState<string | null>(null);
@@ -108,14 +116,14 @@ export const MenuAdmin: React.FC = () => {
   };
 
   const handleDeleteProduct = async (prod: Product) => {
-    const confirm = window.confirm(`Bạn có chắc chắn muốn xoá món "${prod.name}" không?`);
+    const confirm = window.confirm(`Bạn có chắc chắn muốn xoá ${industry.itemWord} "${prod.name}" không?`);
     if (!confirm) return;
 
     try {
       await api.deleteProduct(prod.id);
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Không thể xoá món');
+      alert(err.message || `Không thể xoá ${industry.itemWord}`);
       loadData();
     }
   };
@@ -129,8 +137,8 @@ export const MenuAdmin: React.FC = () => {
       {/* Header */}
       <div className="p-4 bg-white border-b border-stone-200 shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <UtensilsCrossed className="w-5 h-5 text-amber-600" />
-          <h2 className="text-lg font-bold text-stone-900">Quản lý thực đơn (Menu)</h2>
+          <MenuIcon className="w-5 h-5 text-amber-600" />
+          <h2 className="text-lg font-bold text-stone-900">{industry.menuTitle}</h2>
         </div>
 
         <button
@@ -139,7 +147,7 @@ export const MenuAdmin: React.FC = () => {
           className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
         >
           <Plus className="w-4 h-4" />
-          <span>Thêm món mới</span>
+          <span>{industry.addItemLabel}</span>
         </button>
       </div>
 
@@ -149,7 +157,7 @@ export const MenuAdmin: React.FC = () => {
           <div className="flex items-center justify-between">
             <h3 className="font-bold text-stone-900 text-xs uppercase tracking-wider flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-amber-600" />
-              <span>Danh mục món</span>
+              <span>{industry.categoryLabel}</span>
             </h3>
             <button
               type="button"
@@ -206,10 +214,10 @@ export const MenuAdmin: React.FC = () => {
         <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wider">
-              Danh sách món ({filteredProducts.length})
+              Danh sách {industry.itemWord} ({filteredProducts.length})
             </h3>
             <span className="text-xs text-stone-400">
-              *Món đã ẩn sẽ không hiển thị trên màn hình bán hàng
+              *{industry.itemWordCap} đã ẩn sẽ không hiển thị trên màn hình bán hàng
             </span>
           </div>
 
@@ -218,7 +226,7 @@ export const MenuAdmin: React.FC = () => {
               <thead>
                 <tr className="border-b border-stone-200 text-stone-400 font-semibold text-xs">
                   <th className="py-2 text-left">Thứ tự</th>
-                  <th className="py-2 text-left">Tên món</th>
+                  <th className="py-2 text-left">{industry.itemNameLabel}</th>
                   <th className="py-2 text-left">Danh mục</th>
                   <th className="py-2 text-right">Giá bán</th>
                   <th className="py-2 text-center">Trạng thái</th>
@@ -364,17 +372,17 @@ export const MenuAdmin: React.FC = () => {
             className="relative bg-white rounded-3xl p-5 max-w-md w-full space-y-4 z-50 shadow-2xl"
           >
             <h4 className="font-bold text-stone-900 text-base">
-              {editingProduct.id ? 'Sửa thông tin món' : 'Thêm món mới'}
+              {editingProduct.id ? `Sửa thông tin ${industry.itemWord}` : industry.addItemLabel}
             </h4>
 
             <div>
               <label className="block text-xs font-bold text-stone-600 uppercase mb-1">
-                Tên món *
+                {industry.itemNameLabel} *
               </label>
               <input
                 type="text"
                 required
-                placeholder="Ví dụ: Cà phê muối"
+                placeholder={industry.itemNamePlaceholder}
                 value={editingProduct.name || ''}
                 onChange={(e) =>
                   setEditingProduct({ ...editingProduct, name: e.target.value })

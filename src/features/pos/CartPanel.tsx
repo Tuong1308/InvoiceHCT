@@ -1,16 +1,20 @@
 import React, { useState } from 'react';
+import { BusinessType } from '../../types/database';
 import { useCartStore } from '../../stores/cart';
 import { formatVND } from '../../lib/money';
+import { getIndustryConfig } from '../../lib/industry';
 import { Trash2, Plus, Minus, ShoppingBag, AlertCircle } from 'lucide-react';
 
 interface CartPanelProps {
   onCheckout: () => void;
+  businessType?: BusinessType;
 }
 
-export const CartPanel: React.FC<CartPanelProps> = ({ onCheckout }) => {
+export const CartPanel: React.FC<CartPanelProps> = ({ onCheckout, businessType }) => {
   const { items, addItem, removeItem, deleteItem, clearCart, getTotalAmount, getTotalCount } =
     useCartStore();
   const [showConfirmClear, setShowConfirmClear] = useState(false);
+  const industry = getIndustryConfig(businessType);
 
   const total = getTotalAmount();
   const totalCount = getTotalCount();
@@ -26,7 +30,7 @@ export const CartPanel: React.FC<CartPanelProps> = ({ onCheckout }) => {
         </div>
         {totalCount > 0 && (
           <span className="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">
-            {totalCount} món
+            {totalCount} {industry.itemWord}
           </span>
         )}
       </div>
@@ -37,7 +41,9 @@ export const CartPanel: React.FC<CartPanelProps> = ({ onCheckout }) => {
           <div className="h-full flex flex-col items-center justify-center text-stone-400 p-6 text-center">
             <ShoppingBag className="w-12 h-12 stroke-[1.2] text-stone-300 mb-2" />
             <p className="font-medium text-stone-600">Đơn hàng trống</p>
-            <p className="text-xs text-stone-400 mt-1">Chọn món ở danh sách bên trái để thêm vào đơn</p>
+            <p className="text-xs text-stone-400 mt-1">
+              Chọn {industry.itemWord} ở danh sách bên trái để thêm vào đơn
+            </p>
           </div>
         ) : (
           items.map(({ product, qty }) => (
@@ -53,14 +59,14 @@ export const CartPanel: React.FC<CartPanelProps> = ({ onCheckout }) => {
                   type="button"
                   onClick={() => deleteItem(product.id)}
                   className="text-stone-400 hover:text-red-500 p-1 -mr-1 -mt-1 transition-colors"
-                  title="Xoá món"
+                  title={`Xoá ${industry.itemWord}`}
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
 
               <div className="flex items-center justify-between text-xs text-stone-500">
-                <span>{formatVND(product.price)} / món</span>
+                <span>{formatVND(product.price)} / {industry.itemWord}</span>
                 <span className="font-bold text-amber-900 text-sm">
                   {formatVND(product.price * qty)}
                 </span>

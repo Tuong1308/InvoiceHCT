@@ -12,7 +12,10 @@ import {
   Save,
   CheckCircle2,
   Database,
+  Coffee,
+  Shirt,
 } from 'lucide-react';
+import { getIndustryConfig } from '../../lib/industry';
 
 interface ShopSettingsPageProps {
   onSettingsSaved?: (newSettings: ShopSettings) => void;
@@ -94,13 +97,45 @@ export const ShopSettingsPage: React.FC<ShopSettingsPageProps> = ({ onSettingsSa
           <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-4">
             <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wider flex items-center gap-2">
               <Store className="w-4 h-4 text-amber-600" />
-              <span>Thông tin tiệm (In trên hoá đơn)</span>
+              <span>{getIndustryConfig(settings.business_type).shopInfoTitle}</span>
             </h3>
 
             <div className="space-y-3">
               <div>
+                <label className="block text-xs font-bold text-stone-600 uppercase mb-1.5">
+                  Loại hình kinh doanh
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSettings({ ...settings, business_type: 'beverage' })}
+                    className={`p-3 rounded-xl border-2 text-left flex items-center gap-2.5 transition-all cursor-pointer ${
+                      (settings.business_type || 'beverage') === 'beverage'
+                        ? 'border-amber-600 bg-amber-50 text-amber-900 font-bold'
+                        : 'border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100'
+                    }`}
+                  >
+                    <Coffee className="w-4 h-4 shrink-0" />
+                    <span className="text-xs sm:text-sm">Tiệm Nước & Bánh</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSettings({ ...settings, business_type: 'fashion' })}
+                    className={`p-3 rounded-xl border-2 text-left flex items-center gap-2.5 transition-all cursor-pointer ${
+                      settings.business_type === 'fashion'
+                        ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold'
+                        : 'border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100'
+                    }`}
+                  >
+                    <Shirt className="w-4 h-4 shrink-0" />
+                    <span className="text-xs sm:text-sm">Quần Áo / Thời Trang</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
                 <label className="block text-xs font-bold text-stone-600 uppercase mb-1">
-                  Tên tiệm *
+                  Tên cửa hàng *
                 </label>
                 <input
                   type="text"

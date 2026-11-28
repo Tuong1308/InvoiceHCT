@@ -8,6 +8,7 @@ import {
   formatVietnamDate,
 } from '../../lib/date';
 import { removeVietnameseTones } from '../../lib/search';
+import { getIndustryConfig } from '../../lib/industry';
 import { BillDetailModal } from '../bills/BillDetailModal';
 import {
   TrendingUp,
@@ -19,6 +20,7 @@ import {
   Search,
   ChevronRight,
   Coffee,
+  Shirt,
   Save,
   ArrowUpRight,
   ArrowDownRight,
@@ -44,6 +46,8 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
   onNavigateToSummary,
   onOpenDrawer,
 }) => {
+  const industry = getIndustryConfig(settings.business_type);
+  const ItemIcon = settings.business_type === 'fashion' ? Shirt : Coffee;
   const todayStr = getVietnamBusinessDate();
 
   // Period Selection
@@ -509,14 +513,14 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
             <div className="flex items-center justify-between text-slate-500 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider">Giá trị TB / Đơn (AOV)</span>
               <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
-                <Coffee className="w-5 h-5" />
+                <ItemIcon className="w-5 h-5" />
               </div>
             </div>
             <div className="text-2xl font-black text-slate-900 tracking-tight">
               {formatVND(aov)}
             </div>
             <div className="mt-2.5 flex items-center justify-between text-xs text-slate-500">
-              <span>{topProducts.length} món khác nhau</span>
+              <span>{topProducts.length} {industry.itemWord} khác nhau</span>
               <span className="font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md text-[11px]">
                 {validBills.length > 0
                   ? `~${Math.round(
@@ -524,8 +528,8 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                         (sum, b) => sum + b.items.reduce((s, i) => s + i.qty, 0),
                         0
                       ) / validBills.length
-                    )} món/đơn`
-                  : '0 món'}
+                    )} ${industry.itemWord}/đơn`
+                  : `0 ${industry.itemWord}`}
               </span>
             </div>
           </div>
@@ -736,7 +740,7 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                       <tr className="border-b border-slate-100 text-slate-400 text-xs font-semibold">
                         <th className="pb-2.5 font-bold">Mã đơn</th>
                         <th className="pb-2.5">Thời gian</th>
-                        <th className="pb-2.5">Chi tiết món</th>
+                        <th className="pb-2.5">Chi tiết {industry.itemWord}</th>
                         <th className="pb-2.5 text-center">Thanh toán</th>
                         <th className="pb-2.5 text-right">Tổng tiền</th>
                         <th className="pb-2.5 text-center">Trạng thái</th>
@@ -765,7 +769,7 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                             <td className="py-3 max-w-[200px] truncate text-slate-700">
                               <span className="font-medium">{itemsSummary}</span>
                               <span className="text-[11px] text-slate-400 block">
-                                ({itemCount} món)
+                                ({itemCount} {industry.itemWord})
                               </span>
                             </td>
                             <td className="py-3 text-center">
@@ -831,14 +835,14 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
             <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-black text-slate-900 text-sm flex items-center gap-1.5">
-                  <Coffee className="w-4 h-4 text-amber-600" />
-                  <span>Món bán chạy nhất</span>
+                  <ItemIcon className="w-4 h-4 text-amber-600" />
+                  <span>{industry.topItemsTitle}</span>
                 </h3>
-                <span className="text-xs text-slate-400 font-semibold">{topProducts.length} món</span>
+                <span className="text-xs text-slate-400 font-semibold">{topProducts.length} {industry.itemWord}</span>
               </div>
 
               {topProducts.length === 0 ? (
-                <p className="text-xs text-slate-400 text-center py-6">Chưa có dữ liệu món bán</p>
+                <p className="text-xs text-slate-400 text-center py-6">Chưa có dữ liệu bán hàng</p>
               ) : (
                 <div className="space-y-3">
                   {topProducts.slice(0, 5).map((item, idx) => {
@@ -864,7 +868,7 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                           </div>
                           <div className="text-right shrink-0">
                             <strong className="text-slate-900">{item.qty}</strong>{' '}
-                            <span className="text-slate-400 text-[11px]">ly</span>
+                            <span className="text-slate-400 text-[11px]">{industry.unitLabel}</span>
                           </div>
                         </div>
 

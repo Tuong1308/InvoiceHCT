@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
+import { BusinessType } from '../../types/database';
 import { useCartStore } from '../../stores/cart';
 import { formatVND } from '../../lib/money';
+import { getIndustryConfig } from '../../lib/industry';
 import { X, Trash2, Plus, Minus, AlertCircle } from 'lucide-react';
 
 interface CartSheetProps {
   isOpen: boolean;
   onClose: () => void;
   onCheckout: () => void;
+  businessType?: BusinessType;
 }
 
-export const CartSheet: React.FC<CartSheetProps> = ({ isOpen, onClose, onCheckout }) => {
+export const CartSheet: React.FC<CartSheetProps> = ({ isOpen, onClose, onCheckout, businessType }) => {
   const { items, addItem, removeItem, deleteItem, clearCart, getTotalAmount, getTotalCount } =
     useCartStore();
   const [showConfirmClear, setShowConfirmClear] = useState(false);
+  const industry = getIndustryConfig(businessType);
 
   if (!isOpen) return null;
 
@@ -37,7 +41,7 @@ export const CartSheet: React.FC<CartSheetProps> = ({ isOpen, onClose, onCheckou
           <div className="flex items-center gap-2">
             <h3 className="font-bold text-stone-900 text-lg">Đơn hiện tại</h3>
             <span className="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
-              {totalCount} món
+              {totalCount} {industry.itemWord}
             </span>
           </div>
           <button

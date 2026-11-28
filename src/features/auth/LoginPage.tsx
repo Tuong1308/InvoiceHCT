@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
-import { Coffee, Lock, Mail, Loader2, AlertCircle } from 'lucide-react';
+import { Store, Lock, Mail, Loader2, AlertCircle } from 'lucide-react';
 
 interface LoginPageProps {
   onLoginSuccess: () => void;
 }
 
 export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
-  const [email, setEmail] = useState<string>('tiemhct@pos.vn');
-  const [password, setPassword] = useState<string>('tiemhct123');
+  const [email, setEmail] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -42,28 +42,29 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
         {/* Banner */}
         <div className="bg-amber-600 p-8 text-center text-white relative">
           <div className="w-16 h-16 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner">
-            <Coffee className="w-8 h-8 text-white" />
+            <Store className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-2xl font-black tracking-tight">TIỆM NƯỚC & BÁNH</h1>
-          <p className="text-xs text-amber-100 mt-1">Hệ thống Quản lý Bán hàng tại quầy (POS)</p>
+          <h1 className="text-2xl font-black tracking-tight">HỆ THỐNG BÁN HÀNG POS</h1>
+          <p className="text-xs text-amber-100 mt-1">Quản lý bán hàng tại quầy (F&B & Thời trang)</p>
         </div>
 
         {/* Login Form */}
         <form onSubmit={handleLogin} className="p-6 space-y-4">
           <div className="text-center pb-2">
             <h2 className="text-base font-bold text-stone-900">Đăng nhập ca làm việc</h2>
-            <p className="text-xs text-stone-400 mt-0.5">Sử dụng tài khoản chung của tiệm</p>
+            <p className="text-xs text-stone-400 mt-0.5">Đăng nhập bằng tài khoản cửa hàng của bạn</p>
           </div>
 
           <div>
             <label className="block text-xs font-bold text-stone-600 uppercase mb-1">
-              Email tiệm
+              Email cửa hàng
             </label>
             <div className="relative">
               <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
                 required
+                placeholder="vd: tiemhct@pos.vn hoặc shopquanao@pos.vn"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-amber-500 font-medium"

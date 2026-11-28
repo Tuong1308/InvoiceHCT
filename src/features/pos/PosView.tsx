@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Category, Product, ShopSettings, BillWithItems } from '../../types/database';
 import { api } from '../../lib/api';
 import { matchesVietnameseSearch } from '../../lib/search';
+import { getIndustryConfig } from '../../lib/industry';
 import { CategorySidebar } from './CategorySidebar';
 import { ProductGrid } from './ProductGrid';
 import { CartPanel } from './CartPanel';
@@ -17,6 +18,7 @@ interface PosViewProps {
 }
 
 export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) => {
+  const industry = getIndustryConfig(shopSettings.business_type);
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -100,7 +102,7 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
           <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
-            placeholder="Tìm món (không dấu, vd: ca phe muoi)..."
+            placeholder={industry.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-9 pr-9 py-2 sm:py-2.5 bg-stone-100 border border-stone-200 rounded-2xl text-xs sm:text-sm font-medium focus:outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all text-stone-900"
@@ -140,17 +142,25 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
 
         {/* Center: Products Grid */}
         <main className="flex-1 overflow-y-auto pb-20 lg:pb-4">
-          <ProductGrid products={displayedProducts} isLoading={isLoading} />
+          <ProductGrid
+            products={displayedProducts}
+            isLoading={isLoading}
+            businessType={shopSettings.business_type}
+          />
         </main>
 
         {/* Right Column: Desktop Cart Panel (>= 1024px) */}
-        <CartPanel onCheckout={() => setIsCheckoutOpen(true)} />
+        <CartPanel
+          onCheckout={() => setIsCheckoutOpen(true)}
+          businessType={shopSettings.business_type}
+        />
       </div>
 
       {/* Mobile Sticky Bottom Bar (< 1024px) */}
       <CartBar
         onOpenSheet={() => setIsCartSheetOpen(true)}
         onCheckout={() => setIsCheckoutOpen(true)}
+        businessType={shopSettings.business_type}
       />
 
       {/* Mobile Bottom Sheet (< 1024px) */}
@@ -158,6 +168,7 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
         isOpen={isCartSheetOpen}
         onClose={() => setIsCartSheetOpen(false)}
         onCheckout={() => setIsCheckoutOpen(true)}
+        businessType={shopSettings.business_type}
       />
 
       {/* Checkout Dialog Modal */}

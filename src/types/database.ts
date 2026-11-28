@@ -2,9 +2,11 @@ export type PaymentMethod = 'cash' | 'transfer';
 export type BillStatus = 'paid' | 'void';
 export type CashEntryType = 'in' | 'out';
 export type CashEntryStatus = 'active' | 'void';
+export type BusinessType = 'beverage' | 'fashion';
 
 export interface Category {
   id: string;
+  user_id?: string;
   name: string;
   sort: number;
   active: boolean;
@@ -12,6 +14,7 @@ export interface Category {
 
 export interface Product {
   id: string;
+  user_id?: string;
   category_id: string;
   name: string;
   price: number; // Integer in VND
@@ -21,6 +24,7 @@ export interface Product {
 
 export interface Bill {
   id: string; // UUID from client
+  user_id?: string;
   code: string; // e.g. 141126-005
   created_at: string;
   business_date: string; // YYYY-MM-DD
@@ -49,6 +53,7 @@ export interface BillWithItems extends Bill {
 
 export interface CashEntry {
   id: string;
+  user_id?: string;
   created_at: string;
   business_date: string;
   type: CashEntryType;
@@ -59,6 +64,7 @@ export interface CashEntry {
 }
 
 export interface DayNote {
+  user_id?: string;
   business_date: string;
   counted_cash: number | null;
   note: string | null;
@@ -66,7 +72,9 @@ export interface DayNote {
 }
 
 export interface ShopSettings {
-  id: number;
+  id?: number;
+  user_id?: string;
+  business_type?: BusinessType;
   shop_name: string;
   address: string;
   phone: string;
@@ -89,4 +97,3 @@ export interface CreateBillPayload {
   cash_received?: number | null;
   items: CreateBillItemInput[];
 }
-

@@ -3,6 +3,7 @@ import { BillWithItems, CashEntry, ShopSettings } from '../../types/database';
 import { api } from '../../lib/api';
 import { formatVND } from '../../lib/money';
 import { getVietnamBusinessDate, formatVietnamTime } from '../../lib/date';
+import { getIndustryConfig } from '../../lib/industry';
 import { BillDetailModal } from '../bills/BillDetailModal';
 import {
   TrendingUp,
@@ -14,6 +15,7 @@ import {
   Clock,
   ChevronRight,
   Coffee,
+  Shirt,
 } from 'lucide-react';
 
 interface TodayDashboardProps {
@@ -21,6 +23,8 @@ interface TodayDashboardProps {
 }
 
 export const TodayDashboard: React.FC<TodayDashboardProps> = ({ settings }) => {
+  const industry = getIndustryConfig(settings.business_type);
+  const ItemIcon = settings.business_type === 'fashion' ? Shirt : Coffee;
   const today = getVietnamBusinessDate();
   const [bills, setBills] = useState<BillWithItems[]>([]);
   const [cashEntries, setCashEntries] = useState<CashEntry[]>([]);
@@ -184,25 +188,25 @@ export const TodayDashboard: React.FC<TodayDashboardProps> = ({ settings }) => {
           <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm flex flex-col">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Coffee className="w-4 h-4 text-amber-600" />
+                <ItemIcon className="w-4 h-4 text-amber-600" />
                 <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wider">
-                  Món bán được hôm nay
+                  {industry.itemsSoldTitle} hôm nay
                 </h3>
               </div>
-              <span className="text-xs text-stone-400 font-semibold">{topItems.length} món</span>
+              <span className="text-xs text-stone-400 font-semibold">{topItems.length} {industry.itemWord}</span>
             </div>
 
             {topItems.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center p-8 text-stone-400 text-center">
-                <Coffee className="w-10 h-10 stroke-1 text-stone-300 mb-2" />
-                <p className="text-sm font-medium text-stone-500">Chưa bán được món nào hôm nay</p>
+                <ItemIcon className="w-10 h-10 stroke-1 text-stone-300 mb-2" />
+                <p className="text-sm font-medium text-stone-500">Chưa bán được {industry.itemWord} nào hôm nay</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="border-b border-stone-100 text-stone-400 text-xs font-semibold">
-                      <th className="pb-2">Tên món</th>
+                      <th className="pb-2">{industry.itemNameLabel}</th>
                       <th className="pb-2 text-center">SL</th>
                       <th className="pb-2 text-right">Doanh số</th>
                     </tr>

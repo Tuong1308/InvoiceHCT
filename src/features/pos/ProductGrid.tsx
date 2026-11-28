@@ -1,16 +1,20 @@
 import React from 'react';
-import { Product } from '../../types/database';
+import { Product, BusinessType } from '../../types/database';
 import { ProductCard } from './ProductCard';
 import { useCartStore } from '../../stores/cart';
-import { Coffee } from 'lucide-react';
+import { getIndustryConfig } from '../../lib/industry';
+import { Coffee, Shirt } from 'lucide-react';
 
 interface ProductGridProps {
   products: Product[];
   isLoading?: boolean;
+  businessType?: BusinessType;
 }
 
-export const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading }) => {
+export const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading, businessType }) => {
   const { addItem, removeItem, getItemQty } = useCartStore();
+  const industry = getIndustryConfig(businessType);
+  const EmptyIcon = businessType === 'fashion' ? Shirt : Coffee;
 
   if (isLoading) {
     return (
@@ -25,9 +29,9 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading })
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center p-12 text-stone-400 text-center">
-        <Coffee className="w-12 h-12 stroke-[1.5] text-stone-300 mb-3" />
-        <p className="font-medium text-stone-600">Không có món nào khớp</p>
-        <p className="text-xs text-stone-400 mt-1">Thử tìm kiếm với từ khóa khác hoặc đổi loại món</p>
+        <EmptyIcon className="w-12 h-12 stroke-[1.5] text-stone-300 mb-3" />
+        <p className="font-medium text-stone-600">{industry.emptyItemsText}</p>
+        <p className="text-xs text-stone-400 mt-1">Thử tìm kiếm với từ khóa khác hoặc đổi danh mục</p>
       </div>
     );
   }

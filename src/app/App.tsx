@@ -11,6 +11,9 @@ import { DaySummary } from '../features/reports/DaySummary';
 import { MenuAdmin } from '../features/menu-admin/MenuAdmin';
 import { ShopSettingsPage } from '../features/settings/ShopSettingsPage';
 import { LoginPage } from '../features/auth/LoginPage';
+import { ShopOnboarding } from '../features/auth/ShopOnboarding';
+import { getIndustryConfig } from '../lib/industry';
+import { useCartStore } from '../stores/cart';
 import {
   ShoppingBag,
   TrendingUp,
@@ -23,6 +26,7 @@ import {
   LogOut,
   X,
   Coffee,
+  Shirt,
 } from 'lucide-react';
 
 type Screen =
@@ -38,11 +42,13 @@ type Screen =
 export const App: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [isCheckingAuth, setIsCheckingAuth] = useState<boolean>(true);
+  const [needsOnboarding, setNeedsOnboarding] = useState<boolean>(false);
   const [activeScreen, setActiveScreen] = useState<Screen>('pos');
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
 
   const [shopSettings, setShopSettings] = useState<ShopSettings>({
     id: 1,
+    business_type: 'beverage',
     shop_name: 'TIỆM NƯỚC & BÁNH HCT',
     address: '123 Đường Số 8, P. Linh Trung, TP. Thủ Đức',
     phone: '0909 123 456',
@@ -54,16 +60,31 @@ export const App: React.FC = () => {
     bill_paper_size: '80mm',
   });
 
+  const loadShopForCurrentUser = async () => {
+    const existing = await api.getSettingsOrNull();
+    if (!existing) {
+      setNeedsOnboarding(true);
+    } else {
+      setShopSettings(existing);
+      setNeedsOnboarding(false);
+    }
+  };
+
   // Check Auth State on mount
   useEffect(() => {
     const checkAuth = async () => {
       try {
+        let loggedIn = false;
         if (isSupabaseConfigured && supabase) {
           const { data } = await supabase.auth.getSession();
-          setIsAuthenticated(Boolean(data.session));
+          loggedIn = Boolean(data.session);
         } else {
           const session = localStorage.getItem('pos_auth_session');
-          setIsAuthenticated(Boolean(session));
+          loggedIn = Boolean(session);
+        }
+        setIsAuthenticated(loggedIn);
+        if (loggedIn) {
+          await loadShopForCurrentUser();
         }
       } catch (e) {
         console.error('Auth verification error:', e);
@@ -72,10 +93,14 @@ export const App: React.FC = () => {
       }
     };
     checkAuth();
-
-    // Fetch Shop Settings
-    api.getSettings().then(setShopSettings);
   }, []);
+
+  const handleLoginSuccess = async () => {
+    useCartStore.getState().clearCart();
+    setIsAuthenticated(true);
+    setActiveScreen('pos');
+    await loadShopForCurrentUser();
+  };
 
   const handleLogout = async () => {
     if (isSupabaseConfigured && supabase) {
@@ -83,7 +108,9 @@ export const App: React.FC = () => {
     } else {
       localStorage.removeItem('pos_auth_session');
     }
+    useCartStore.getState().clearCart();
     setIsAuthenticated(false);
+    setNeedsOnboarding(false);
     setIsDrawerOpen(false);
   };
 
@@ -103,8 +130,24 @@ export const App: React.FC = () => {
   }
 
   if (!isAuthenticated) {
-    return <LoginPage onLoginSuccess={() => setIsAuthenticated(true)} />;
+    return <LoginPage onLoginSuccess={handleLoginSuccess} />;
   }
+
+  if (needsOnboarding) {
+    return (
+      <ShopOnboarding
+        onComplete={(newSettings) => {
+          setShopSettings(newSettings);
+          setNeedsOnboarding(false);
+        }}
+        onLogout={handleLogout}
+      />
+    );
+  }
+
+  const industry = getIndustryConfig(shopSettings.business_type);
+  const BrandIcon = shopSettings.business_type === 'fashion' ? Shirt : Coffee;
+  const MenuAdminIcon = shopSettings.business_type === 'fashion' ? Shirt : UtensilsCrossed;
 
   // Navigation Items
   const navItems = [
@@ -114,7 +157,7 @@ export const App: React.FC = () => {
     { id: 'cash' as Screen, label: '4. Thu chi tiền mặt', icon: Wallet },
     { id: 'bill_history' as Screen, label: '5. Lịch sử bill', icon: Receipt },
     { id: 'day_summary' as Screen, label: '6. Tổng kết ngày', icon: FileText },
-    { id: 'menu_admin' as Screen, label: '7. Quản lý menu', icon: UtensilsCrossed },
+    { id: 'menu_admin' as Screen, label: `7. ${industry.menuNavLabel}`, icon: MenuAdminIcon },
     { id: 'settings' as Screen, label: '8. Cài đặt hệ thống', icon: Settings },
   ];
 
@@ -139,11 +182,11 @@ export const App: React.FC = () => {
           <div className="p-5 border-b border-stone-200 flex items-center justify-between bg-amber-600 text-white">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-white">
-                <Coffee className="w-5 h-5" />
+                <BrandIcon className="w-5 h-5" />
               </div>
               <div className="min-w-0">
                 <h2 className="font-extrabold text-sm truncate">{shopSettings.shop_name}</h2>
-                <span className="text-[11px] text-amber-100">Bán hàng & Quản lý</span>
+                <span className="text-[11px] text-amber-100">{industry.brandSubtitle}</span>
               </div>
             </div>
             <button
@@ -281,9 +324,9 @@ export const App: React.FC = () => {
               >
                 <ShoppingBag className="w-5 h-5" />
               </button>
-              <h2 className="font-bold text-stone-900">Quản lý thực đơn</h2>
+              <h2 className="font-bold text-stone-900">{industry.menuTitle}</h2>
             </header>
-            <MenuAdmin />
+            <MenuAdmin businessType={shopSettings.business_type} />
           </div>
         )}
 

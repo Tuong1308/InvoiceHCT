@@ -8,6 +8,7 @@ import {
   formatVietnamDate,
   formatVietnamDateTime,
 } from '../../lib/date';
+import { getIndustryConfig } from '../../lib/industry';
 import {
   FileText,
   Calendar,
@@ -16,6 +17,7 @@ import {
   Receipt,
   Wallet,
   Coffee,
+  Shirt,
   FileSpreadsheet,
   CalendarRange,
   CalendarDays,
@@ -28,6 +30,8 @@ interface DaySummaryProps {
 }
 
 export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
+  const industry = getIndustryConfig(settings.business_type);
+  const ItemIcon = settings.business_type === 'fashion' ? Shirt : Coffee;
   const todayStr = getVietnamBusinessDate();
 
   // Period Selection Mode
@@ -618,20 +622,20 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
           {/* Section: Items Sold Table */}
           <div className="space-y-2">
             <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wider flex items-center gap-1.5">
-              <Coffee className="w-4 h-4 text-amber-600" />
-              <span>Bảng món bán được ({itemsSold.length})</span>
+              <ItemIcon className="w-4 h-4 text-amber-600" />
+              <span>Bảng {industry.itemsSoldTitle.toLowerCase()} ({itemsSold.length})</span>
             </h3>
 
             {isLoading ? (
               <p className="text-xs text-stone-400">Đang tải dữ liệu...</p>
             ) : itemsSold.length === 0 ? (
-              <p className="text-xs text-stone-400 italic">Không có món nào bán được trong kỳ này</p>
+              <p className="text-xs text-stone-400 italic">Không có {industry.itemWord} nào bán được trong kỳ này</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs sm:text-sm border-collapse">
                   <thead>
                     <tr className="border-b border-stone-200 text-stone-500 text-xs font-semibold">
-                      <th className="py-2 text-left">Tên món</th>
+                      <th className="py-2 text-left">{industry.itemNameLabel}</th>
                       <th className="py-2 text-center">Số lượng</th>
                       <th className="py-2 text-right">Tổng thành tiền</th>
                     </tr>

@@ -1,15 +1,19 @@
 import React from 'react';
+import { BusinessType } from '../../types/database';
 import { useCartStore } from '../../stores/cart';
 import { formatVND } from '../../lib/money';
+import { getIndustryConfig } from '../../lib/industry';
 import { ChevronUp, ShoppingBag } from 'lucide-react';
 
 interface CartBarProps {
   onOpenSheet: () => void;
   onCheckout: () => void;
+  businessType?: BusinessType;
 }
 
-export const CartBar: React.FC<CartBarProps> = ({ onOpenSheet, onCheckout }) => {
+export const CartBar: React.FC<CartBarProps> = ({ onOpenSheet, onCheckout, businessType }) => {
   const { getTotalCount, getTotalAmount } = useCartStore();
+  const industry = getIndustryConfig(businessType);
   const totalCount = getTotalCount();
   const totalAmount = getTotalAmount();
 
@@ -18,7 +22,7 @@ export const CartBar: React.FC<CartBarProps> = ({ onOpenSheet, onCheckout }) => 
       <div className="lg:hidden fixed bottom-0 left-0 right-0 h-14 bg-white/95 backdrop-blur border-t border-stone-200 px-4 flex items-center justify-between text-stone-400 z-20">
         <div className="flex items-center gap-2 text-sm font-medium">
           <ShoppingBag className="w-4 h-4 text-stone-300" />
-          <span>Chưa có món nào được chọn</span>
+          <span>{industry.emptyCartText}</span>
         </div>
         <button
           disabled
@@ -46,7 +50,7 @@ export const CartBar: React.FC<CartBarProps> = ({ onOpenSheet, onCheckout }) => 
 
         <div className="flex flex-col truncate">
           <div className="flex items-center gap-1 text-xs text-stone-300">
-            <span>{totalCount} món</span>
+            <span>{totalCount} {industry.itemWord}</span>
             <ChevronUp className="w-3.5 h-3.5 text-amber-400 animate-bounce" />
           </div>
           <span className="text-base font-extrabold text-amber-400 truncate">

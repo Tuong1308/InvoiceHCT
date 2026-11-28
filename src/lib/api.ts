@@ -9,8 +9,10 @@ import {
   DayNote,
   ShopSettings,
   CreateBillPayload,
+  BusinessType,
 } from '../types/database';
 import { getVietnamBusinessDate, getVietnamBillPrefix } from './date';
+import { FASHION_SAMPLE_CATEGORIES, FASHION_SAMPLE_PRODUCTS } from './industry';
 
 // Initial Mock Seed Data
 const DEFAULT_CATEGORIES: Category[] = [
@@ -55,6 +57,7 @@ const DEFAULT_PRODUCTS: Product[] = [
 
 const DEFAULT_SETTINGS: ShopSettings = {
   id: 1,
+  business_type: 'beverage',
   shop_name: 'TIỆM NƯỚC & BÁNH HCT',
   address: '123 Đường Số 8, P. Linh Trung, TP. Thủ Đức',
   phone: '0909 123 456',
@@ -78,6 +81,30 @@ const STORAGE_KEYS = {
   COUNTERS: 'pos_bill_counters',
 };
 
+function getLocalScope(): string {
+  try {
+    const raw = localStorage.getItem('pos_auth_session');
+    if (!raw) return 'default';
+    const parsed = JSON.parse(raw);
+    const email = (parsed?.email || '').trim().toLowerCase();
+    if (!email || email === 'tiemhct@pos.vn') return 'default';
+    return email.replace(/[^a-z0-9]/g, '_');
+  } catch {
+    return 'default';
+  }
+}
+
+function scopedKey(baseKey: string): string {
+  const scope = getLocalScope();
+  return scope === 'default' ? baseKey : `${baseKey}_${scope}`;
+}
+
+async function getCurrentUserId(): Promise<string | null> {
+  if (!supabase) return null;
+  const { data } = await supabase.auth.getUser();
+  return data.user?.id ?? null;
+}
+
 // Realtime cross-tab channel
 const broadcastChannel = typeof window !== 'undefined' ? new BroadcastChannel('pos_sync_channel') : null;
 
@@ -90,9 +117,10 @@ function notifyRealtime() {
 // Local mock storage helpers
 function getFromStorage<T>(key: string, defaultValue: T): T {
   try {
-    const raw = localStorage.getItem(key);
+    const finalKey = scopedKey(key);
+    const raw = localStorage.getItem(finalKey);
     if (!raw) {
-      localStorage.setItem(key, JSON.stringify(defaultValue));
+      localStorage.setItem(finalKey, JSON.stringify(defaultValue));
       return defaultValue;
     }
     return JSON.parse(raw);
@@ -103,7 +131,7 @@ function getFromStorage<T>(key: string, defaultValue: T): T {
 
 function saveToStorage<T>(key: string, value: T): void {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    localStorage.setItem(scopedKey(key), JSON.stringify(value));
     notifyRealtime();
   } catch (e) {
     console.error('Storage write error:', e);
@@ -571,7 +599,12 @@ export const api = {
     };
 
     if (isSupabaseConfigured && supabase) {
-      const { data, error } = await supabase.from('day_notes').upsert(payload).select().single();
+      const userId = await getCurrentUserId();
+      const { data, error } = await supabase
+        .from('day_notes')
+        .upsert({ ...payload, ...(userId ? { user_id: userId } : {}) }, { onConflict: 'user_id,business_date' })
+        .select()
+        .single();
       if (error) throw error;
       return data;
     }
@@ -583,20 +616,36 @@ export const api = {
   },
 
   // 7. Shop Settings
-  async getSettings(): Promise<ShopSettings> {
+  async getSettingsOrNull(): Promise<ShopSettings | null> {
     if (isSupabaseConfigured && supabase) {
-      const { data, error } = await supabase.from('shop_settings').select('*').eq('id', 1).single();
-      if (error) return DEFAULT_SETTINGS;
+      const { data, error } = await supabase.from('shop_settings').select('*').maybeSingle();
+      if (error) return null;
       return data;
     }
-    return getFromStorage<ShopSettings>(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS);
+    const raw = localStorage.getItem(scopedKey(STORAGE_KEYS.SETTINGS));
+    if (!raw) {
+      if (getLocalScope() === 'default') return DEFAULT_SETTINGS;
+      return null;
+    }
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  },
+
+  async getSettings(): Promise<ShopSettings> {
+    const existing = await this.getSettingsOrNull();
+    return existing || DEFAULT_SETTINGS;
   },
 
   async updateSettings(settings: Partial<ShopSettings>): Promise<ShopSettings> {
     if (isSupabaseConfigured && supabase) {
+      const userId = await getCurrentUserId();
+      const { id: _ignoreId, ...rest } = settings;
       const { data, error } = await supabase
         .from('shop_settings')
-        .upsert({ ...settings, id: 1 })
+        .upsert({ ...rest, ...(userId ? { user_id: userId } : {}) }, { onConflict: 'user_id' })
         .select()
         .single();
       if (error) throw error;
@@ -604,9 +653,62 @@ export const api = {
     }
 
     const current = getFromStorage<ShopSettings>(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS);
-    const updated = { ...current, ...settings, id: 1 };
+    const updated = { ...current, ...settings };
     saveToStorage(STORAGE_KEYS.SETTINGS, updated);
     return updated;
+  },
+
+  async initializeNewShop(params: {
+    businessType: BusinessType;
+    shopName: string;
+    address: string;
+    phone: string;
+    withSampleData: boolean;
+  }): Promise<ShopSettings> {
+    const savedSettings = await this.updateSettings({
+      business_type: params.businessType,
+      shop_name: params.shopName.trim(),
+      address: params.address.trim() || 'Việt Nam',
+      phone: params.phone.trim() || '0900 000 000',
+      bank_bin: '970436',
+      bank_name: 'Vietcombank',
+      account_no: '0123456789',
+      account_name: 'CHU CUA HANG',
+      footer_text: 'Cảm ơn và hẹn gặp lại quý khách!',
+      bill_paper_size: '80mm',
+    });
+
+    if (params.withSampleData) {
+      if (params.businessType === 'fashion') {
+        for (const cat of FASHION_SAMPLE_CATEGORIES) {
+          const createdCat = await this.saveCategory(cat);
+          const prods = FASHION_SAMPLE_PRODUCTS[cat.name] || [];
+          for (const p of prods) {
+            await this.saveProduct({ ...p, category_id: createdCat.id });
+          }
+        }
+      } else {
+        for (const cat of DEFAULT_CATEGORIES) {
+          const createdCat = await this.saveCategory({ name: cat.name, sort: cat.sort, active: cat.active });
+          const prods = DEFAULT_PRODUCTS.filter((p) => p.category_id === cat.id);
+          for (const p of prods) {
+            await this.saveProduct({
+              category_id: createdCat.id,
+              name: p.name,
+              price: p.price,
+              sort: p.sort,
+              active: p.active,
+            });
+          }
+        }
+      }
+    } else if (!isSupabaseConfigured || !supabase) {
+      // Ensure empty local storage doesn't fallback to DEFAULT_CATEGORIES/DEFAULT_PRODUCTS
+      saveToStorage(STORAGE_KEYS.CATEGORIES, []);
+      saveToStorage(STORAGE_KEYS.PRODUCTS, []);
+    }
+
+    return savedSettings;
   },
 
   // Realtime subscription helper
