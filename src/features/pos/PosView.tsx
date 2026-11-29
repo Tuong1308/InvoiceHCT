@@ -122,12 +122,19 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
           )}
         </div>
 
-        {/* Right: Shop Name */}
-        <div className="hidden sm:block text-right">
-          <h1 className="font-semibold text-ink text-sm truncate max-w-[220px]">
-            {shopSettings.shop_name}
-          </h1>
-          <span className="text-xs text-ink-muted">Bán tại quầy</span>
+        {/* Right: Shop Name & Logo */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div className="hidden sm:block text-right">
+            <h1 className="font-semibold text-ink text-sm truncate max-w-[220px]">
+              {shopSettings.shop_name}
+            </h1>
+            <span className="text-xs text-ink-muted">Bán tại quầy</span>
+          </div>
+          <img
+            src={shopSettings.business_type === 'fashion' ? '/stereotype-logo.jpg' : '/hct-logo.jpg'}
+            alt={shopSettings.shop_name}
+            className="w-9 h-9 rounded-[6px] object-cover border border-line shrink-0"
+          />
         </div>
       </header>
 
