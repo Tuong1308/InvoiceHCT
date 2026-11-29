@@ -12,6 +12,8 @@ import {
   EyeOff,
   Layers,
   Trash2,
+  ImagePlus,
+  X,
 } from 'lucide-react';
 
 interface MenuAdminProps {
@@ -98,12 +100,50 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
       await api.saveProduct({
         ...editingProduct,
         price,
+        image_url: editingProduct.image_url?.trim() || null,
       });
       setEditingProduct(null);
       loadData();
     } catch (err) {
       alert('Lỗi lưu món');
     }
+  };
+
+  const handleImageFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !editingProduct) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSize = 400;
+        let { width, height } = img;
+        if (width > maxSize || height > maxSize) {
+          if (width > height) {
+            height = Math.round((height * maxSize) / width);
+            width = maxSize;
+          } else {
+            width = Math.round((width * maxSize) / height);
+            height = maxSize;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          setEditingProduct((prev) => (prev ? { ...prev, image_url: dataUrl } : prev));
+        }
+      };
+      if (typeof reader.result === 'string') {
+        img.src = reader.result;
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
   };
 
   const handleToggleProductActive = async (prod: Product) => {
@@ -245,12 +285,23 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                     >
                       <td className="py-2.5 font-mono text-ink-muted tabular-nums">{prod.sort}</td>
                       <td className="py-2.5 font-medium text-ink">
-                        {prod.name}
-                        {!prod.active && (
-                          <span className="ml-2 text-xs text-ink-muted font-normal">
-                            (Đang ẩn)
-                          </span>
-                        )}
+                        <div className="flex items-center gap-2.5">
+                          {prod.image_url && (
+                            <img
+                              src={prod.image_url}
+                              alt={prod.name}
+                              className="w-9 h-9 rounded-[6px] object-cover border border-line bg-surface-muted shrink-0"
+                            />
+                          )}
+                          <div>
+                            <span>{prod.name}</span>
+                            {!prod.active && (
+                              <span className="ml-2 text-xs text-ink-muted font-normal">
+                                (Đang ẩn)
+                              </span>
+                            )}
+                          </div>
+                        </div>
                       </td>
                       <td className="py-2.5 text-ink-muted">{cat?.name || '--'}</td>
                       <td className="py-2.5 text-right font-semibold text-ink tabular-nums">
@@ -430,6 +481,60 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                     </option>
                   ))}
                 </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-ink mb-1.5">
+                Ảnh {industry.itemWord} (tùy chọn)
+              </label>
+              <div className="space-y-2">
+                <div className="flex items-center gap-3">
+                  {editingProduct.image_url && (
+                    <div className="relative shrink-0">
+                      <img
+                        src={editingProduct.image_url}
+                        alt="Xem trước"
+                        className="w-16 h-16 rounded-[6px] object-cover border border-line bg-surface-muted"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setEditingProduct({ ...editingProduct, image_url: null })
+                        }
+                        className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-danger text-brand-ink flex items-center justify-center cursor-pointer"
+                        aria-label="Xóa ảnh"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
+
+                  <label className="min-h-[40px] px-3 py-2 rounded-[6px] border border-line-strong bg-surface hover:bg-surface-muted text-xs font-medium text-ink inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-150">
+                    <ImagePlus className="w-4 h-4 text-ink-muted" />
+                    <span>{editingProduct.image_url ? 'Đổi ảnh từ máy' : 'Chọn ảnh từ máy'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageFileChange}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+
+                <input
+                  type="url"
+                  placeholder="Hoặc dán link ảnh (https://...)"
+                  value={
+                    editingProduct.image_url && editingProduct.image_url.startsWith('data:')
+                      ? ''
+                      : editingProduct.image_url || ''
+                  }
+                  onChange={(e) =>
+                    setEditingProduct({ ...editingProduct, image_url: e.target.value })
+                  }
+                  className="w-full min-h-[40px] px-3 py-2 bg-surface border border-line-strong rounded-[6px] text-xs text-ink placeholder:text-ink-muted focus:outline-none focus:border-brand"
+                />
               </div>
             </div>
 

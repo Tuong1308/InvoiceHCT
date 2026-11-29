@@ -244,6 +244,7 @@ export const api = {
       category_id: product.category_id || '',
       name: product.name || 'Món mới',
       price: product.price ?? 0,
+      image_url: product.image_url?.trim() || null,
       sort: product.sort ?? products.length + 1,
       active: product.active ?? true,
     };

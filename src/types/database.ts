@@ -18,6 +18,7 @@ export interface Product {
   category_id: string;
   name: string;
   price: number; // Integer in VND
+  image_url?: string | null;
   sort: number;
   active: boolean;
 }

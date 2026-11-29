@@ -51,6 +51,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       }`}
     >
       <div>
+        {product.image_url && (
+          <img
+            src={product.image_url}
+            alt={product.name}
+            loading="lazy"
+            className="w-full h-24 sm:h-28 object-cover rounded-[6px] mb-2.5 border border-line bg-surface-muted"
+          />
+        )}
         <h4 className="font-medium text-ink text-sm sm:text-base leading-snug line-clamp-2">
           {product.name}
         </h4>
