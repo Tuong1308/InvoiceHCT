@@ -40,7 +40,8 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
       setCategories(cats);
       setProducts(prods);
       if (!selectedCatId && cats.length > 0) {
-        setSelectedCatId(cats[0].id);
+        const firstActive = cats.find((c) => c.active) || cats[0];
+        setSelectedCatId(firstActive.id);
       }
     } catch (err) {
       console.error('Error loading menu admin data:', err);

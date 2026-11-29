@@ -41,8 +41,11 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
         const [cats, prods] = await Promise.all([api.getCategories(), api.getProducts()]);
         setCategories(cats);
         setProducts(prods);
-        if (cats.length > 0 && !selectedCategoryId) {
-          setSelectedCategoryId(cats[0].id);
+        const activeCats = cats.filter((c) => c.active);
+        if (activeCats.length > 0 && (!selectedCategoryId || !activeCats.some((c) => c.id === selectedCategoryId))) {
+          setSelectedCategoryId(activeCats[0].id);
+        } else if (activeCats.length === 0) {
+          setSelectedCategoryId(null);
         }
       } catch (err) {
         console.error('Error loading POS catalog:', err);
