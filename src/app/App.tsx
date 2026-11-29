@@ -26,7 +26,6 @@ import {
   LogOut,
   X,
   Menu,
-  Coffee,
   Shirt,
 } from 'lucide-react';
 
@@ -71,11 +70,18 @@ export const App: React.FC = () => {
     }
   };
 
-  // Sync industry theme attribute to document root
+  // Sync industry theme attribute and favicon to document root
   useEffect(() => {
-    const theme = shopSettings.business_type === 'fashion' ? 'fashion' : 'beverage';
-    document.documentElement.setAttribute('data-industry', theme);
-  }, [shopSettings.business_type]);
+    const isFashionTheme = shopSettings.business_type === 'fashion';
+    document.documentElement.setAttribute('data-industry', isFashionTheme ? 'fashion' : 'beverage');
+    const iconLink = document.querySelector("link[rel='icon']") as HTMLLinkElement | null;
+    if (iconLink) {
+      iconLink.href = isFashionTheme ? '/stereotype-logo.jpg' : '/hct-logo.jpg';
+    }
+    if (shopSettings.shop_name) {
+      document.title = shopSettings.shop_name;
+    }
+  }, [shopSettings.business_type, shopSettings.shop_name]);
 
   // Check Auth State on mount
   useEffect(() => {
@@ -125,9 +131,11 @@ export const App: React.FC = () => {
     return (
       <div className="h-screen w-screen flex items-center justify-center bg-canvas">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-11 h-11 bg-brand rounded-[6px] flex items-center justify-center text-brand-ink">
-            <Coffee className="w-5 h-5" />
-          </div>
+          <img
+            src="/hct-logo.jpg"
+            alt="HCT Logo"
+            className="w-12 h-12 rounded-[6px] object-cover border border-line"
+          />
           <span className="text-xs font-medium text-ink-muted">
             Đang tải dữ liệu...
           </span>
@@ -153,8 +161,8 @@ export const App: React.FC = () => {
   }
 
   const industry = getIndustryConfig(shopSettings.business_type);
-  const BrandIcon = shopSettings.business_type === 'fashion' ? Shirt : Coffee;
-  const MenuAdminIcon = shopSettings.business_type === 'fashion' ? Shirt : UtensilsCrossed;
+  const isFashion = shopSettings.business_type === 'fashion';
+  const MenuAdminIcon = isFashion ? Shirt : UtensilsCrossed;
 
   // Navigation Items
   const navItems = [
@@ -191,9 +199,11 @@ export const App: React.FC = () => {
         <div>
           <div className="px-4 py-3.5 border-b border-line flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-[6px] bg-brand flex items-center justify-center text-brand-ink shrink-0">
-                <BrandIcon className="w-4 h-4" />
-              </div>
+              <img
+                src={isFashion ? '/stereotype-logo.jpg' : '/hct-logo.jpg'}
+                alt={shopSettings.shop_name}
+                className="w-9 h-9 rounded-[6px] object-cover border border-line shrink-0"
+              />
               <div className="min-w-0">
                 <h2 className="font-semibold text-sm text-ink truncate">{shopSettings.shop_name}</h2>
                 <span className="text-xs text-ink-muted block truncate">{industry.brandSubtitle}</span>

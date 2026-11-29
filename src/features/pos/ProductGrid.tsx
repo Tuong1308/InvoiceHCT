@@ -3,7 +3,6 @@ import { Product, BusinessType } from '../../types/database';
 import { ProductCard } from './ProductCard';
 import { useCartStore } from '../../stores/cart';
 import { getIndustryConfig } from '../../lib/industry';
-import { Coffee, Shirt } from 'lucide-react';
 
 interface ProductGridProps {
   products: Product[];
@@ -14,7 +13,7 @@ interface ProductGridProps {
 export const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading, businessType }) => {
   const { addItem, removeItem, getItemQty } = useCartStore();
   const industry = getIndustryConfig(businessType);
-  const EmptyIcon = businessType === 'fashion' ? Shirt : Coffee;
+  const isFashion = businessType === 'fashion';
 
   if (isLoading) {
     return (
@@ -29,7 +28,11 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading, b
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center p-12 text-ink-muted text-center">
-        <EmptyIcon className="w-10 h-10 stroke-[1.5] text-line-strong mb-3" />
+        <img
+          src={isFashion ? '/stereotype-logo.jpg' : '/hct-logo.jpg'}
+          alt={isFashion ? 'Stereotype' : 'HCT'}
+          className="w-12 h-12 rounded-[6px] object-cover border border-line mb-3 opacity-85"
+        />
         <p className="font-medium text-sm text-ink">{industry.emptyItemsText}</p>
         <p className="text-xs text-ink-muted mt-1">Thử tìm kiếm với từ khóa khác hoặc đổi danh mục</p>
       </div>
