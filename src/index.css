@@ -28,17 +28,17 @@
   }
 
   [data-industry="fashion"] {
-    --color-canvas: #F8F7F5;
+    --color-canvas: #FFFFFF;
     --color-surface: #FFFFFF;
-    --color-surface-muted: #F1F0EC;
+    --color-surface-muted: #F5F5F5;
     --color-ink: #1C1917;
     --color-ink-muted: #57534E;
-    --color-line: #E5E4E0;
-    --color-line-strong: #D1D0CA;
+    --color-line: #E5E5E5;
+    --color-line-strong: #D4D4D4;
 
-    --color-brand: #3730A3;
-    --color-brand-hover: #312E81;
-    --color-brand-soft: #EEF2FF;
+    --color-brand: #B91C1C;
+    --color-brand-hover: #991B1B;
+    --color-brand-soft: #FEF2F2;
     --color-brand-ink: #FFFFFF;
   }
 

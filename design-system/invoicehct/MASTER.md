@@ -13,15 +13,15 @@ Sử dụng một họ trung tính ấm (`stone`) kết hợp CSS Variables tron
 
 | Token | Beverage (`:root`) | Fashion (`[data-industry="fashion"]`) | Mục đích & Contrast |
 |---|---|---|---|
-| `canvas` | `#FAF7F2` | `#F8F7F5` | Nền tổng thể ấm, dịu mắt khi nhìn cả ngày |
+| `canvas` | `#FAF7F2` | `#FFFFFF` | Nền tổng thể |
 | `surface` | `#FFFFFF` | `#FFFFFF` | Nền panel, bảng, thẻ món, modal |
-| `surface-muted` | `#F3EFE8` | `#F1F0EC` | Nền ô lọc, hàng zebra, vùng phụ |
+| `surface-muted` | `#F3EFE8` | `#F5F5F5` | Nền ô lọc, hàng zebra, vùng phụ |
 | `ink` | `#1C1917` | `#1C1917` | Chữ chính (contrast > 16:1 trên surface) |
 | `ink-muted` | `#57534E` | `#57534E` | Chữ phụ, label (contrast ~7.1:1 trên surface) |
-| `line` | `#E7E5E4` | `#E5E4E0` | Đường kẻ phân cách, viền mảnh 1px |
-| `brand` | `#9F512C` | `#3730A3` | Nút Thanh toán, Thêm món, tổng tiền, trạng thái chọn (contrast ≥ 6.0:1 với trắng) |
-| `brand-hover` | `#7C3D1E` | `#312E81` | Hover nút chính |
-| `brand-soft` | `#FBF3EC` | `#EEF2FF` | Nền nhấn nhẹ cho mục đang chọn |
+| `line` | `#E7E5E4` | `#E5E5E5` | Đường kẻ phân cách, viền mảnh 1px |
+| `brand` | `#9F512C` | `#B91C1C` | Nút Thanh toán, Thêm món, tổng tiền, trạng thái chọn (contrast ≥ 6.0:1 với trắng) |
+| `brand-hover` | `#7C3D1E` | `#991B1B` | Hover nút chính |
+| `brand-soft` | `#FBF3EC` | `#FEF2F2` | Nền nhấn nhẹ cho mục đang chọn |
 | `brand-ink` | `#FFFFFF` | `#FFFFFF` | Chữ trên nền `brand` |
 | `success` | `#15803D` | `#15803D` | Trạng thái hợp lệ, tiền mặt khớp, thu |
 | `warning` | `#B45309` | `#B45309` | Cảnh báo nhẹ, chế độ local |
