@@ -105,6 +105,18 @@ export const BillPrint = forwardRef<HTMLDivElement, BillPrintProps>(({ bill, set
 
       {/* Totals */}
       <div className="space-y-1 text-[13px]">
+        {(bill.discount_percent ?? 0) > 0 && (
+          <>
+            <div className="flex justify-between text-[12px] text-stone-600">
+              <span>Tạm tính:</span>
+              <span>{formatVND(bill.subtotal ?? bill.total + (bill.discount_amount || 0))}</span>
+            </div>
+            <div className="flex justify-between text-[12px] text-stone-600">
+              <span>Giảm giá ({bill.discount_percent}%):</span>
+              <span>-{formatVND(bill.discount_amount || 0)}</span>
+            </div>
+          </>
+        )}
         <div className="flex justify-between font-bold text-sm">
           <span>TỔNG CỘNG:</span>
           <span className="text-base">{formatVND(bill.total)}</span>

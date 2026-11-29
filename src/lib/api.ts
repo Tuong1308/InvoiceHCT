@@ -291,13 +291,19 @@ export const api = {
 
   // 3. Create Bill (atomic, idempotent, sequential DDMMYY-NNN)
   async createBill(payload: CreateBillPayload): Promise<{ bill: Bill; items: BillItem[] }> {
+    const discountPercent = payload.discount_percent ?? 0;
+
     if (isSupabaseConfigured && supabase) {
-      const { data, error } = await supabase.rpc('create_bill', {
+      const rpcParams: Record<string, any> = {
         p_id: payload.id,
         p_payment_method: payload.payment_method,
         p_cash_received: payload.cash_received ?? null,
         p_items: payload.items,
-      });
+      };
+      if (discountPercent > 0) {
+        rpcParams.p_discount_percent = discountPercent;
+      }
+      const { data, error } = await supabase.rpc('create_bill', rpcParams);
       if (error) throw error;
       return { bill: data.bill, items: data.items };
     }
@@ -322,7 +328,7 @@ export const api = {
 
     const code = `${prefix}-${String(currentSeq).padStart(3, '0')}`;
 
-    let total = 0;
+    let subtotal = 0;
     const newItems: BillItem[] = [];
 
     for (const itemInput of payload.items) {
@@ -331,7 +337,7 @@ export const api = {
         throw new Error(`Món không tồn tại: ${itemInput.product_id}`);
       }
       const lineTotal = prod.price * itemInput.qty;
-      total += lineTotal;
+      subtotal += lineTotal;
       newItems.push({
         id: crypto.randomUUID(),
         bill_id: payload.id,
@@ -342,6 +348,9 @@ export const api = {
         line_total: lineTotal,
       });
     }
+
+    const discountAmount = Math.round((subtotal * discountPercent) / 100);
+    const total = Math.max(0, subtotal - discountAmount);
 
     let changeAmount: number | null = null;
     if (payload.payment_method === 'cash' && payload.cash_received != null) {
@@ -356,6 +365,9 @@ export const api = {
       code,
       created_at: new Date().toISOString(),
       business_date: businessDate,
+      subtotal,
+      discount_percent: discountPercent,
+      discount_amount: discountAmount,
       total,
       payment_method: payload.payment_method,
       cash_received: payload.cash_received ?? null,

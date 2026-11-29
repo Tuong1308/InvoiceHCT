@@ -5,7 +5,7 @@ import { api } from '../../lib/api';
 import { formatVND, parseVND, calculateChange } from '../../lib/money';
 import { buildVietQRString } from '../../lib/vietqr';
 import { ShopSettings, PaymentMethod, BillWithItems } from '../../types/database';
-import { X, Banknote, QrCode, Printer, Check, AlertCircle, Loader2 } from 'lucide-react';
+import { X, Banknote, QrCode, Printer, Check, AlertCircle, Loader2, Percent } from 'lucide-react';
 
 interface CheckoutDialogProps {
   isOpen: boolean;
@@ -21,13 +21,17 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
   onSuccess,
 }) => {
   const { items, getTotalAmount, clearCart } = useCartStore();
-  const total = getTotalAmount();
+  const subtotal = getTotalAmount();
 
   const [method, setMethod] = useState<PaymentMethod>('cash');
+  const [discountPercent, setDiscountPercent] = useState<number>(0);
   const [cashReceivedStr, setCashReceivedStr] = useState<string>('');
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const discountAmount = Math.round((subtotal * discountPercent) / 100);
+  const total = Math.max(0, subtotal - discountAmount);
 
   // Client-generated unique UUID for idempotent bill creation
   const [billId, setBillId] = useState<string>(() => crypto.randomUUID());
@@ -36,6 +40,7 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
   useEffect(() => {
     if (isOpen) {
       setMethod('cash');
+      setDiscountPercent(0);
       setCashReceivedStr('');
       setErrorMessage(null);
       setIsSubmitting(false);
@@ -101,6 +106,7 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
         id: billId,
         payment_method: method,
         cash_received: cashReceived,
+        discount_percent: discountPercent,
         items: items.map((i) => ({
           product_id: i.product.id,
           qty: i.qty,
@@ -150,8 +156,18 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
         </div>
 
         {/* Total Banner */}
-        <div className="bg-amber-50 border-b border-amber-200 px-6 py-4 flex items-baseline justify-between">
-          <span className="text-amber-900 font-semibold text-sm">Số tiền cần thanh toán</span>
+        <div className="bg-amber-50 border-b border-amber-200 px-6 py-4 flex items-center justify-between">
+          <div>
+            <span className="text-amber-900 font-semibold text-sm block">Số tiền cần thanh toán</span>
+            {discountPercent > 0 && (
+              <span className="text-xs text-stone-500 block mt-0.5">
+                Gốc: <span className="line-through">{formatVND(subtotal)}</span> ·{' '}
+                <span className="text-emerald-700 font-bold">
+                  Giảm {discountPercent}% (-{formatVND(discountAmount)})
+                </span>
+              </span>
+            )}
+          </div>
           <span className="text-3xl font-black text-amber-700 tracking-tight">
             {formatVND(total)}
           </span>
@@ -194,6 +210,35 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
               <QrCode className="w-5 h-5" />
               <span>Chuyển khoản</span>
             </button>
+          </div>
+
+          {/* Discount Selector */}
+          <div>
+            <label className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5 flex items-center gap-1.5">
+              <Percent className="w-3.5 h-3.5 text-amber-600" />
+              <span>Giảm giá</span>
+            </label>
+            <div className="grid grid-cols-6 gap-1.5">
+              {[0, 10, 20, 30, 40, 50].map((pct) => (
+                <button
+                  key={pct}
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() => {
+                    setDiscountPercent(pct);
+                    setCashReceivedStr('');
+                    setErrorMessage(null);
+                  }}
+                  className={`py-2 px-1 rounded-xl font-bold text-xs border transition-all cursor-pointer ${
+                    discountPercent === pct
+                      ? 'bg-amber-600 border-amber-600 text-white shadow-sm'
+                      : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'
+                  }`}
+                >
+                  {pct === 0 ? 'Không' : `-${pct}%`}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Cash Mode View */}

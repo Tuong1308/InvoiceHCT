@@ -28,6 +28,9 @@ export interface Bill {
   code: string; // e.g. 141126-005
   created_at: string;
   business_date: string; // YYYY-MM-DD
+  subtotal?: number;
+  discount_percent?: number;
+  discount_amount?: number;
   total: number;
   payment_method: PaymentMethod;
   cash_received: number | null;
@@ -95,5 +98,6 @@ export interface CreateBillPayload {
   id: string;
   payment_method: PaymentMethod;
   cash_received?: number | null;
+  discount_percent?: number;
   items: CreateBillItemInput[];
 }
