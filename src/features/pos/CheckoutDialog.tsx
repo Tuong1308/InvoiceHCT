@@ -5,13 +5,14 @@ import { api } from '../../lib/api';
 import { formatVND, parseVND, calculateChange } from '../../lib/money';
 import { buildVietQRString } from '../../lib/vietqr';
 import { removeVietnameseTones } from '../../lib/search';
-import { ShopSettings, PaymentMethod, BillWithItems } from '../../types/database';
+import { ShopSettings, PaymentMethod, BillWithItems, Category } from '../../types/database';
 import { X, Banknote, QrCode, Printer, Check, AlertCircle, Loader2, Percent } from 'lucide-react';
 
 interface CheckoutDialogProps {
   isOpen: boolean;
   onClose: () => void;
   shopSettings: ShopSettings;
+  categories?: Category[];
   onSuccess: (bill: BillWithItems, shouldPrint: boolean) => void;
 }
 
@@ -19,6 +20,7 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
   isOpen,
   onClose,
   shopSettings,
+  categories = [],
   onSuccess,
 }) => {
   const { items, getTotalAmount, clearCart } = useCartStore();
@@ -26,8 +28,13 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
 
   const isFashion = shopSettings.business_type === 'fashion';
 
-  const getAvailableSizes = (productName: string): ('S' | 'M' | 'L')[] => {
-    const normalized = removeVietnameseTones(productName).toLowerCase();
+  const getItemSearchText = (productName: string, categoryId: string): string => {
+    const catName = categories.find((c) => c.id === categoryId)?.name || '';
+    return removeVietnameseTones(`${catName} ${productName}`).toLowerCase();
+  };
+
+  const getAvailableSizes = (productName: string, categoryId: string): ('S' | 'M' | 'L')[] => {
+    const normalized = getItemSearchText(productName, categoryId);
     if (
       normalized.includes('ao so mi') ||
       normalized.includes('ao thun') ||
@@ -36,6 +43,16 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
       return ['S', 'M'];
     }
     return ['S', 'M', 'L'];
+  };
+
+  const getFashionAutoDiscount = (productName: string, categoryId: string): number => {
+    const normalized = getItemSearchText(productName, categoryId);
+    if (normalized.includes('denim')) return 25;
+    if (normalized.includes('khaki')) return 20;
+    if (normalized.includes('ban ngan') || normalized.includes('short')) return 15;
+    if (normalized.includes('ban dai') || normalized.includes('twill')) return 10;
+    if (normalized.includes('so mi') || normalized.includes('ao thun')) return 20;
+    return 0;
   };
 
   const [method, setMethod] = useState<PaymentMethod>('cash');
@@ -56,15 +73,21 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
   useEffect(() => {
     if (isOpen) {
       setMethod('cash');
-      setDiscountPercent(0);
       if (isFashion) {
         const defaults: Record<string, string> = {};
+        let autoDiscountTotal = 0;
         for (const item of items) {
           defaults[item.product.id] = 'M';
+          const pct = getFashionAutoDiscount(item.product.name, item.product.category_id);
+          autoDiscountTotal += (item.product.price * item.qty * pct) / 100;
         }
         setSelectedSizes(defaults);
+        const computedPct =
+          subtotal > 0 ? Math.min(100, Math.round((autoDiscountTotal / subtotal) * 100)) : 0;
+        setDiscountPercent(computedPct);
       } else {
         setSelectedSizes({});
+        setDiscountPercent(0);
       }
       setCashReceivedStr('');
       setErrorMessage(null);
@@ -367,7 +390,7 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
               </span>
               <div className="divide-y divide-line border border-line rounded-[6px] bg-surface">
                 {items.map(({ product, qty }) => {
-                  const sizes = getAvailableSizes(product.name);
+                  const sizes = getAvailableSizes(product.name, product.category_id);
                   const currentSize = selectedSizes[product.id] || 'M';
                   return (
                     <div

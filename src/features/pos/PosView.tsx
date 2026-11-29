@@ -187,6 +187,7 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
         shopSettings={shopSettings}
+        categories={categories}
         onSuccess={handleCheckoutSuccess}
       />
 
