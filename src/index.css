@@ -4,17 +4,17 @@
 
 @layer base {
   :root {
-    --color-canvas: #FAF7F2;
+    --color-canvas: #F7F9FB;
     --color-surface: #FFFFFF;
-    --color-surface-muted: #F3EFE8;
+    --color-surface-muted: #EEF3F7;
     --color-ink: #1C1917;
     --color-ink-muted: #57534E;
-    --color-line: #E7E5E4;
-    --color-line-strong: #D6D3D1;
+    --color-line: #E2E8F0;
+    --color-line-strong: #CBD5E1;
 
-    --color-brand: #9F512C;
-    --color-brand-hover: #7C3D1E;
-    --color-brand-soft: #FBF3EC;
+    --color-brand: #3399CC;
+    --color-brand-hover: #2478A3;
+    --color-brand-soft: #EBF6FC;
     --color-brand-ink: #FFFFFF;
 
     --color-success: #15803D;

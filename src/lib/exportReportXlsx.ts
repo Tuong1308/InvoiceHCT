@@ -227,7 +227,7 @@ export async function exportReportXlsx(params: ExportReportXlsxParams): Promise<
     closingNote,
   } = params;
 
-  const brandArgb = settings.business_type === 'fashion' ? 'FFB91C1C' : 'FF9F512C';
+  const brandArgb = settings.business_type === 'fashion' ? 'FFB91C1C' : 'FF3399CC';
 
   const workbook: ExcelJS.Workbook = new ExcelJSClass.Workbook();
   workbook.creator = settings.shop_name || 'POS';
