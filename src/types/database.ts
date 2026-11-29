@@ -92,6 +92,7 @@ export interface ShopSettings {
 export interface CreateBillItemInput {
   product_id: string;
   qty: number;
+  size?: string;
 }
 
 export interface CreateBillPayload {

@@ -4,6 +4,7 @@ import { useCartStore } from '../../stores/cart';
 import { api } from '../../lib/api';
 import { formatVND, parseVND, calculateChange } from '../../lib/money';
 import { buildVietQRString } from '../../lib/vietqr';
+import { removeVietnameseTones } from '../../lib/search';
 import { ShopSettings, PaymentMethod, BillWithItems } from '../../types/database';
 import { X, Banknote, QrCode, Printer, Check, AlertCircle, Loader2, Percent } from 'lucide-react';
 
@@ -23,8 +24,23 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
   const { items, getTotalAmount, clearCart } = useCartStore();
   const subtotal = getTotalAmount();
 
+  const isFashion = shopSettings.business_type === 'fashion';
+
+  const getAvailableSizes = (productName: string): ('S' | 'M' | 'L')[] => {
+    const normalized = removeVietnameseTones(productName).toLowerCase();
+    if (
+      normalized.includes('ao so mi') ||
+      normalized.includes('ao thun') ||
+      normalized.includes('so mi')
+    ) {
+      return ['S', 'M'];
+    }
+    return ['S', 'M', 'L'];
+  };
+
   const [method, setMethod] = useState<PaymentMethod>('cash');
   const [discountPercent, setDiscountPercent] = useState<number>(0);
+  const [selectedSizes, setSelectedSizes] = useState<Record<string, string>>({});
   const [cashReceivedStr, setCashReceivedStr] = useState<string>('');
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -41,6 +57,15 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
     if (isOpen) {
       setMethod('cash');
       setDiscountPercent(0);
+      if (isFashion) {
+        const defaults: Record<string, string> = {};
+        for (const item of items) {
+          defaults[item.product.id] = 'M';
+        }
+        setSelectedSizes(defaults);
+      } else {
+        setSelectedSizes({});
+      }
       setCashReceivedStr('');
       setErrorMessage(null);
       setIsSubmitting(false);
@@ -110,6 +135,7 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
         items: items.map((i) => ({
           product_id: i.product.id,
           qty: i.qty,
+          ...(isFashion ? { size: selectedSizes[i.product.id] || 'M' } : {}),
         })),
       };
 
@@ -330,6 +356,58 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
               <p className="text-xs text-ink-muted text-center">
                 Khách dùng ứng dụng ngân hàng để quét mã VietQR ở trên.
               </p>
+            </div>
+          )}
+
+          {/* Fashion Size Selector */}
+          {isFashion && items.length > 0 && (
+            <div className="pt-2 border-t border-line space-y-2">
+              <span className="text-xs font-medium text-ink-muted block">
+                Chọn size sản phẩm
+              </span>
+              <div className="divide-y divide-line border border-line rounded-[6px] bg-surface">
+                {items.map(({ product, qty }) => {
+                  const sizes = getAvailableSizes(product.name);
+                  const currentSize = selectedSizes[product.id] || 'M';
+                  return (
+                    <div
+                      key={product.id}
+                      className="px-3 py-2 flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <span className="text-xs sm:text-sm font-medium text-ink truncate block">
+                          {qty}× {product.name}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {sizes.map((sz) => {
+                          const isSelected = currentSize === sz;
+                          return (
+                            <button
+                              key={sz}
+                              type="button"
+                              disabled={isSubmitting}
+                              onClick={() =>
+                                setSelectedSizes((prev) => ({
+                                  ...prev,
+                                  [product.id]: sz,
+                                }))
+                              }
+                              className={`min-w-[40px] min-h-[38px] px-2.5 py-1 rounded-[6px] text-xs font-semibold border transition-colors duration-150 cursor-pointer ${
+                                isSelected
+                                  ? 'bg-brand border-brand text-brand-ink'
+                                  : 'bg-surface border-line text-ink hover:bg-surface-muted'
+                              }`}
+                            >
+                              {sz}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
 

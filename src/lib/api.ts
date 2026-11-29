@@ -342,7 +342,7 @@ export const api = {
         id: crypto.randomUUID(),
         bill_id: payload.id,
         product_id: prod.id,
-        name_snapshot: prod.name,
+        name_snapshot: itemInput.size ? `${prod.name} (Size ${itemInput.size})` : prod.name,
         price_snapshot: prod.price,
         qty: itemInput.qty,
         line_total: lineTotal,
