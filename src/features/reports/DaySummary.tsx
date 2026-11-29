@@ -6,9 +6,9 @@ import {
   getVietnamBusinessDate,
   formatVietnamTime,
   formatVietnamDate,
-  formatVietnamDateTime,
 } from '../../lib/date';
 import { getIndustryConfig } from '../../lib/industry';
+import { exportReportXlsx, buildReportFilename } from '../../lib/exportReportXlsx';
 import {
   FileText,
   Calendar,
@@ -190,136 +190,67 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
     }
   };
 
-  // Export to Google Sheets & Excel CSV (Safe, No Formula Errors)
-  const handleExportGoogleSheet = () => {
-    // Escape cell values for CSV: sanitize leading '=', '+', '-', '@'
-    const escapeCsv = (val: string | number | null | undefined): string => {
-      if (val === null || val === undefined) return '""';
-      let str = String(val).replace(/"/g, '""').trim();
-      // If starts with =, +, -, @, prepend ' to prevent Google Sheets from interpreting as a formula
-      if (/^[=+\-@]/.test(str)) {
-        str = "'" + str;
-      }
-      return `"${str}"`;
-    };
+  // Export to Excel (.xlsx)
+  const [isExporting, setIsExporting] = useState<boolean>(false);
 
-    const rows: string[][] = [
-      [escapeCsv(`BÁO CÁO TỔNG KẾT BÁN HÀNG - ${periodLabel.toUpperCase()}`), '""', '""'],
-      [escapeCsv('Tên tiệm:'), escapeCsv(settings.shop_name), '""'],
-      [escapeCsv('Địa chỉ:'), escapeCsv(settings.address), '""'],
-      [escapeCsv('Số điện thoại:'), escapeCsv(settings.phone), '""'],
-      [escapeCsv('Thời gian xuất file:'), escapeCsv(formatVietnamDateTime(new Date().toISOString())), '""'],
-      [],
-      [escapeCsv('--- PHẦN 1: TỔNG QUAN DOANH THU & TIỀN MẶT ---'), '""', '""'],
-      [escapeCsv('Chỉ tiêu'), escapeCsv('Số tiền (VND)'), escapeCsv('Ghi chú')],
-      [escapeCsv('TỔNG DOANH THU'), escapeCsv(totalRevenue), escapeCsv('Bao gồm Tiền mặt và Chuyển khoản')],
-      [escapeCsv('Tiền mặt bán hàng'), escapeCsv(cashSales), escapeCsv('Doanh thu từ đơn thanh toán tiền mặt')],
-      [escapeCsv('Chuyển khoản ngân hàng'), escapeCsv(transferSales), escapeCsv('Doanh thu từ đơn chuyển khoản VietQR')],
-      [escapeCsv('Tổng thu ngoài quỹ'), escapeCsv(totalIn), escapeCsv('Các khoản thu tiền mặt phát sinh')],
-      [escapeCsv('Tổng chi quỹ'), escapeCsv(totalOut), escapeCsv('Các khoản chi tiền mặt (mua đá, phụ phí...)')],
-      [escapeCsv('Tiền mặt ròng (trong két)'), escapeCsv(netCash), escapeCsv('Công thức: Tiền mặt bán hàng + Thu ngoài - Chi')],
-    ];
-
-    if (isSingleDay) {
-      const effectiveCountedCash = countedCash !== null ? countedCash : (lastSavedNote?.counted_cash ?? null);
-      const effectiveDiscrepancy = effectiveCountedCash !== null ? effectiveCountedCash - netCash : null;
+  const handleExportGoogleSheet = async () => {
+    if (isExporting) return;
+    try {
+      setIsExporting(true);
+      const effectiveCountedCash =
+        countedCash !== null ? countedCash : (lastSavedNote?.counted_cash ?? null);
+      const effectiveDiscrepancy =
+        effectiveCountedCash !== null ? effectiveCountedCash - netCash : null;
       const effectiveNote = closingNote.trim() || lastSavedNote?.note || '';
+      const totalDiscount = validBills.reduce((sum, b) => sum + (b.discount_amount ?? 0), 0);
 
-      rows.push(
-        [
-          escapeCsv('Tiền đếm thực tế trong két'),
-          escapeCsv(effectiveCountedCash !== null ? effectiveCountedCash : 'Chưa đếm'),
-          escapeCsv(effectiveCountedCash !== null ? 'Số tiền thực tế kiểm đếm' : 'Chưa nhập số tiền kiểm két')
-        ],
-        [
-          escapeCsv('Chênh lệch kiểm két'),
-          escapeCsv(effectiveDiscrepancy !== null ? effectiveDiscrepancy : '--'),
-          escapeCsv(
-            effectiveDiscrepancy === null
-              ? '--'
-              : effectiveDiscrepancy === 0
-              ? 'Khớp 100%'
-              : effectiveDiscrepancy > 0
-              ? 'Thừa tiền'
-              : 'Thiếu tiền'
-          )
-        ],
-        [escapeCsv('Ghi chú chốt két'), escapeCsv(effectiveNote), '""']
+      const blob = await exportReportXlsx({
+        settings,
+        industry,
+        periodLabel,
+        activeStartDate,
+        activeEndDate,
+        isSingleDay,
+        totalRevenue,
+        cashSales,
+        transferSales,
+        totalDiscount,
+        totalIn,
+        totalOut,
+        netCash,
+        validBillsCount: validBills.length,
+        voidBillsCount: voidBills.length,
+        itemsSold,
+        bills,
+        cashEntries,
+        countedCash: effectiveCountedCash,
+        discrepancy: effectiveDiscrepancy,
+        closingNote: effectiveNote,
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      const filename = buildReportFilename(
+        settings.shop_name,
+        activeStartDate,
+        activeEndDate,
+        isSingleDay
       );
+      link.setAttribute('download', filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      setExportNotice(true);
+      setTimeout(() => setExportNotice(false), 5000);
+    } catch (err) {
+      console.error('Export Excel error:', err);
+      alert('Không thể xuất file Excel. Vui lòng thử lại!');
+    } finally {
+      setIsExporting(false);
     }
-
-    rows.push(
-      [],
-      [escapeCsv('--- PHẦN 2: THỐNG KÊ ĐƠN HÀNG ---'), '""', '""'],
-      [escapeCsv('Chỉ tiêu'), escapeCsv('Số lượng đơn'), '""'],
-      [escapeCsv('Đơn hàng hợp lệ (Đã thanh toán)'), escapeCsv(validBills.length), '""'],
-      [escapeCsv('Đơn hàng đã huỷ'), escapeCsv(voidBills.length), '""'],
-      [],
-      [escapeCsv('--- PHẦN 3: BẢNG MÓN BÁN ĐƯỢC ---'), '""', '""', '""'],
-      [escapeCsv('STT'), escapeCsv('Tên món'), escapeCsv('Số lượng bán'), escapeCsv('Tổng doanh thu món (VND)')],
-      ...itemsSold.map((item, idx) => [
-        escapeCsv(idx + 1),
-        escapeCsv(item.name),
-        escapeCsv(item.qty),
-        escapeCsv(item.total),
-      ]),
-      [],
-      [escapeCsv('--- PHẦN 4: DANH SÁCH CHI TIẾT TẤT CẢ HOÁ ĐƠN ---'), '""', '""', '""', '""', '""', '""', '""'],
-      [
-        escapeCsv('Mã bill'),
-        escapeCsv('Ngày bán'),
-        escapeCsv('Giờ tạo'),
-        escapeCsv('Phương thức'),
-        escapeCsv('Trạng thái'),
-        escapeCsv('Tiền khách đưa (VND)'),
-        escapeCsv('Tiền thối (VND)'),
-        escapeCsv('Tổng tiền (VND)'),
-      ],
-      ...bills.map((b) => [
-        escapeCsv(b.code),
-        escapeCsv(formatVietnamDate(b.business_date)),
-        escapeCsv(formatVietnamTime(b.created_at)),
-        escapeCsv(b.payment_method === 'cash' ? 'Tiền mặt' : 'Chuyển khoản'),
-        escapeCsv(b.status === 'void' ? 'ĐÃ HUỶ' : 'Hợp lệ'),
-        escapeCsv(b.cash_received !== null ? b.cash_received : ''),
-        escapeCsv(b.change_amount !== null ? b.change_amount : ''),
-        escapeCsv(b.total),
-      ]),
-      [],
-      [escapeCsv('--- PHẦN 5: DANH SÁCH THU CHI QUỸ TIỀN MẶT ---'), '""', '""', '""', '""', '""'],
-      [
-        escapeCsv('Loại phiếu'),
-        escapeCsv('Ngày ghi'),
-        escapeCsv('Giờ tạo'),
-        escapeCsv('Nội dung ghi chú'),
-        escapeCsv('Trạng thái'),
-        escapeCsv('Số tiền (VND)'),
-      ],
-      ...cashEntries.map((c) => [
-        escapeCsv(c.type === 'in' ? 'Thu ngoài' : 'Chi tiền'),
-        escapeCsv(formatVietnamDate(c.business_date)),
-        escapeCsv(formatVietnamTime(c.created_at)),
-        escapeCsv(c.note),
-        escapeCsv(c.status === 'void' ? 'ĐÃ HUỶ' : 'Hợp lệ'),
-        escapeCsv(c.type === 'in' ? c.amount : -c.amount),
-      ])
-    );
-
-    // UTF-8 BOM so Excel & Google Sheets display Vietnamese correctly without #ERROR!
-    const csvContent = '\uFEFF' + rows.map((r) => r.join(',')).join('\r\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    const sanitizedFilename = `Tong_Ket_${activeStartDate}_den_${activeEndDate}.csv`;
-    link.setAttribute('download', sanitizedFilename);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-
-    setExportNotice(true);
-    setTimeout(() => setExportNotice(false), 5000);
   };
 
   return (
@@ -338,12 +269,13 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
           {/* Export Button */}
           <button
             type="button"
+            disabled={isExporting}
             onClick={handleExportGoogleSheet}
-            className="min-h-[44px] px-4 py-2 bg-brand hover:bg-brand-hover text-brand-ink rounded-[6px] text-xs font-semibold flex items-center gap-2 transition-colors duration-150 cursor-pointer shrink-0"
-            title="Tải file mở trực tiếp trên Google Sheets và Microsoft Excel"
+            className="min-h-[44px] px-4 py-2 bg-brand hover:bg-brand-hover text-brand-ink rounded-[6px] text-xs font-semibold flex items-center gap-2 transition-colors duration-150 cursor-pointer shrink-0 disabled:opacity-50"
+            title="Xuất Excel (.xlsx)"
           >
             <FileSpreadsheet className="w-4 h-4" />
-            <span>Xuất Google Sheets / Excel</span>
+            <span>{isExporting ? 'Đang xuất Excel...' : 'Xuất Excel'}</span>
           </button>
         </div>
 

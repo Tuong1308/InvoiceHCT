@@ -892,7 +892,7 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                     type="button"
                     onClick={onNavigateToSummary}
                     className="min-h-[44px] px-3 py-2 bg-surface hover:bg-surface-muted border border-line text-ink rounded-[6px] text-xs font-medium transition-colors duration-150 cursor-pointer"
-                    title="Mở tổng kết & xuất file Google Sheets"
+                    title="Mở tổng kết & xuất file Excel"
                   >
                     Báo cáo đầy đủ
                   </button>
