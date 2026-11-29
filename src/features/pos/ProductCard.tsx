@@ -36,49 +36,49 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <div
       onClick={handleCardClick}
-      className={`relative flex flex-col justify-between p-3.5 rounded-xl border-2 transition-all duration-150 cursor-pointer select-none active:scale-[0.98] min-h-[105px] sm:min-h-[120px] shadow-sm ${
+      className={`group relative flex flex-col justify-between p-3.5 rounded-lg border transition-colors cursor-pointer select-none min-h-[104px] sm:min-h-[116px] ${
         isInCart
-          ? 'border-amber-600 bg-amber-50/70 shadow-amber-100 ring-2 ring-amber-500/20'
-          : 'border-stone-200 bg-white hover:border-amber-300 hover:shadow-md'
+          ? 'border-zinc-900 bg-white ring-1 ring-zinc-900'
+          : 'border-zinc-200 bg-white hover:border-zinc-400'
       }`}
     >
       <div>
-        <h4 className="font-semibold text-stone-900 text-sm sm:text-base leading-snug line-clamp-2">
+        <h4 className="font-medium text-zinc-900 text-sm sm:text-[15px] leading-snug line-clamp-2">
           {product.name}
         </h4>
-        <p className="mt-1 text-amber-700 font-bold text-sm sm:text-base">
+        <p className="mt-1 text-zinc-700 font-semibold text-sm tabular-nums">
           {formatVND(product.price)}
         </p>
       </div>
 
       {isInCart ? (
         <div
-          className="mt-2 flex items-center justify-between bg-white rounded-lg p-1 border border-amber-300 shadow-sm"
+          className="mt-2.5 flex items-center justify-between bg-zinc-50 rounded-md p-1 border border-zinc-200"
           onClick={(e) => e.stopPropagation()}
         >
           <button
             type="button"
             onClick={handleMinus}
-            className="w-8 h-8 flex items-center justify-center rounded-md bg-stone-100 hover:bg-amber-100 text-stone-700 active:bg-amber-200 transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-700 transition-colors cursor-pointer"
             aria-label="Giảm"
           >
-            <Minus className="w-4 h-4 text-stone-800" />
+            <Minus className="w-3.5 h-3.5" />
           </button>
-          <span className="font-bold text-amber-900 text-base px-2">
+          <span className="font-semibold text-zinc-900 text-sm px-2 tabular-nums">
             {qtyInCart}
           </span>
           <button
             type="button"
             onClick={handlePlus}
-            className="w-8 h-8 flex items-center justify-center rounded-md bg-amber-600 hover:bg-amber-700 text-white active:bg-amber-800 transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded bg-zinc-900 hover:bg-zinc-800 text-white transition-colors cursor-pointer"
             aria-label="Tăng"
           >
-            <Plus className="w-4 h-4 text-white" />
+            <Plus className="w-3.5 h-3.5" />
           </button>
         </div>
       ) : (
-        <div className="mt-2 flex items-center justify-end">
-          <div className="w-7 h-7 rounded-full bg-stone-100 flex items-center justify-center text-stone-400 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+        <div className="mt-2.5 flex items-center justify-end">
+          <div className="w-7 h-7 rounded-md bg-zinc-100 group-hover:bg-zinc-900 group-hover:text-white flex items-center justify-center text-zinc-500 transition-colors">
             <Plus className="w-4 h-4" />
           </div>
         </div>

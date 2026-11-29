@@ -122,29 +122,29 @@ export const CashManagement: React.FC = () => {
     .reduce((sum, e) => sum + e.amount, 0);
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-stone-100 overflow-hidden">
+    <div className="flex-1 flex flex-col h-full bg-[#F6F6F4] overflow-hidden">
       {/* Header */}
-      <div className="p-4 bg-white border-b border-stone-200 shrink-0 flex items-center justify-between">
+      <div className="px-4 sm:px-6 py-3.5 bg-white border-b border-zinc-200 shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Wallet className="w-5 h-5 text-amber-600" />
-          <h2 className="text-lg font-bold text-stone-900">Thu chi tiền mặt</h2>
+          <Wallet className="w-4 h-4 text-zinc-700" />
+          <h2 className="text-base font-semibold text-zinc-900">Thu chi tiền mặt</h2>
         </div>
 
         <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-stone-400" />
+          <Calendar className="w-4 h-4 text-zinc-400" />
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="px-3 py-1.5 bg-stone-50 border border-stone-300 rounded-xl text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="px-3 py-1.5 bg-white border border-zinc-300 rounded-lg text-sm font-medium text-zinc-800 focus:outline-none focus:border-zinc-900"
           />
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 max-w-4xl w-full mx-auto space-y-5">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 max-w-4xl w-full mx-auto space-y-5">
         {/* Entry Creation Form */}
-        <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-4">
-          <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wider">
+        <div className="bg-white rounded-lg p-5 border border-zinc-200 space-y-4">
+          <h3 className="font-semibold text-zinc-900 text-sm">
             Ghi nhận khoản mới
           </h3>
 
@@ -154,34 +154,34 @@ export const CashManagement: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setType('out')}
-                className={`py-3 px-4 rounded-2xl border-2 font-bold text-sm flex items-center justify-center gap-2 transition-all ${
+                className={`py-2.5 px-4 rounded-lg border font-medium text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                   type === 'out'
-                    ? 'border-red-500 bg-red-50 text-red-700 shadow-sm'
-                    : 'border-stone-200 text-stone-600 hover:bg-stone-50'
+                    ? 'border-red-600 bg-red-50 text-red-700'
+                    : 'border-zinc-200 text-zinc-600 hover:bg-zinc-50'
                 }`}
               >
-                <ArrowDownCircle className="w-5 h-5 text-red-600" />
-                <span>Chi tiền (Chi)</span>
+                <ArrowDownCircle className="w-4 h-4 text-red-600" />
+                <span>Chi tiền</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setType('in')}
-                className={`py-3 px-4 rounded-2xl border-2 font-bold text-sm flex items-center justify-center gap-2 transition-all ${
+                className={`py-2.5 px-4 rounded-lg border font-medium text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                   type === 'in'
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-800 shadow-sm'
-                    : 'border-stone-200 text-stone-600 hover:bg-stone-50'
+                    ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
+                    : 'border-zinc-200 text-zinc-600 hover:bg-zinc-50'
                 }`}
               >
-                <ArrowUpCircle className="w-5 h-5 text-emerald-600" />
-                <span>Thu ngoài (Thu)</span>
+                <ArrowUpCircle className="w-4 h-4 text-emerald-600" />
+                <span>Thu ngoài</span>
               </button>
             </div>
 
             {/* Inputs */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-stone-600 uppercase mb-1">
+                <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                   Số tiền (VND) *
                 </label>
                 <input
@@ -194,36 +194,36 @@ export const CashManagement: React.FC = () => {
                     setAmountStr(parsed > 0 ? formatVND(parsed, false) : '');
                     setErrorMsg(null);
                   }}
-                  className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-base font-bold text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-lg text-sm font-semibold text-zinc-900 focus:outline-none focus:border-zinc-900 tabular-nums"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-600 uppercase mb-1">
+                <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                   Ghi chú *
                 </label>
                 <input
                   type="text"
-                  placeholder="Ví dụ: Mua đá lạnh, Mua chanh, Tiền lẻ..."
+                  placeholder="Ví dụ: Mua đá lạnh, Tiền lẻ..."
                   value={note}
                   onChange={(e) => {
                     setNote(e.target.value);
                     setErrorMsg(null);
                   }}
-                  className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-lg text-sm text-zinc-900 focus:outline-none focus:border-zinc-900"
                 />
               </div>
             </div>
 
             {errorMsg && (
-              <div className="p-3 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2 text-red-700 text-xs font-semibold">
+              <div className="p-3 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-red-700 text-xs font-medium">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
             {successMsg && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2 text-emerald-700 text-xs font-semibold">
+              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center gap-2 text-emerald-700 text-xs font-medium">
                 <Check className="w-4 h-4 shrink-0" />
                 <span>{successMsg}</span>
               </div>
@@ -232,7 +232,7 @@ export const CashManagement: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-bold rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm disabled:opacity-40"
+              className="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-40 cursor-pointer"
             >
               {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               <span>Lưu khoản {type === 'out' ? 'Chi' : 'Thu'}</span>
@@ -241,21 +241,21 @@ export const CashManagement: React.FC = () => {
         </div>
 
         {/* Totals Summary */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 block">
+        <div className="grid grid-cols-2 gap-3.5">
+          <div className="p-4 bg-white border border-zinc-200 rounded-lg">
+            <span className="text-xs font-medium text-zinc-500 block">
               Tổng Thu trong ngày
             </span>
-            <span className="text-xl font-black text-emerald-900 mt-1 block">
+            <span className="text-xl font-bold text-emerald-700 mt-1 block tabular-nums">
               +{formatVND(totalIn)}
             </span>
           </div>
 
-          <div className="p-4 bg-red-50 border border-red-200 rounded-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-red-800 block">
+          <div className="p-4 bg-white border border-zinc-200 rounded-lg">
+            <span className="text-xs font-medium text-zinc-500 block">
               Tổng Chi trong ngày
             </span>
-            <span className="text-xl font-black text-red-900 mt-1 block">
+            <span className="text-xl font-bold text-red-600 mt-1 block tabular-nums">
               -{formatVND(totalOut)}
             </span>
           </div>
@@ -263,15 +263,15 @@ export const CashManagement: React.FC = () => {
 
         {/* Entries List */}
         <div className="space-y-2.5">
-          <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wider px-1">
+          <h3 className="font-semibold text-zinc-900 text-sm px-0.5">
             Danh sách thu chi ({entries.length})
           </h3>
 
           {isLoading ? (
-            <div className="h-28 bg-white animate-pulse rounded-2xl border border-stone-200" />
+            <div className="h-28 bg-zinc-200/70 animate-pulse rounded-lg" />
           ) : entries.length === 0 ? (
-            <div className="p-8 bg-white rounded-2xl border border-stone-200 text-center text-stone-400">
-              <p className="font-medium text-stone-600">Chưa có khoản thu chi nào trong ngày này</p>
+            <div className="p-8 bg-white rounded-lg border border-zinc-200 text-center text-zinc-500 text-sm">
+              Chưa có khoản thu chi nào trong ngày này
             </div>
           ) : (
             entries.map((entry) => {
@@ -280,42 +280,42 @@ export const CashManagement: React.FC = () => {
               return (
                 <div
                   key={entry.id}
-                  className={`p-3.5 sm:p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 shadow-sm ${
+                  className={`p-3.5 rounded-lg border flex items-center justify-between gap-3 ${
                     isVoid
-                      ? 'bg-stone-50 border-stone-200 opacity-60'
-                      : 'bg-white border-stone-200'
+                      ? 'bg-zinc-50 border-zinc-200 opacity-60'
+                      : 'bg-white border-zinc-200'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                      className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                         isVoid
-                          ? 'bg-stone-200 text-stone-500'
+                          ? 'bg-zinc-200 text-zinc-500'
                           : isOut
-                          ? 'bg-red-100 text-red-600'
-                          : 'bg-emerald-100 text-emerald-600'
+                          ? 'bg-red-50 text-red-600'
+                          : 'bg-emerald-50 text-emerald-600'
                       }`}
                     >
-                      {isOut ? <ArrowDownCircle className="w-5 h-5" /> : <ArrowUpCircle className="w-5 h-5" />}
+                      {isOut ? <ArrowDownCircle className="w-4 h-4" /> : <ArrowUpCircle className="w-4 h-4" />}
                     </div>
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className={`font-bold text-sm ${isVoid ? 'line-through text-stone-500' : 'text-stone-900'}`}>
+                        <span className={`font-medium text-sm ${isVoid ? 'line-through text-zinc-500' : 'text-zinc-900'}`}>
                           {entry.note}
                         </span>
                         {isVoid && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">
-                            Đã huỷ
+                          <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-red-100 text-red-700">
+                            Đã hủy
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-stone-400 mt-0.5 flex items-center gap-2">
+                      <div className="text-xs text-zinc-500 mt-0.5 flex items-center gap-2 tabular-nums">
                         <span>{formatVietnamTime(entry.created_at)}</span>
                         <span>·</span>
-                        <span className="font-semibold text-stone-600">{isOut ? 'Khoản chi' : 'Khoản thu'}</span>
+                        <span>{isOut ? 'Khoản chi' : 'Khoản thu'}</span>
                         {isVoid && entry.void_reason && (
-                          <span className="text-red-500 italic">({entry.void_reason})</span>
+                          <span className="text-red-500">({entry.void_reason})</span>
                         )}
                       </div>
                     </div>
@@ -323,9 +323,9 @@ export const CashManagement: React.FC = () => {
 
                   <div className="flex items-center gap-3 shrink-0">
                     <span
-                      className={`text-base font-black ${
+                      className={`text-sm sm:text-base font-semibold tabular-nums ${
                         isVoid
-                          ? 'text-stone-400 line-through'
+                          ? 'text-zinc-400 line-through'
                           : isOut
                           ? 'text-red-600'
                           : 'text-emerald-700'
@@ -338,8 +338,8 @@ export const CashManagement: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setVoidingEntry(entry)}
-                        className="p-1.5 text-stone-400 hover:text-red-500 transition-colors"
-                        title="Huỷ khoản này"
+                        className="p-1.5 text-zinc-400 hover:text-red-600 transition-colors cursor-pointer"
+                        title="Hủy khoản này"
                       >
                         <Ban className="w-4 h-4" />
                       </button>
@@ -356,26 +356,26 @@ export const CashManagement: React.FC = () => {
       {voidingEntry && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-zinc-950/40"
             onClick={() => setVoidingEntry(null)}
           />
-          <div className="relative bg-white rounded-3xl p-5 max-w-sm w-full space-y-4 z-50 shadow-2xl">
-            <h4 className="font-bold text-stone-900 text-base">Huỷ khoản thu/chi</h4>
-            <p className="text-xs text-stone-600">
-              Bạn đang huỷ: <b>{voidingEntry.note}</b> ({formatVND(voidingEntry.amount)})
+          <div className="relative bg-white rounded-xl p-5 max-w-sm w-full space-y-4 z-50 shadow-xl border border-zinc-200">
+            <h4 className="font-semibold text-zinc-900 text-base">Hủy khoản thu/chi</h4>
+            <p className="text-xs text-zinc-600">
+              Bạn đang hủy: <b>{voidingEntry.note}</b> ({formatVND(voidingEntry.amount)})
             </p>
             <input
               type="text"
-              placeholder="Nhập lý do huỷ (bắt buộc)..."
+              placeholder="Nhập lý do hủy (bắt buộc)..."
               value={voidReason}
               onChange={(e) => setVoidReason(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
+              className="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-900"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setVoidingEntry(null)}
-                className="px-3 py-1.5 text-xs font-semibold rounded-xl border border-stone-300"
+                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-300 hover:bg-zinc-50 cursor-pointer"
               >
                 Đóng
               </button>
@@ -383,9 +383,9 @@ export const CashManagement: React.FC = () => {
                 type="button"
                 disabled={isVoiding}
                 onClick={handleVoid}
-                className="px-4 py-1.5 text-xs font-bold rounded-xl bg-red-600 text-white"
+                className="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-red-600 hover:bg-red-700 text-white cursor-pointer"
               >
-                {isVoiding ? 'Đang huỷ...' : 'Xác nhận huỷ'}
+                {isVoiding ? 'Đang hủy...' : 'Xác nhận hủy'}
               </button>
             </div>
           </div>

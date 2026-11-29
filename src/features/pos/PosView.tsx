@@ -84,34 +84,34 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-stone-100 overflow-hidden relative">
+    <div className="flex-1 flex flex-col h-full bg-[#F6F6F4] overflow-hidden relative">
       {/* Top POS Header */}
-      <header className="h-14 sm:h-16 bg-white border-b border-stone-200 px-3 sm:px-4 flex items-center justify-between gap-3 shrink-0 select-none z-10">
+      <header className="h-14 bg-white border-b border-zinc-200 px-3 sm:px-4 flex items-center justify-between gap-3 shrink-0 select-none z-10">
         {/* Left: Hamburger Button */}
         <button
           type="button"
           onClick={onOpenDrawer}
-          className="w-10 h-10 flex items-center justify-center rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 active:bg-stone-300 transition-colors shrink-0"
+          className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 transition-colors shrink-0 cursor-pointer"
           aria-label="Menu"
         >
-          <Menu className="w-5 h-5" />
+          <Menu className="w-4 h-4" />
         </button>
 
         {/* Center: Search Box */}
         <div className="flex-1 max-w-md relative">
-          <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder={industry.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-9 py-2 sm:py-2.5 bg-stone-100 border border-stone-200 rounded-2xl text-xs sm:text-sm font-medium focus:outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all text-stone-900"
+            className="w-full pl-9 pr-8 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs sm:text-sm font-normal focus:outline-none focus:bg-white focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-colors text-zinc-900 placeholder:text-zinc-400"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-0.5"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 p-0.5 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -120,10 +120,10 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
 
         {/* Right: Shop Name / Title */}
         <div className="hidden sm:block text-right">
-          <h1 className="font-extrabold text-stone-900 text-sm tracking-tight truncate max-w-[200px]">
+          <h1 className="font-semibold text-zinc-900 text-sm truncate max-w-[220px]">
             {shopSettings.shop_name}
           </h1>
-          <span className="text-[11px] text-amber-700 font-semibold">Bán hàng tại quầy</span>
+          <span className="text-xs text-zinc-500">Bán hàng tại quầy</span>
         </div>
       </header>
 
@@ -181,9 +181,9 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
 
       {/* Success Notification Toast */}
       {successToast && (
-        <div className="fixed top-4 right-4 z-50 bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 animate-in slide-in-from-top-4 duration-200">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-          <span className="font-bold text-sm">{successToast}</span>
+        <div className="fixed top-4 right-4 z-50 bg-zinc-900 text-white px-4 py-2.5 rounded-lg shadow-lg border border-zinc-800 flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span className="font-medium text-sm">{successToast}</span>
         </div>
       )}
 

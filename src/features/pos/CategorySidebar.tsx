@@ -17,13 +17,13 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
   return (
     <>
       {/* Desktop Column (>= 1024px) */}
-      <aside className="hidden lg:flex flex-col w-44 bg-white border-r border-stone-200 shrink-0 select-none overflow-y-auto">
-        <div className="p-3 border-b border-stone-100">
-          <span className="text-xs font-bold tracking-wider text-stone-400 uppercase">
+      <aside className="hidden lg:flex flex-col w-48 bg-white border-r border-zinc-200 shrink-0 select-none overflow-y-auto">
+        <div className="px-3.5 py-2.5 border-b border-zinc-100">
+          <span className="text-xs font-medium text-zinc-500">
             Danh mục
           </span>
         </div>
-        <div className="p-2 space-y-1">
+        <div className="p-2 space-y-0.5">
           {categories
             .filter((c) => c.active)
             .map((cat) => {
@@ -32,14 +32,13 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
                 <button
                   key={cat.id}
                   onClick={() => onSelectCategory(cat.id)}
-                  className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl font-medium text-sm transition-all duration-150 text-left ${
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg font-medium text-sm transition-colors text-left cursor-pointer ${
                     isSelected
-                      ? 'bg-amber-600 text-white font-semibold shadow-sm shadow-amber-200'
-                      : 'text-stone-700 hover:bg-stone-100 hover:text-stone-900'
+                      ? 'bg-zinc-900 text-white'
+                      : 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900'
                   }`}
                 >
                   <span className="truncate">{cat.name}</span>
-                  {isSelected && <span className="text-amber-200 ml-1 font-bold">◀</span>}
                 </button>
               );
             })}
@@ -47,7 +46,7 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
       </aside>
 
       {/* Mobile & Tablet Horizontal Scroll Row (< 1024px) */}
-      <div className="lg:hidden flex items-center gap-1.5 px-3 py-2 bg-white border-b border-stone-200 overflow-x-auto no-scrollbar shrink-0 select-none">
+      <div className="lg:hidden flex items-center gap-1.5 px-3 py-2 bg-white border-b border-zinc-200 overflow-x-auto no-scrollbar shrink-0 select-none">
         {categories
           .filter((c) => c.active)
           .map((cat) => {
@@ -56,10 +55,10 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
               <button
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className={`whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all shrink-0 ${
+                className={`whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors shrink-0 cursor-pointer ${
                   isSelected
-                    ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200 active:bg-stone-300'
+                    ? 'bg-zinc-900 text-white'
+                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
                 }`}
               >
                 {cat.name}

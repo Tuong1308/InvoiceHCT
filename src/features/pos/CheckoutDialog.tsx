@@ -134,41 +134,41 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-zinc-950/40 transition-opacity"
         onClick={!isSubmitting ? onClose : undefined}
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col z-50 animate-in zoom-in-95 duration-150 max-h-[92vh]">
+      <div className="relative w-full max-w-lg bg-white rounded-xl shadow-xl border border-zinc-200 overflow-hidden flex flex-col z-50 max-h-[92vh]">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+        <div className="px-5 py-4 border-b border-zinc-200 flex items-center justify-between bg-white">
           <div>
-            <h3 className="font-bold text-stone-900 text-lg">Thanh toán đơn hàng</h3>
-            <p className="text-xs text-stone-500 mt-0.5">{items.length} món trong đơn</p>
+            <h3 className="font-semibold text-zinc-900 text-base">Thanh toán đơn hàng</h3>
+            <p className="text-xs text-zinc-500 mt-0.5">{items.length} món trong đơn</p>
           </div>
           <button
             disabled={isSubmitting}
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-stone-200 text-stone-500 disabled:opacity-40"
+            className="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-500 disabled:opacity-40 cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Total Banner */}
-        <div className="bg-amber-50 border-b border-amber-200 px-6 py-4 flex items-center justify-between">
+        {/* Total Summary */}
+        <div className="bg-zinc-50 border-b border-zinc-200 px-5 py-3.5 flex items-center justify-between">
           <div>
-            <span className="text-amber-900 font-semibold text-sm block">Số tiền cần thanh toán</span>
+            <span className="text-zinc-600 font-medium text-xs block">Số tiền cần thanh toán</span>
             {discountPercent > 0 && (
-              <span className="text-xs text-stone-500 block mt-0.5">
+              <span className="text-xs text-zinc-500 block mt-0.5 tabular-nums">
                 Gốc: <span className="line-through">{formatVND(subtotal)}</span> ·{' '}
-                <span className="text-emerald-700 font-bold">
+                <span className="text-emerald-700 font-medium">
                   Giảm {discountPercent}% (-{formatVND(discountAmount)})
                 </span>
               </span>
             )}
           </div>
-          <span className="text-3xl font-black text-amber-700 tracking-tight">
+          <span className="text-2xl font-bold text-zinc-900 tabular-nums">
             {formatVND(total)}
           </span>
         </div>
@@ -176,7 +176,7 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
         {/* Content Body */}
         <div className="p-5 overflow-y-auto space-y-5">
           {/* Payment Method Selector */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               disabled={isSubmitting}
@@ -184,13 +184,13 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
                 setMethod('cash');
                 setErrorMessage(null);
               }}
-              className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl border-2 font-bold text-sm transition-all ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border font-medium text-sm transition-colors cursor-pointer ${
                 method === 'cash'
-                  ? 'border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-200'
-                  : 'border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100'
+                  ? 'border-zinc-900 bg-zinc-900 text-white'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50'
               }`}
             >
-              <Banknote className="w-5 h-5" />
+              <Banknote className="w-4 h-4" />
               <span>Tiền mặt</span>
             </button>
 
@@ -201,21 +201,21 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
                 setMethod('transfer');
                 setErrorMessage(null);
               }}
-              className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl border-2 font-bold text-sm transition-all ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border font-medium text-sm transition-colors cursor-pointer ${
                 method === 'transfer'
-                  ? 'border-amber-600 bg-amber-600 text-white shadow-md shadow-amber-200'
-                  : 'border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100'
+                  ? 'border-zinc-900 bg-zinc-900 text-white'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50'
               }`}
             >
-              <QrCode className="w-5 h-5" />
+              <QrCode className="w-4 h-4" />
               <span>Chuyển khoản</span>
             </button>
           </div>
 
           {/* Discount Selector */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5 flex items-center gap-1.5">
-              <Percent className="w-3.5 h-3.5 text-amber-600" />
+            <label className="text-xs font-medium text-zinc-700 mb-1.5 flex items-center gap-1.5">
+              <Percent className="w-3.5 h-3.5 text-zinc-500" />
               <span>Giảm giá</span>
             </label>
             <div className="grid grid-cols-6 gap-1.5">
@@ -229,10 +229,10 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
                     setCashReceivedStr('');
                     setErrorMessage(null);
                   }}
-                  className={`py-2 px-1 rounded-xl font-bold text-xs border transition-all cursor-pointer ${
+                  className={`py-2 px-1 rounded-md font-medium text-xs border transition-colors cursor-pointer tabular-nums ${
                     discountPercent === pct
-                      ? 'bg-amber-600 border-amber-600 text-white shadow-sm'
-                      : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'
+                      ? 'bg-zinc-900 border-zinc-900 text-white'
+                      : 'bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-50'
                   }`}
                 >
                   {pct === 0 ? 'Không' : `-${pct}%`}
@@ -243,11 +243,11 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
 
           {/* Cash Mode View */}
           {method === 'cash' && (
-            <div className="space-y-4 animate-in fade-in-50 duration-150">
+            <div className="space-y-3.5">
               {/* Cash Received Input */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                  Tiền khách đưa <span className="text-stone-400 font-normal lowercase">(không bắt buộc)</span>
+                <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                  Tiền khách đưa <span className="text-zinc-400 font-normal">(không bắt buộc)</span>
                 </label>
                 <div className="relative">
                   <input
@@ -257,13 +257,13 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
                     value={cashReceivedStr}
                     onChange={handleCashInput}
                     disabled={isSubmitting}
-                    className="w-full text-xl font-bold px-4 py-3 bg-stone-50 border-2 border-stone-200 rounded-2xl focus:bg-white focus:border-amber-500 focus:outline-none transition-colors text-stone-900"
+                    className="w-full text-lg font-semibold px-3.5 py-2.5 bg-white border border-zinc-300 rounded-lg focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 focus:outline-none transition-colors text-zinc-900 tabular-nums"
                   />
                   {cashReceivedStr && (
                     <button
                       type="button"
                       onClick={() => setCashReceivedStr('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-1"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 p-1 cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -272,11 +272,11 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
               </div>
 
               {/* Quick Cash Buttons */}
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   onClick={() => handleQuickCash(total)}
-                  className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-amber-900 font-bold text-xs border border-stone-200 transition-colors"
+                  className="px-3 py-1.5 rounded-md bg-zinc-100 hover:bg-zinc-200 text-zinc-900 font-medium text-xs border border-zinc-200 transition-colors cursor-pointer tabular-nums"
                 >
                   Đủ tiền ({formatVND(total)})
                 </button>
@@ -287,7 +287,7 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
                         key={amt}
                         type="button"
                         onClick={() => handleQuickCash(amt)}
-                        className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-xs border border-stone-200 transition-colors"
+                        className="px-3 py-1.5 rounded-md bg-white hover:bg-zinc-100 text-zinc-700 font-medium text-xs border border-zinc-200 transition-colors cursor-pointer tabular-nums"
                       >
                         {formatVND(amt, false)}
                       </button>
@@ -300,16 +300,16 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
               {/* Change Calculation Display */}
               {cashReceived !== null && cashReceived > 0 && (
                 <div
-                  className={`p-4 rounded-2xl border-2 flex items-center justify-between ${
+                  className={`p-3.5 rounded-lg border flex items-center justify-between ${
                     isEnough
-                      ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
-                      : 'bg-red-50 border-red-300 text-red-950'
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                      : 'bg-red-50 border-red-200 text-red-950'
                   }`}
                 >
-                  <span className="font-semibold text-sm">
+                  <span className="font-medium text-sm">
                     {isEnough ? 'Tiền thối lại cho khách' : 'Khách đưa chưa đủ'}
                   </span>
-                  <span className="text-xl font-black">
+                  <span className="text-lg font-bold tabular-nums">
                     {isEnough ? formatVND(change) : `Thiếu ${formatVND(Math.abs(difference))}`}
                   </span>
                 </div>
@@ -319,42 +319,42 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
 
           {/* Transfer VietQR View */}
           {method === 'transfer' && (
-            <div className="space-y-4 animate-in fade-in-50 duration-150">
-              <div className="flex flex-col sm:flex-row items-center gap-4 p-4 bg-stone-50 border border-stone-200 rounded-2xl">
-                <div className="w-44 h-44 bg-white p-2 rounded-xl shadow-sm border border-stone-200 flex items-center justify-center shrink-0">
+            <div className="space-y-3">
+              <div className="flex flex-col sm:flex-row items-center gap-4 p-4 bg-zinc-50 border border-zinc-200 rounded-lg">
+                <div className="w-40 h-40 bg-white p-2 rounded-lg border border-zinc-200 flex items-center justify-center shrink-0">
                   {qrDataUrl ? (
                     <img src={qrDataUrl} alt="VietQR" className="w-full h-full object-contain" />
                   ) : (
-                    <Loader2 className="w-8 h-8 text-amber-600 animate-spin" />
+                    <Loader2 className="w-6 h-6 text-zinc-400 animate-spin" />
                   )}
                 </div>
 
-                <div className="text-xs space-y-1.5 flex-1 min-w-0">
+                <div className="text-xs space-y-2 flex-1 min-w-0">
                   <div>
-                    <span className="text-stone-400 block font-medium">Ngân hàng</span>
-                    <span className="font-bold text-stone-900 text-sm">{shopSettings.bank_name}</span>
+                    <span className="text-zinc-500 block">Ngân hàng</span>
+                    <span className="font-semibold text-zinc-900 text-sm">{shopSettings.bank_name}</span>
                   </div>
                   <div>
-                    <span className="text-stone-400 block font-medium">Số tài khoản</span>
-                    <span className="font-bold text-stone-900 text-sm font-mono tracking-wider">
+                    <span className="text-zinc-500 block">Số tài khoản</span>
+                    <span className="font-semibold text-zinc-900 text-sm font-mono tracking-wide">
                       {shopSettings.account_no}
                     </span>
                   </div>
                   <div>
-                    <span className="text-stone-400 block font-medium">Chủ tài khoản</span>
-                    <span className="font-bold text-stone-900 text-sm uppercase">
+                    <span className="text-zinc-500 block">Chủ tài khoản</span>
+                    <span className="font-semibold text-zinc-900 text-sm uppercase">
                       {shopSettings.account_name}
                     </span>
                   </div>
                   <div>
-                    <span className="text-stone-400 block font-medium">Số tiền</span>
-                    <span className="font-black text-amber-700 text-base">
+                    <span className="text-zinc-500 block">Số tiền</span>
+                    <span className="font-bold text-zinc-900 text-base tabular-nums">
                       {formatVND(total)}
                     </span>
                   </div>
                 </div>
               </div>
-              <p className="text-xs text-stone-500 text-center italic">
+              <p className="text-xs text-zinc-500 text-center">
                 Khách dùng ứng dụng ngân hàng bất kỳ để quét mã VietQR ở trên.
               </p>
             </div>
@@ -362,7 +362,7 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
 
           {/* Error Message Alert */}
           {errorMessage && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2 text-red-700 text-xs font-semibold">
+            <div className="p-3 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-red-700 text-xs font-medium">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -370,15 +370,15 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-5 border-t border-stone-200 bg-stone-50 grid grid-cols-2 gap-3">
+        <div className="px-5 py-4 border-t border-zinc-200 bg-zinc-50 grid grid-cols-2 gap-3">
           <button
             type="button"
             disabled={isSubmitting || (method === 'cash' && cashReceived !== null && !isEnough)}
             onClick={() => handleConfirm(false)}
-            className="py-3.5 px-4 rounded-2xl border-2 border-stone-300 font-bold text-stone-800 hover:bg-stone-100 active:bg-stone-200 flex items-center justify-center gap-2 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            className="py-2.5 px-4 rounded-lg border border-zinc-300 bg-white font-medium text-zinc-800 hover:bg-zinc-100 flex items-center justify-center gap-2 text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             {isSubmitting ? (
-              <Loader2 className="w-4 h-4 animate-spin text-stone-600" />
+              <Loader2 className="w-4 h-4 animate-spin text-zinc-600" />
             ) : (
               <Check className="w-4 h-4 text-emerald-600" />
             )}
@@ -389,7 +389,7 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
             type="button"
             disabled={isSubmitting || (method === 'cash' && cashReceived !== null && !isEnough)}
             onClick={() => handleConfirm(true)}
-            className="py-3.5 px-4 rounded-2xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-bold flex items-center justify-center gap-2 shadow-md shadow-amber-200 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            className="py-2.5 px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-medium flex items-center justify-center gap-2 text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             {isSubmitting ? (
               <Loader2 className="w-4 h-4 animate-spin text-white" />

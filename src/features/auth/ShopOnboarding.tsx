@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { BusinessType, ShopSettings } from '../../types/database';
 import { api } from '../../lib/api';
-import { Coffee, Shirt, Store, MapPin, Phone, Sparkles, Loader2, LogOut } from 'lucide-react';
+import { Coffee, Shirt, Store, MapPin, Phone, Loader2, LogOut } from 'lucide-react';
 
 interface ShopOnboardingProps {
   onComplete: (settings: ShopSettings) => void;
@@ -52,73 +52,68 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
   };
 
   return (
-    <div className="min-h-screen bg-stone-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-xl bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden">
+    <div className="min-h-screen bg-[#F6F6F4] flex items-center justify-center p-4">
+      <div className="w-full max-w-xl bg-white rounded-xl shadow-sm border border-zinc-200 overflow-hidden">
         {/* Header */}
-        <div
-          className={`p-6 sm:p-8 text-white transition-colors ${
-            businessType === 'fashion' ? 'bg-indigo-600' : 'bg-amber-600'
-          }`}
-        >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center">
-                {businessType === 'fashion' ? (
-                  <Shirt className="w-6 h-6 text-white" />
-                ) : (
-                  <Coffee className="w-6 h-6 text-white" />
-                )}
-              </div>
-              <div>
-                <h1 className="text-xl font-black tracking-tight">Thiết lập cửa hàng mới</h1>
-                <p className="text-xs text-white/80 mt-0.5">
-                  Chọn mô hình kinh doanh để hệ thống tự động điều chỉnh giao diện
-                </p>
-              </div>
+        <div className="px-6 py-5 border-b border-zinc-200 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-zinc-900 rounded-lg flex items-center justify-center text-white shrink-0">
+              {businessType === 'fashion' ? (
+                <Shirt className="w-4 h-4" />
+              ) : (
+                <Coffee className="w-4 h-4" />
+              )}
             </div>
-            <button
-              type="button"
-              onClick={onLogout}
-              className="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
-              title="Đăng xuất"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+            <div>
+              <h1 className="text-base font-semibold text-zinc-900">Thiết lập cửa hàng mới</h1>
+              <p className="text-xs text-zinc-500 mt-0.5">
+                Chọn mô hình kinh doanh để cấu hình danh mục mặc định
+              </p>
+            </div>
           </div>
+          <button
+            type="button"
+            onClick={onLogout}
+            className="p-2 rounded-lg border border-zinc-200 hover:bg-zinc-100 text-zinc-600 text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
+            title="Đăng xuất"
+          >
+            <LogOut className="w-4 h-4" />
+            <span className="hidden sm:inline">Đăng xuất</span>
+          </button>
         </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {/* Business Type Selector */}
           <div>
-            <label className="block text-xs font-bold text-stone-600 uppercase mb-2">
-              1. Chọn ngành hàng kinh doanh *
+            <label className="block text-xs font-medium text-zinc-700 mb-2">
+              Ngành hàng kinh doanh *
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => handleSelectType('fashion')}
-                className={`p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-3 cursor-pointer ${
+                className={`p-3.5 rounded-lg border text-left transition-colors flex items-start gap-3 cursor-pointer ${
                   businessType === 'fashion'
-                    ? 'border-indigo-600 bg-indigo-50/70 shadow-sm'
-                    : 'border-stone-200 hover:border-stone-300 bg-white'
+                    ? 'border-zinc-900 bg-zinc-50 ring-1 ring-zinc-900'
+                    : 'border-zinc-200 hover:border-zinc-300 bg-white'
                 }`}
               >
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                  className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 ${
                     businessType === 'fashion'
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-stone-100 text-stone-500'
+                      ? 'bg-zinc-900 text-white'
+                      : 'bg-zinc-100 text-zinc-500'
                   }`}
                 >
-                  <Shirt className="w-5 h-5" />
+                  <Shirt className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-bold text-sm text-stone-900 block">
+                  <span className="font-semibold text-sm text-zinc-900 block">
                     Quần Áo / Thời Trang
                   </span>
-                  <span className="text-[11px] text-stone-500 block mt-0.5">
-                    Áo thun, Sơ mi, Quần Jean, Váy đầm, Phụ kiện...
+                  <span className="text-xs text-zinc-500 block mt-0.5">
+                    Áo thun, Sơ mi, Quần Jean, Váy đầm...
                   </span>
                 </div>
               </button>
@@ -126,27 +121,27 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
               <button
                 type="button"
                 onClick={() => handleSelectType('beverage')}
-                className={`p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-3 cursor-pointer ${
+                className={`p-3.5 rounded-lg border text-left transition-colors flex items-start gap-3 cursor-pointer ${
                   businessType === 'beverage'
-                    ? 'border-amber-600 bg-amber-50/70 shadow-sm'
-                    : 'border-stone-200 hover:border-stone-300 bg-white'
+                    ? 'border-zinc-900 bg-zinc-50 ring-1 ring-zinc-900'
+                    : 'border-zinc-200 hover:border-zinc-300 bg-white'
                 }`}
               >
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                  className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 ${
                     businessType === 'beverage'
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-stone-100 text-stone-500'
+                      ? 'bg-zinc-900 text-white'
+                      : 'bg-zinc-100 text-zinc-500'
                   }`}
                 >
-                  <Coffee className="w-5 h-5" />
+                  <Coffee className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-bold text-sm text-stone-900 block">
+                  <span className="font-semibold text-sm text-zinc-900 block">
                     Tiệm Nước & Bánh
                   </span>
-                  <span className="text-[11px] text-stone-500 block mt-0.5">
-                    Cà phê, Trà sữa, Matcha, Soda, Bánh ngọt...
+                  <span className="text-xs text-zinc-500 block mt-0.5">
+                    Cà phê, Trà sữa, Matcha, Bánh ngọt...
                   </span>
                 </div>
               </button>
@@ -155,68 +150,67 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
 
           {/* Shop Details */}
           <div className="space-y-3">
-            <label className="block text-xs font-bold text-stone-600 uppercase">
-              2. Thông tin cửa hàng (In trên bill)
+            <label className="block text-xs font-medium text-zinc-700">
+              Thông tin cửa hàng (In trên hóa đơn)
             </label>
 
             <div className="relative">
-              <Store className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Store className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 required
                 placeholder="Tên cửa hàng *"
                 value={shopName}
                 onChange={(e) => setShopName(e.target.value)}
-                className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm font-medium text-zinc-900 focus:outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="relative">
-                <Phone className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Phone className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Số điện thoại"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm text-zinc-900 focus:outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900"
                 />
               </div>
 
               <div className="relative">
-                <MapPin className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <MapPin className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Địa chỉ cửa hàng"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm text-zinc-900 focus:outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900"
                 />
               </div>
             </div>
           </div>
 
           {/* Sample Data Option */}
-          <label className="flex items-start gap-3 p-3.5 rounded-2xl bg-stone-50 border border-stone-200 cursor-pointer hover:bg-stone-100/70 transition-colors">
+          <label className="flex items-start gap-3 p-3.5 rounded-lg bg-zinc-50 border border-zinc-200 cursor-pointer hover:bg-zinc-100/70 transition-colors">
             <input
               type="checkbox"
               checked={withSampleData}
               onChange={(e) => setWithSampleData(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded accent-indigo-600"
+              className="mt-0.5 w-4 h-4 rounded accent-zinc-900"
             />
             <div className="text-xs">
-              <span className="font-bold text-stone-800 flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span className="font-medium text-zinc-900 block">
                 Tạo sẵn danh mục & {businessType === 'fashion' ? 'sản phẩm quần áo mẫu' : 'món nước mẫu'}
               </span>
-              <span className="text-stone-500 block mt-0.5">
-                Bạn vẫn có thể thêm, sửa, hoặc xoá tuỳ ý sau khi vào hệ thống.
+              <span className="text-zinc-500 block mt-0.5">
+                Bạn vẫn có thể thêm, sửa hoặc xóa tùy ý sau khi vào hệ thống.
               </span>
             </div>
           </label>
 
           {errorMsg && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs font-semibold">
+            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs font-medium">
               {errorMsg}
             </div>
           )}
@@ -224,11 +218,7 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`w-full py-3.5 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm disabled:opacity-50 cursor-pointer ${
-              businessType === 'fashion'
-                ? 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-200'
-                : 'bg-amber-600 hover:bg-amber-700 shadow-amber-200'
-            }`}
+            className="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 cursor-pointer"
           >
             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
             <span>Hoàn tất & Vào bán hàng</span>

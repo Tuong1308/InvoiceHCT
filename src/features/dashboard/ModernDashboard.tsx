@@ -11,7 +11,6 @@ import { removeVietnameseTones } from '../../lib/search';
 import { getIndustryConfig } from '../../lib/industry';
 import { BillDetailModal } from '../bills/BillDetailModal';
 import {
-  TrendingUp,
   ShoppingBag,
   Receipt,
   Wallet,
@@ -25,6 +24,7 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   RefreshCw,
+  Menu,
 } from 'lucide-react';
 
 interface ModernDashboardProps {
@@ -315,43 +315,43 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-[#F8FAFC] overflow-hidden font-sans">
+    <div className="flex-1 flex flex-col h-full bg-[#F6F6F4] overflow-hidden font-sans">
       {/* Top Bar */}
-      <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between shrink-0 z-10 shadow-xs">
+      <header className="h-14 bg-white border-b border-zinc-200 px-4 sm:px-6 flex items-center justify-between shrink-0 z-10">
         <div className="flex items-center gap-3">
           {onOpenDrawer && (
             <button
               onClick={onOpenDrawer}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 transition-colors cursor-pointer"
               title="Mở menu"
             >
-              <ShoppingBag className="w-5 h-5 text-amber-600" />
+              <Menu className="w-4 h-4" />
             </button>
           )}
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
+              <h1 className="text-base font-semibold text-zinc-900">
                 Tổng quan hoạt động
               </h1>
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Live Cloud
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Trực tuyến
               </span>
             </div>
-            <p className="text-xs text-slate-500 hidden sm:block">
+            <p className="text-xs text-zinc-500 hidden sm:block">
               {settings.shop_name} · {periodLabel}
             </p>
           </div>
         </div>
 
         {/* Period Selector & Action */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className="hidden md:flex items-center bg-slate-100 p-1 rounded-xl text-xs font-bold text-slate-600">
+        <div className="flex items-center gap-2">
+          <div className="hidden md:flex items-center bg-zinc-100 p-0.5 rounded-lg text-xs font-medium text-zinc-600 border border-zinc-200">
             <button
               type="button"
               onClick={() => setPeriod('today')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                period === 'today' ? 'bg-white text-slate-900 shadow-xs' : 'hover:text-slate-900'
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                period === 'today' ? 'bg-white text-zinc-900 shadow-sm' : 'hover:text-zinc-900'
               }`}
             >
               Hôm nay
@@ -359,8 +359,8 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
             <button
               type="button"
               onClick={() => setPeriod('yesterday')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                period === 'yesterday' ? 'bg-white text-slate-900 shadow-xs' : 'hover:text-slate-900'
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                period === 'yesterday' ? 'bg-white text-zinc-900 shadow-sm' : 'hover:text-zinc-900'
               }`}
             >
               Hôm qua
@@ -368,8 +368,8 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
             <button
               type="button"
               onClick={() => setPeriod('7days')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                period === '7days' ? 'bg-white text-slate-900 shadow-xs' : 'hover:text-slate-900'
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                period === '7days' ? 'bg-white text-zinc-900 shadow-sm' : 'hover:text-zinc-900'
               }`}
             >
               7 ngày
@@ -377,8 +377,8 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
             <button
               type="button"
               onClick={() => setPeriod('this_month')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                period === 'this_month' ? 'bg-white text-slate-900 shadow-xs' : 'hover:text-slate-900'
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                period === 'this_month' ? 'bg-white text-zinc-900 shadow-sm' : 'hover:text-zinc-900'
               }`}
             >
               Tháng này
@@ -388,7 +388,7 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
           <button
             type="button"
             onClick={fetchData}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-600 transition-colors cursor-pointer"
             title="Làm mới dữ liệu"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
@@ -398,37 +398,35 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
             <button
               type="button"
               onClick={onNavigateToPos}
-              className="flex items-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-amber-200 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 text-white rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span>+ Bán hàng ngay</span>
+              <span>Bán hàng</span>
             </button>
           )}
         </div>
       </header>
 
       {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 max-w-[1500px] w-full mx-auto">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 max-w-[1440px] w-full mx-auto">
         {/* ROW 1: 4 KPI CARDS */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Card 1: Doanh thu */}
-          <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-            <div className="flex items-center justify-between text-slate-500 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider">Tổng doanh thu</span>
-              <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
-                <Receipt className="w-5 h-5" />
-              </div>
+          <div className="bg-white rounded-lg p-4 sm:p-5 border border-zinc-200">
+            <div className="flex items-center justify-between text-zinc-500 mb-2">
+              <span className="text-xs font-medium">Tổng doanh thu</span>
+              <Receipt className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-2xl font-black text-slate-900 tracking-tight">
+            <div className="text-2xl font-bold text-zinc-900 tabular-nums">
               {formatVND(totalRevenue)}
             </div>
             <div className="mt-2.5 flex items-center justify-between text-xs">
-              <div className="text-slate-500 truncate">
-                TM: <strong className="text-slate-700">{formatVND(cashSales, false)}</strong> · CK:{' '}
-                <strong className="text-slate-700">{formatVND(transferSales, false)}</strong>
+              <div className="text-zinc-500 truncate tabular-nums">
+                TM: <span className="font-medium text-zinc-700">{formatVND(cashSales, false)}</span> · CK:{' '}
+                <span className="font-medium text-zinc-700">{formatVND(transferSales, false)}</span>
               </div>
               <div
-                className={`flex items-center font-bold gap-0.5 ${
+                className={`flex items-center font-medium gap-0.5 tabular-nums ${
                   revenueGrowthPct >= 0 ? 'text-emerald-600' : 'text-red-600'
                 }`}
               >
@@ -443,58 +441,50 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
           </div>
 
           {/* Card 2: Tiền mặt ròng trong két */}
-          <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-            <div className="flex items-center justify-between text-slate-500 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider">Tiền mặt ròng (Két)</span>
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                <Wallet className="w-5 h-5" />
-              </div>
+          <div className="bg-white rounded-lg p-4 sm:p-5 border border-zinc-200">
+            <div className="flex items-center justify-between text-zinc-500 mb-2">
+              <span className="text-xs font-medium">Tiền mặt ròng (Két)</span>
+              <Wallet className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-2xl font-black text-emerald-700 tracking-tight">
+            <div className="text-2xl font-bold text-emerald-700 tabular-nums">
               {formatVND(netCash)}
             </div>
-            <div className="mt-2.5 flex items-center justify-between text-xs">
-              <span className="text-slate-500 truncate">
-                Bán + Thu ({formatVND(totalIn, false)}) − Chi ({formatVND(totalOut, false)})
+            <div className="mt-2.5 flex items-center justify-between text-xs gap-2">
+              <span className="text-zinc-500 truncate tabular-nums">
+                Thu {formatVND(totalIn, false)} − Chi {formatVND(totalOut, false)}
               </span>
               {onNavigateToCash ? (
                 <button
                   type="button"
                   onClick={onNavigateToCash}
-                  className="font-semibold text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-md text-[11px] cursor-pointer transition-colors"
+                  className="font-medium text-zinc-700 hover:text-zinc-900 bg-zinc-100 hover:bg-zinc-200 px-2 py-0.5 rounded text-xs cursor-pointer transition-colors shrink-0"
                 >
                   Sổ quỹ →
                 </button>
-              ) : (
-                <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md text-[11px]">
-                  Két an toàn
-                </span>
-              )}
+              ) : null}
             </div>
           </div>
 
           {/* Card 3: Số đơn hàng */}
-          <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-            <div className="flex items-center justify-between text-slate-500 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider">Số đơn hoàn thành</span>
-              <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
-                <ShoppingBag className="w-5 h-5" />
-              </div>
+          <div className="bg-white rounded-lg p-4 sm:p-5 border border-zinc-200">
+            <div className="flex items-center justify-between text-zinc-500 mb-2">
+              <span className="text-xs font-medium">Số đơn hoàn thành</span>
+              <ShoppingBag className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-2xl font-black text-slate-900 tracking-tight">
+            <div className="text-2xl font-bold text-zinc-900 tabular-nums">
               {validBills.length}{' '}
-              <span className="text-sm font-semibold text-slate-500">đơn</span>
+              <span className="text-sm font-medium text-zinc-500">đơn</span>
             </div>
             <div className="mt-2.5 flex items-center justify-between text-xs">
-              <span className="text-slate-500">
+              <span className="text-zinc-500">
                 {voidBills.length > 0 ? (
-                  <span className="text-red-600 font-semibold">{voidBills.length} đơn đã huỷ</span>
+                  <span className="text-red-600 font-medium">{voidBills.length} đơn đã hủy</span>
                 ) : (
-                  '0 đơn huỷ'
+                  '0 đơn hủy'
                 )}
               </span>
               <div
-                className={`flex items-center font-bold gap-0.5 ${
+                className={`flex items-center font-medium gap-0.5 tabular-nums ${
                   orderGrowthPct >= 0 ? 'text-emerald-600' : 'text-red-600'
                 }`}
               >
@@ -509,19 +499,17 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
           </div>
 
           {/* Card 4: Giá trị trung bình đơn (AOV) */}
-          <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
-            <div className="flex items-center justify-between text-slate-500 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider">Giá trị TB / Đơn (AOV)</span>
-              <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
-                <ItemIcon className="w-5 h-5" />
-              </div>
+          <div className="bg-white rounded-lg p-4 sm:p-5 border border-zinc-200">
+            <div className="flex items-center justify-between text-zinc-500 mb-2">
+              <span className="text-xs font-medium">Giá trị TB / Đơn</span>
+              <ItemIcon className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-2xl font-black text-slate-900 tracking-tight">
+            <div className="text-2xl font-bold text-zinc-900 tabular-nums">
               {formatVND(aov)}
             </div>
-            <div className="mt-2.5 flex items-center justify-between text-xs text-slate-500">
-              <span>{topProducts.length} {industry.itemWord} khác nhau</span>
-              <span className="font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md text-[11px]">
+            <div className="mt-2.5 flex items-center justify-between text-xs text-zinc-500 tabular-nums">
+              <span>{topProducts.length} {industry.itemWord} đã bán</span>
+              <span className="font-medium text-zinc-700 bg-zinc-100 px-2 py-0.5 rounded">
                 {validBills.length > 0
                   ? `~${Math.round(
                       validBills.reduce(
@@ -538,31 +526,30 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
         {/* ROW 2: CHARTS (2/3 Area/Bar Chart + 1/3 Donut Chart) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Left Chart (2/3): Doanh thu & Đơn theo khung giờ */}
-          <div className="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+          <div className="lg:col-span-2 bg-white rounded-lg p-5 border border-zinc-200 flex flex-col justify-between">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
-                <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-amber-600" />
-                  <span>Doanh thu theo khung giờ bán hàng</span>
+                <h3 className="font-semibold text-zinc-900 text-sm sm:text-base">
+                  Doanh thu theo khung giờ
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Thống kê doanh số theo giờ thực tế trong ngày (06:00 - 22:00)
+                <p className="text-xs text-zinc-500 mt-0.5">
+                  Thống kê theo giờ thực tế trong ngày (06:00 - 22:00)
                 </p>
               </div>
               <div className="flex items-center gap-3 text-xs">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-sm bg-amber-500" />
-                  <span className="text-slate-600 font-medium">Doanh thu (VND)</span>
+                  <span className="w-2.5 h-2.5 rounded-sm bg-zinc-900" />
+                  <span className="text-zinc-600">Giờ cao điểm</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
-                  <span className="text-slate-600 font-medium">Số đơn</span>
+                  <span className="w-2.5 h-2.5 rounded-sm bg-zinc-400" />
+                  <span className="text-zinc-600">Doanh thu</span>
                 </div>
               </div>
             </div>
 
-            {/* Custom Interactive SVG Chart */}
-            <div className="w-full h-56 pt-2">
+            {/* Custom Interactive Chart */}
+            <div className="w-full h-56 pt-4">
               <div className="h-full w-full flex items-end gap-1.5 sm:gap-2">
                 {hourlyData.map((d) => {
                   const heightPct = Math.round((d.revenue / maxHourlyRevenue) * 100);
@@ -573,39 +560,31 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                       className="flex-1 h-full flex flex-col items-center justify-end group relative"
                     >
                       {/* Tooltip on hover */}
-                      <div className="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-12 z-20 bg-slate-900 text-white text-[11px] font-bold py-1 px-2.5 rounded-lg whitespace-nowrap shadow-lg transition-opacity flex flex-col items-center">
+                      <div className="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-11 z-20 bg-zinc-900 text-white text-[11px] font-medium py-1 px-2.5 rounded-md whitespace-nowrap shadow-md transition-opacity flex flex-col items-center tabular-nums">
                         <span>
                           {d.label}: {formatVND(d.revenue)}
                         </span>
-                        <span className="text-slate-400 font-medium text-[10px]">
+                        <span className="text-zinc-400 text-[10px]">
                           {d.orders} đơn hàng
                         </span>
-                        <div className="w-2 h-2 bg-slate-900 rotate-45 -mb-1 mt-0.5" />
                       </div>
 
                       {/* Bar Container */}
-                      <div className="w-full bg-slate-50 rounded-t-md h-full flex items-end justify-center overflow-hidden">
+                      <div className="w-full bg-zinc-100 rounded-t h-full flex items-end justify-center overflow-hidden">
                         <div
-                          style={{ height: `${Math.max(heightPct, d.revenue > 0 ? 8 : 2)}%` }}
-                          className={`w-full transition-all duration-300 rounded-t-sm ${
+                          style={{ height: `${Math.max(heightPct, d.revenue > 0 ? 6 : 2)}%` }}
+                          className={`w-full transition-colors rounded-t ${
                             isPeak
-                              ? 'bg-amber-600'
+                              ? 'bg-zinc-900'
                               : d.revenue > 0
-                              ? 'bg-amber-400/80 group-hover:bg-amber-500'
-                              : 'bg-slate-200/50'
+                              ? 'bg-zinc-400 group-hover:bg-zinc-600'
+                              : 'bg-zinc-200/70'
                           }`}
                         />
                       </div>
 
-                      {/* Order Count Dot */}
-                      {d.orders > 0 && (
-                        <span className="absolute bottom-[calc(100%-8px)] text-[9px] font-bold text-blue-700 bg-blue-100 px-1 rounded-full">
-                          {d.orders}
-                        </span>
-                      )}
-
-                      {/* X-axis Label (Only show every 2 hours on mobile, all on desktop) */}
-                      <span className="text-[10px] text-slate-400 font-medium mt-2">
+                      {/* X-axis Label */}
+                      <span className="text-[10px] text-zinc-400 font-medium mt-2 tabular-nums">
                         {d.hour % 2 === 0 ? `${d.hour}h` : ''}
                       </span>
                     </div>
@@ -616,82 +595,75 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
           </div>
 
           {/* Right Chart (1/3): Donut Chart Phương thức thanh toán */}
-          <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+          <div className="bg-white rounded-lg p-5 border border-zinc-200 flex flex-col justify-between">
             <div>
-              <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
-                <Wallet className="w-4 h-4 text-emerald-600" />
-                <span>Phương thức thanh toán</span>
+              <h3 className="font-semibold text-zinc-900 text-sm sm:text-base">
+                Phương thức thanh toán
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">Tỷ lệ tiền mặt vs VietQR</p>
+              <p className="text-xs text-zinc-500 mt-0.5">Tỷ lệ tiền mặt và chuyển khoản</p>
             </div>
 
             {/* SVG Donut */}
             <div className="flex flex-col items-center justify-center my-4">
-              <div className="relative w-40 h-40 flex items-center justify-center">
+              <div className="relative w-36 h-36 flex items-center justify-center">
                 <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                  {/* Background Track */}
                   <circle
                     cx="50"
                     cy="50"
                     r="40"
                     fill="transparent"
-                    stroke="#F1F5F9"
-                    strokeWidth="14"
+                    stroke="#F4F4F5"
+                    strokeWidth="12"
                   />
-                  {/* Cash Slice (Emerald) */}
                   <circle
                     cx="50"
                     cy="50"
                     r="40"
                     fill="transparent"
                     stroke="#10B981"
-                    strokeWidth="14"
+                    strokeWidth="12"
                     strokeDasharray={`${(cashPct * 251.2) / 100} 251.2`}
                     strokeDashoffset="0"
-                    strokeLinecap="round"
                     className="transition-all duration-500"
                   />
-                  {/* Transfer Slice (Blue) */}
                   <circle
                     cx="50"
                     cy="50"
                     r="40"
                     fill="transparent"
                     stroke="#2563EB"
-                    strokeWidth="14"
+                    strokeWidth="12"
                     strokeDasharray={`${(transferPct * 251.2) / 100} 251.2`}
                     strokeDashoffset={`${-((cashPct * 251.2) / 100)}`}
-                    strokeLinecap="round"
                     className="transition-all duration-500"
                   />
                 </svg>
 
                 {/* Center Label */}
                 <div className="absolute text-center">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Tổng</span>
-                  <span className="text-sm font-black text-slate-900 block">
+                  <span className="text-[11px] text-zinc-400 block">Tổng</span>
+                  <span className="text-sm font-bold text-zinc-900 block tabular-nums">
                     {formatVND(totalRevenue, false)}
                   </span>
-                  <span className="text-[10px] text-slate-400 font-semibold">VND</span>
                 </div>
               </div>
             </div>
 
             {/* Legend */}
-            <div className="space-y-2 pt-2 border-t border-slate-100 text-xs">
+            <div className="space-y-2 pt-3 border-t border-zinc-100 text-xs tabular-nums">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-emerald-500" />
-                  <span className="text-slate-700 font-medium">Tiền mặt ({cashPct}%)</span>
+                  <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" />
+                  <span className="text-zinc-600">Tiền mặt ({cashPct}%)</span>
                 </div>
-                <strong className="text-slate-900">{formatVND(cashSales)}</strong>
+                <span className="font-semibold text-zinc-900">{formatVND(cashSales)}</span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-blue-600" />
-                  <span className="text-slate-700 font-medium">VietQR ({transferPct}%)</span>
+                  <span className="w-2.5 h-2.5 rounded-sm bg-blue-600" />
+                  <span className="text-zinc-600">VietQR ({transferPct}%)</span>
                 </div>
-                <strong className="text-slate-900">{formatVND(transferSales)}</strong>
+                <span className="font-semibold text-zinc-900">{formatVND(transferSales)}</span>
               </div>
             </div>
           </div>
@@ -700,36 +672,35 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
         {/* ROW 3: RECENT ORDERS (65%) + SIDE PANELS (35%) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Recent Orders Table (2 Cols) */}
-          <div className="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+          <div className="lg:col-span-2 bg-white rounded-lg p-5 border border-zinc-200 flex flex-col justify-between">
             <div>
               {/* Header with Search */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
-                  <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
-                    <Receipt className="w-4 h-4 text-amber-600" />
-                    <span>Đơn hàng gần đây ({filteredBills.length})</span>
+                  <h3 className="font-semibold text-zinc-900 text-sm sm:text-base">
+                    Đơn hàng gần đây ({filteredBills.length})
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">Bấm vào đơn để xem chi tiết hoặc in lại</p>
+                  <p className="text-xs text-zinc-500 mt-0.5">Bấm vào đơn để xem chi tiết hoặc in lại</p>
                 </div>
 
                 {/* Search Bar */}
                 <div className="relative w-full sm:w-60">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Tìm mã đơn hoặc món..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full pl-9 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs text-zinc-900 focus:outline-none focus:bg-white focus:border-zinc-900"
                   />
                 </div>
               </div>
 
               {/* Table */}
               {filteredBills.length === 0 ? (
-                <div className="p-10 text-center text-slate-400">
-                  <Receipt className="w-10 h-10 mx-auto stroke-1 text-slate-300 mb-2" />
-                  <p className="text-xs font-semibold text-slate-500">
+                <div className="p-10 text-center text-zinc-400">
+                  <Receipt className="w-8 h-8 mx-auto stroke-1 text-zinc-300 mb-2" />
+                  <p className="text-xs font-medium text-zinc-500">
                     Chưa có đơn hàng nào trong khoảng thời gian này
                   </p>
                 </div>
@@ -737,16 +708,16 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs sm:text-sm">
                     <thead>
-                      <tr className="border-b border-slate-100 text-slate-400 text-xs font-semibold">
-                        <th className="pb-2.5 font-bold">Mã đơn</th>
-                        <th className="pb-2.5">Thời gian</th>
-                        <th className="pb-2.5">Chi tiết {industry.itemWord}</th>
-                        <th className="pb-2.5 text-center">Thanh toán</th>
-                        <th className="pb-2.5 text-right">Tổng tiền</th>
-                        <th className="pb-2.5 text-center">Trạng thái</th>
+                      <tr className="border-b border-zinc-200 text-zinc-500 text-xs font-medium">
+                        <th className="pb-2.5 font-medium">Mã đơn</th>
+                        <th className="pb-2.5 font-medium">Thời gian</th>
+                        <th className="pb-2.5 font-medium">Chi tiết {industry.itemWord}</th>
+                        <th className="pb-2.5 text-center font-medium">Thanh toán</th>
+                        <th className="pb-2.5 text-right font-medium">Tổng tiền</th>
+                        <th className="pb-2.5 text-center font-medium">Trạng thái</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-zinc-100">
                       {filteredBills.map((bill) => {
                         const isVoid = bill.status === 'void';
                         const itemCount = bill.items.reduce((s, i) => s + i.qty, 0);
@@ -758,23 +729,23 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                           <tr
                             key={bill.id}
                             onClick={() => setSelectedBill(bill)}
-                            className="hover:bg-slate-50/80 cursor-pointer transition-colors"
+                            className="hover:bg-zinc-50 cursor-pointer transition-colors"
                           >
-                            <td className="py-3 font-mono font-bold text-slate-900">
+                            <td className="py-3 font-mono font-medium text-zinc-900 text-xs">
                               {bill.code}
                             </td>
-                            <td className="py-3 text-slate-500 text-xs">
+                            <td className="py-3 text-zinc-500 text-xs tabular-nums">
                               {formatVietnamTime(bill.created_at)}
                             </td>
-                            <td className="py-3 max-w-[200px] truncate text-slate-700">
+                            <td className="py-3 max-w-[200px] truncate text-zinc-700">
                               <span className="font-medium">{itemsSummary}</span>
-                              <span className="text-[11px] text-slate-400 block">
+                              <span className="text-[11px] text-zinc-400 block">
                                 ({itemCount} {industry.itemWord})
                               </span>
                             </td>
                             <td className="py-3 text-center">
                               <span
-                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium ${
                                   bill.payment_method === 'cash'
                                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                     : 'bg-blue-50 text-blue-700 border border-blue-200'
@@ -791,18 +762,18 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                                 )}
                               </span>
                             </td>
-                            <td className="py-3 text-right font-black text-slate-900">
+                            <td className="py-3 text-right font-semibold text-zinc-900 tabular-nums">
                               {formatVND(bill.total)}
                             </td>
                             <td className="py-3 text-center">
                               <span
-                                className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                                className={`inline-block px-2 py-0.5 rounded text-[11px] font-medium ${
                                   isVoid
                                     ? 'bg-red-50 text-red-700 border border-red-200'
-                                    : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-zinc-100 text-zinc-700'
                                 }`}
                               >
-                                {isVoid ? 'Đã huỷ' : 'Hoàn thành'}
+                                {isVoid ? 'Đã hủy' : 'Hoàn thành'}
                               </span>
                             </td>
                           </tr>
@@ -816,13 +787,13 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
 
             {/* Footer Link */}
             {onNavigateToBills && (
-              <div className="pt-3 border-t border-slate-100 flex justify-end">
+              <div className="pt-3 border-t border-zinc-100 flex justify-end">
                 <button
                   type="button"
                   onClick={onNavigateToBills}
-                  className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-medium text-zinc-700 hover:text-zinc-900 flex items-center gap-1 cursor-pointer"
                 >
-                  <span>Xem toàn bộ lịch sử bill</span>
+                  <span>Xem toàn bộ lịch sử hóa đơn</span>
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
@@ -832,17 +803,16 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
           {/* Right Side Panels (1 Col: Top Selling & Quick Drawer Count) */}
           <div className="space-y-5">
             {/* Top 5 Products */}
-            <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-black text-slate-900 text-sm flex items-center gap-1.5">
-                  <ItemIcon className="w-4 h-4 text-amber-600" />
-                  <span>{industry.topItemsTitle}</span>
+            <div className="bg-white rounded-lg p-5 border border-zinc-200">
+              <div className="flex items-center justify-between mb-3.5">
+                <h3 className="font-semibold text-zinc-900 text-sm">
+                  {industry.topItemsTitle}
                 </h3>
-                <span className="text-xs text-slate-400 font-semibold">{topProducts.length} {industry.itemWord}</span>
+                <span className="text-xs text-zinc-400">{topProducts.length} {industry.itemWord}</span>
               </div>
 
               {topProducts.length === 0 ? (
-                <p className="text-xs text-slate-400 text-center py-6">Chưa có dữ liệu bán hàng</p>
+                <p className="text-xs text-zinc-400 text-center py-6">Chưa có dữ liệu bán hàng</p>
               ) : (
                 <div className="space-y-3">
                   {topProducts.slice(0, 5).map((item, idx) => {
@@ -851,33 +821,23 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                       <div key={item.name} className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
                           <div className="flex items-center gap-2 truncate pr-2">
-                            <span
-                              className={`w-5 h-5 rounded-full flex items-center justify-center font-black text-[10px] shrink-0 ${
-                                idx === 0
-                                  ? 'bg-amber-100 text-amber-900 font-bold'
-                                  : idx === 1
-                                  ? 'bg-slate-200 text-slate-800'
-                                  : idx === 2
-                                  ? 'bg-amber-50 text-amber-800'
-                                  : 'bg-slate-100 text-slate-600'
-                              }`}
-                            >
-                              #{idx + 1}
+                            <span className="w-5 text-zinc-400 font-mono text-[11px] shrink-0">
+                              {idx + 1}.
                             </span>
-                            <span className="font-bold text-slate-800 truncate">{item.name}</span>
+                            <span className="font-medium text-zinc-800 truncate">{item.name}</span>
                           </div>
-                          <div className="text-right shrink-0">
-                            <strong className="text-slate-900">{item.qty}</strong>{' '}
-                            <span className="text-slate-400 text-[11px]">{industry.unitLabel}</span>
+                          <div className="text-right shrink-0 tabular-nums">
+                            <span className="font-semibold text-zinc-900">{item.qty}</span>{' '}
+                            <span className="text-zinc-400 text-[11px]">{industry.unitLabel}</span>
                           </div>
                         </div>
 
                         {/* Progress Bar */}
-                        <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                        <div className="w-full bg-zinc-100 rounded-full h-1.5 overflow-hidden">
                           <div
                             style={{ width: `${widthPct}%` }}
                             className={`h-full rounded-full ${
-                              idx === 0 ? 'bg-amber-600' : 'bg-amber-400'
+                              idx === 0 ? 'bg-zinc-900' : 'bg-zinc-400'
                             }`}
                           />
                         </div>
@@ -889,28 +849,27 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
             </div>
 
             {/* Quick Drawer Reconciliation Card */}
-            <div className="bg-amber-50/80 rounded-2xl p-5 border border-amber-200 space-y-3">
+            <div className="bg-white rounded-lg p-5 border border-zinc-200 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-black text-amber-900 text-sm flex items-center gap-1.5">
-                  <Wallet className="w-4 h-4 text-amber-700" />
-                  <span>Kiểm két & Chốt ca</span>
+                <h3 className="font-semibold text-zinc-900 text-sm">
+                  Kiểm két & Chốt ca
                 </h3>
                 {lastSavedNote && lastSavedNote.counted_cash !== null && (
-                  <span className="text-[10px] font-bold text-amber-800 bg-white px-2 py-0.5 rounded-md border border-amber-200">
+                  <span className="text-[11px] font-medium text-zinc-600 bg-zinc-100 px-2 py-0.5 rounded tabular-nums">
                     Đã lưu: {formatVND(lastSavedNote.counted_cash, false)}
                   </span>
                 )}
               </div>
 
-              <div className="bg-white p-3 rounded-xl border border-amber-200/80 space-y-2">
+              <div className="bg-zinc-50 p-3 rounded-lg border border-zinc-200 space-y-2.5">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-600">Tiền mặt theo hệ thống:</span>
-                  <strong className="text-slate-900">{formatVND(netCash)}</strong>
+                  <span className="text-zinc-600">Tiền mặt theo hệ thống</span>
+                  <span className="font-semibold text-zinc-900 tabular-nums">{formatVND(netCash)}</span>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                    Tiền đếm thực tế trong két:
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Tiền đếm thực tế trong két
                   </label>
                   <input
                     type="text"
@@ -921,16 +880,16 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                       const parsed = parseVND(e.target.value);
                       setCountedCashStr(parsed > 0 ? formatVND(parsed, false) : '');
                     }}
-                    className="w-full px-3 py-1.5 bg-slate-50 border border-amber-300 rounded-lg text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-1.5 bg-white border border-zinc-300 rounded-md text-xs font-semibold text-zinc-900 focus:outline-none focus:border-zinc-900 tabular-nums"
                   />
                 </div>
 
-                <div className="flex justify-between items-center text-xs pt-1 border-t border-slate-100">
-                  <span className="text-slate-600">Chênh lệch:</span>
+                <div className="flex justify-between items-center text-xs pt-2 border-t border-zinc-200">
+                  <span className="text-zinc-600">Chênh lệch</span>
                   <span
-                    className={`font-bold ${
+                    className={`font-semibold tabular-nums ${
                       discrepancy === null
-                        ? 'text-slate-400'
+                        ? 'text-zinc-400'
                         : discrepancy === 0
                         ? 'text-emerald-700'
                         : discrepancy > 0
@@ -954,7 +913,7 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                   type="button"
                   disabled={isSavingNote}
                   onClick={handleSaveDayNote}
-                  className="flex-1 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="flex-1 py-2 bg-zinc-900 hover:bg-zinc-800 text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{saveSuccess ? 'Đã lưu!' : 'Lưu chốt két'}</span>
@@ -964,7 +923,7 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                   <button
                     type="button"
                     onClick={onNavigateToSummary}
-                    className="px-3 py-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                    className="px-3 py-2 bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-700 rounded-lg text-xs font-medium transition-colors cursor-pointer"
                     title="Mở tổng kết & xuất file Google Sheets"
                   >
                     Báo cáo đầy đủ

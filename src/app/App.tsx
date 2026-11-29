@@ -25,6 +25,7 @@ import {
   Settings,
   LogOut,
   X,
+  Menu,
   Coffee,
   Shirt,
 } from 'lucide-react';
@@ -116,13 +117,13 @@ export const App: React.FC = () => {
 
   if (isCheckingAuth) {
     return (
-      <div className="h-screen w-screen flex items-center justify-center bg-stone-100">
+      <div className="h-screen w-screen flex items-center justify-center bg-[#F6F6F4]">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-12 h-12 bg-amber-600 rounded-2xl flex items-center justify-center animate-pulse text-white shadow-lg shadow-amber-200">
-            <Coffee className="w-6 h-6" />
+          <div className="w-10 h-10 bg-zinc-900 rounded-lg flex items-center justify-center text-white">
+            <Coffee className="w-5 h-5" />
           </div>
-          <span className="text-xs font-bold text-stone-500 uppercase tracking-widest">
-            Khởi động hệ thống...
+          <span className="text-xs font-medium text-zinc-500">
+            Đang tải dữ liệu...
           </span>
         </div>
       </div>
@@ -151,54 +152,55 @@ export const App: React.FC = () => {
 
   // Navigation Items
   const navItems = [
-    { id: 'dashboard' as Screen, label: '1. Tổng quan (Dashboard)', icon: LayoutDashboard },
-    { id: 'pos' as Screen, label: '2. Bán hàng (Màn chính)', icon: ShoppingBag },
-    { id: 'today_revenue' as Screen, label: '3. Doanh thu hôm nay', icon: TrendingUp },
-    { id: 'cash' as Screen, label: '4. Thu chi tiền mặt', icon: Wallet },
-    { id: 'bill_history' as Screen, label: '5. Lịch sử bill', icon: Receipt },
-    { id: 'day_summary' as Screen, label: '6. Tổng kết ngày', icon: FileText },
-    { id: 'menu_admin' as Screen, label: `7. ${industry.menuNavLabel}`, icon: MenuAdminIcon },
-    { id: 'settings' as Screen, label: '8. Cài đặt hệ thống', icon: Settings },
+    { id: 'dashboard' as Screen, label: 'Tổng quan', icon: LayoutDashboard },
+    { id: 'pos' as Screen, label: 'Bán hàng', icon: ShoppingBag },
+    { id: 'today_revenue' as Screen, label: 'Doanh thu hôm nay', icon: TrendingUp },
+    { id: 'cash' as Screen, label: 'Thu chi tiền mặt', icon: Wallet },
+    { id: 'bill_history' as Screen, label: 'Lịch sử hóa đơn', icon: Receipt },
+    { id: 'day_summary' as Screen, label: 'Tổng kết ngày', icon: FileText },
+    { id: 'menu_admin' as Screen, label: industry.menuNavLabel, icon: MenuAdminIcon },
+    { id: 'settings' as Screen, label: 'Cài đặt', icon: Settings },
   ];
 
   return (
-    <div className="flex h-screen w-screen bg-stone-100 overflow-hidden font-sans">
+    <div className="flex h-screen w-screen bg-[#F6F6F4] overflow-hidden font-sans">
       {/* Drawer Overlay Backdrop */}
       {isDrawerOpen && (
         <div
-          className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-40 transition-opacity"
+          className="fixed inset-0 bg-zinc-950/40 z-40 transition-opacity"
           onClick={() => setIsDrawerOpen(false)}
         />
       )}
 
       {/* Navigation Drawer */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 w-72 sm:w-80 bg-white border-r border-stone-200 z-50 flex flex-col justify-between shadow-2xl transition-transform duration-200 select-none ${
+        className={`fixed top-0 bottom-0 left-0 w-72 bg-white border-r border-zinc-200 z-50 flex flex-col justify-between shadow-lg transition-transform duration-200 select-none ${
           isDrawerOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Drawer Header */}
         <div>
-          <div className="p-5 border-b border-stone-200 flex items-center justify-between bg-amber-600 text-white">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-white">
-                <BrandIcon className="w-5 h-5" />
+          <div className="px-4 py-3.5 border-b border-zinc-200 flex items-center justify-between">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-zinc-900 flex items-center justify-center text-white shrink-0">
+                <BrandIcon className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <h2 className="font-extrabold text-sm truncate">{shopSettings.shop_name}</h2>
-                <span className="text-[11px] text-amber-100">{industry.brandSubtitle}</span>
+                <h2 className="font-semibold text-sm text-zinc-900 truncate">{shopSettings.shop_name}</h2>
+                <span className="text-xs text-zinc-500 block truncate">{industry.brandSubtitle}</span>
               </div>
             </div>
             <button
               onClick={() => setIsDrawerOpen(false)}
-              className="p-1 rounded-lg hover:bg-white/10 text-white"
+              className="p-1.5 rounded-md hover:bg-zinc-100 text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer"
+              aria-label="Đóng menu"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Nav List */}
-          <nav className="p-3 space-y-1">
+          <nav className="p-2.5 space-y-0.5">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeScreen === item.id;
@@ -209,13 +211,13 @@ export const App: React.FC = () => {
                     setActiveScreen(item.id);
                     setIsDrawerOpen(false);
                   }}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all ${
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-sm transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-amber-600 text-white shadow-md shadow-amber-200'
-                      : 'text-stone-700 hover:bg-stone-100 active:bg-stone-200'
+                      ? 'bg-zinc-900 text-white'
+                      : 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900'
                   }`}
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-4 h-4 shrink-0" />
                   <span>{item.label}</span>
                 </button>
               );
@@ -224,13 +226,13 @@ export const App: React.FC = () => {
         </div>
 
         {/* Drawer Footer - Logout */}
-        <div className="p-4 border-t border-stone-200 bg-stone-50">
+        <div className="p-3 border-t border-zinc-200">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl font-bold text-sm text-red-600 hover:bg-red-50 active:bg-red-100 border border-red-200 transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg font-medium text-sm text-red-600 hover:bg-red-50 border border-zinc-200 hover:border-red-200 transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
-            <span>8. Đăng xuất</span>
+            <span>Đăng xuất</span>
           </button>
         </div>
       </aside>
@@ -257,14 +259,15 @@ export const App: React.FC = () => {
 
         {activeScreen === 'today_revenue' && (
           <div className="flex-1 flex flex-col h-full">
-            <header className="h-14 sm:h-16 bg-white border-b border-stone-200 px-4 flex items-center gap-3 shrink-0">
+            <header className="h-14 bg-white border-b border-zinc-200 px-4 flex items-center gap-3 shrink-0">
               <button
                 onClick={() => setIsDrawerOpen(true)}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 transition-colors cursor-pointer"
+                aria-label="Mở menu"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <Menu className="w-4 h-4" />
               </button>
-              <h2 className="font-bold text-stone-900">Doanh thu hôm nay</h2>
+              <h2 className="font-semibold text-zinc-900 text-base">Doanh thu hôm nay</h2>
             </header>
             <TodayDashboard settings={shopSettings} />
           </div>
@@ -272,14 +275,15 @@ export const App: React.FC = () => {
 
         {activeScreen === 'cash' && (
           <div className="flex-1 flex flex-col h-full">
-            <header className="h-14 sm:h-16 bg-white border-b border-stone-200 px-4 flex items-center gap-3 shrink-0">
+            <header className="h-14 bg-white border-b border-zinc-200 px-4 flex items-center gap-3 shrink-0">
               <button
                 onClick={() => setIsDrawerOpen(true)}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 transition-colors cursor-pointer"
+                aria-label="Mở menu"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <Menu className="w-4 h-4" />
               </button>
-              <h2 className="font-bold text-stone-900">Thu chi tiền mặt</h2>
+              <h2 className="font-semibold text-zinc-900 text-base">Thu chi tiền mặt</h2>
             </header>
             <CashManagement />
           </div>
@@ -287,14 +291,15 @@ export const App: React.FC = () => {
 
         {activeScreen === 'bill_history' && (
           <div className="flex-1 flex flex-col h-full">
-            <header className="h-14 sm:h-16 bg-white border-b border-stone-200 px-4 flex items-center gap-3 shrink-0">
+            <header className="h-14 bg-white border-b border-zinc-200 px-4 flex items-center gap-3 shrink-0">
               <button
                 onClick={() => setIsDrawerOpen(true)}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 transition-colors cursor-pointer"
+                aria-label="Mở menu"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <Menu className="w-4 h-4" />
               </button>
-              <h2 className="font-bold text-stone-900">Lịch sử bill</h2>
+              <h2 className="font-semibold text-zinc-900 text-base">Lịch sử hóa đơn</h2>
             </header>
             <BillHistory settings={shopSettings} />
           </div>
@@ -302,14 +307,15 @@ export const App: React.FC = () => {
 
         {activeScreen === 'day_summary' && (
           <div className="flex-1 flex flex-col h-full">
-            <header className="h-14 sm:h-16 bg-white border-b border-stone-200 px-4 flex items-center gap-3 shrink-0 print:hidden">
+            <header className="h-14 bg-white border-b border-zinc-200 px-4 flex items-center gap-3 shrink-0 print:hidden">
               <button
                 onClick={() => setIsDrawerOpen(true)}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 transition-colors cursor-pointer"
+                aria-label="Mở menu"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <Menu className="w-4 h-4" />
               </button>
-              <h2 className="font-bold text-stone-900">Tổng kết ngày</h2>
+              <h2 className="font-semibold text-zinc-900 text-base">Tổng kết ngày</h2>
             </header>
             <DaySummary settings={shopSettings} />
           </div>
@@ -317,14 +323,15 @@ export const App: React.FC = () => {
 
         {activeScreen === 'menu_admin' && (
           <div className="flex-1 flex flex-col h-full">
-            <header className="h-14 sm:h-16 bg-white border-b border-stone-200 px-4 flex items-center gap-3 shrink-0">
+            <header className="h-14 bg-white border-b border-zinc-200 px-4 flex items-center gap-3 shrink-0">
               <button
                 onClick={() => setIsDrawerOpen(true)}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 transition-colors cursor-pointer"
+                aria-label="Mở menu"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <Menu className="w-4 h-4" />
               </button>
-              <h2 className="font-bold text-stone-900">{industry.menuTitle}</h2>
+              <h2 className="font-semibold text-zinc-900 text-base">{industry.menuTitle}</h2>
             </header>
             <MenuAdmin businessType={shopSettings.business_type} />
           </div>
@@ -332,14 +339,15 @@ export const App: React.FC = () => {
 
         {activeScreen === 'settings' && (
           <div className="flex-1 flex flex-col h-full">
-            <header className="h-14 sm:h-16 bg-white border-b border-stone-200 px-4 flex items-center gap-3 shrink-0">
+            <header className="h-14 bg-white border-b border-zinc-200 px-4 flex items-center gap-3 shrink-0">
               <button
                 onClick={() => setIsDrawerOpen(true)}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 transition-colors cursor-pointer"
+                aria-label="Mở menu"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <Menu className="w-4 h-4" />
               </button>
-              <h2 className="font-bold text-stone-900">Cài đặt thông tin tiệm</h2>
+              <h2 className="font-semibold text-zinc-900 text-base">Cài đặt thông tin tiệm</h2>
             </header>
             <ShopSettingsPage onSettingsSaved={setShopSettings} />
           </div>

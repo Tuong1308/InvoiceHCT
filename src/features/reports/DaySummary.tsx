@@ -323,15 +323,15 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-stone-100 overflow-hidden">
+    <div className="flex-1 flex flex-col h-full bg-[#F6F6F4] overflow-hidden">
       {/* Top Filter & Period Control Bar */}
-      <div className="p-4 bg-white border-b border-stone-200 shrink-0 space-y-3">
+      <div className="p-4 bg-white border-b border-zinc-200 shrink-0 space-y-3">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-amber-600" />
+            <FileText className="w-4 h-4 text-zinc-700" />
             <div>
-              <h2 className="text-lg font-bold text-stone-900 leading-tight">Tổng kết & Báo cáo</h2>
-              <p className="text-xs text-stone-500">{periodLabel}</p>
+              <h2 className="text-base font-semibold text-zinc-900 leading-tight">Tổng kết & Báo cáo</h2>
+              <p className="text-xs text-zinc-500">{periodLabel}</p>
             </div>
           </div>
 
@@ -339,7 +339,7 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
           <button
             type="button"
             onClick={handleExportGoogleSheet}
-            className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-md shadow-emerald-200 transition-all cursor-pointer shrink-0"
+            className="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer shrink-0"
             title="Tải file mở trực tiếp trên Google Sheets và Microsoft Excel"
           >
             <FileSpreadsheet className="w-4 h-4" />
@@ -348,13 +348,13 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
         </div>
 
         {/* Period Selector Tabs */}
-        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-stone-100">
-          <div className="inline-flex bg-stone-100 p-1 rounded-xl gap-1 text-xs font-bold text-stone-600">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-100">
+          <div className="inline-flex bg-zinc-100 p-0.5 rounded-lg gap-0.5 text-xs font-medium text-zinc-600 border border-zinc-200">
             <button
               type="button"
               onClick={() => setMode('today')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                mode === 'today' ? 'bg-white text-amber-700 shadow-sm' : 'hover:text-stone-900'
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                mode === 'today' ? 'bg-white text-zinc-900 shadow-sm' : 'hover:text-zinc-900'
               }`}
             >
               Hôm nay
@@ -362,8 +362,8 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
             <button
               type="button"
               onClick={() => setMode('single')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                mode === 'single' ? 'bg-white text-amber-700 shadow-sm' : 'hover:text-stone-900'
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                mode === 'single' ? 'bg-white text-zinc-900 shadow-sm' : 'hover:text-zinc-900'
               }`}
             >
               1 Ngày
@@ -371,8 +371,8 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
             <button
               type="button"
               onClick={() => setMode('range')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                mode === 'range' ? 'bg-white text-amber-700 shadow-sm' : 'hover:text-stone-900'
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                mode === 'range' ? 'bg-white text-zinc-900 shadow-sm' : 'hover:text-zinc-900'
               }`}
             >
               Nhiều ngày
@@ -380,8 +380,8 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
             <button
               type="button"
               onClick={() => setMode('month')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                mode === 'month' ? 'bg-white text-amber-700 shadow-sm' : 'hover:text-stone-900'
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                mode === 'month' ? 'bg-white text-zinc-900 shadow-sm' : 'hover:text-zinc-900'
               }`}
             >
               Theo tháng
@@ -390,50 +390,50 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
 
           {/* Inputs for selected mode */}
           {mode === 'single' && (
-            <div className="flex items-center gap-2 animate-in fade-in-50">
-              <CalendarDays className="w-4 h-4 text-stone-400" />
+            <div className="flex items-center gap-2">
+              <CalendarDays className="w-4 h-4 text-zinc-400" />
               <input
                 type="date"
                 value={singleDate}
                 onChange={(e) => setSingleDate(e.target.value)}
-                className="px-3 py-1.5 bg-stone-50 border border-stone-300 rounded-xl text-xs sm:text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="px-3 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs sm:text-sm font-medium text-zinc-800 focus:outline-none focus:border-zinc-900"
               />
             </div>
           )}
 
           {mode === 'range' && (
-            <div className="flex flex-wrap items-center gap-2 animate-in fade-in-50">
-              <CalendarRange className="w-4 h-4 text-stone-400" />
+            <div className="flex flex-wrap items-center gap-2">
+              <CalendarRange className="w-4 h-4 text-zinc-400" />
               <div className="flex items-center gap-1.5">
-                <span className="text-xs text-stone-500 font-medium">Từ:</span>
+                <span className="text-xs text-zinc-500">Từ:</span>
                 <input
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="px-2.5 py-1 bg-stone-50 border border-stone-300 rounded-xl text-xs font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="px-2.5 py-1 bg-white border border-zinc-300 rounded-lg text-xs font-medium text-zinc-800 focus:outline-none focus:border-zinc-900"
                 />
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-xs text-stone-500 font-medium">Đến:</span>
+                <span className="text-xs text-zinc-500">Đến:</span>
                 <input
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="px-2.5 py-1 bg-stone-50 border border-stone-300 rounded-xl text-xs font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="px-2.5 py-1 bg-white border border-zinc-300 rounded-lg text-xs font-medium text-zinc-800 focus:outline-none focus:border-zinc-900"
                 />
               </div>
             </div>
           )}
 
           {mode === 'month' && (
-            <div className="flex items-center gap-2 animate-in fade-in-50">
-              <Calendar className="w-4 h-4 text-stone-400" />
-              <span className="text-xs text-stone-500 font-medium">Chọn tháng:</span>
+            <div className="flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-zinc-400" />
+              <span className="text-xs text-zinc-500">Chọn tháng:</span>
               <input
                 type="month"
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="px-3 py-1.5 bg-stone-50 border border-stone-300 rounded-xl text-xs sm:text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="px-3 py-1.5 bg-white border border-zinc-300 rounded-lg text-xs sm:text-sm font-medium text-zinc-800 focus:outline-none focus:border-zinc-900"
               />
             </div>
           )}
@@ -446,12 +446,12 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>
-              <b>Đã tải file báo cáo thành công!</b> Bạn có thể mở trực tiếp bằng Microsoft Excel hoặc kéo thả vào Google Sheets/Drive để xem các cột số liệu rõ ràng.
+              <b>Đã tải file báo cáo thành công.</b> Bạn có thể mở trực tiếp bằng Microsoft Excel hoặc Google Sheets.
             </span>
           </div>
           <button
             onClick={() => setExportNotice(false)}
-            className="text-xs font-bold text-emerald-700 hover:underline"
+            className="text-xs font-medium text-emerald-700 hover:underline cursor-pointer"
           >
             Đóng
           </button>
@@ -459,55 +459,55 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
       )}
 
       {/* Report Document Body */}
-      <div className="flex-1 overflow-y-auto p-4 max-w-5xl w-full mx-auto space-y-5">
-        <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-6">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 max-w-5xl w-full mx-auto space-y-5">
+        <div className="bg-white rounded-lg p-5 sm:p-6 border border-zinc-200 space-y-6">
           {/* Report Title */}
-          <div className="text-center pb-4 border-b border-stone-200">
-            <h1 className="text-xl font-black text-stone-900 uppercase">
+          <div className="text-center pb-4 border-b border-zinc-200">
+            <h1 className="text-lg font-bold text-zinc-900 uppercase">
               Báo cáo tổng kết doanh thu
             </h1>
-            <p className="text-sm font-bold text-amber-700 mt-0.5">{periodLabel}</p>
-            <p className="text-xs text-stone-500 mt-1">{settings.shop_name} · SĐT: {settings.phone}</p>
+            <p className="text-sm font-medium text-zinc-700 mt-0.5">{periodLabel}</p>
+            <p className="text-xs text-zinc-500 mt-1">{settings.shop_name} · SĐT: {settings.phone}</p>
           </div>
 
           {/* Key Summary Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-              <span className="text-xs text-stone-500 font-semibold block">Tổng doanh thu</span>
-              <span className="text-xl font-black text-amber-700 block mt-0.5">
+            <div className="p-3.5 bg-zinc-50 rounded-lg border border-zinc-200">
+              <span className="text-xs text-zinc-500 font-medium block">Tổng doanh thu</span>
+              <span className="text-xl font-bold text-zinc-900 block mt-0.5 tabular-nums">
                 {formatVND(totalRevenue)}
               </span>
-              <span className="text-[11px] text-stone-400">
+              <span className="text-[11px] text-zinc-500 tabular-nums">
                 TM: {formatVND(cashSales, false)} | CK: {formatVND(transferSales, false)}
               </span>
             </div>
 
-            <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-              <span className="text-xs text-stone-500 font-semibold block">Tiền mặt ròng (trong két)</span>
-              <span className="text-xl font-black text-stone-900 block mt-0.5">
+            <div className="p-3.5 bg-zinc-50 rounded-lg border border-zinc-200">
+              <span className="text-xs text-zinc-500 font-medium block">Tiền mặt ròng (két)</span>
+              <span className="text-xl font-bold text-emerald-700 block mt-0.5 tabular-nums">
                 {formatVND(netCash)}
               </span>
-              <span className="text-[11px] text-stone-400">
+              <span className="text-[11px] text-zinc-500">
                 Bán hàng + Thu − Chi
               </span>
             </div>
 
-            <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-              <span className="text-xs text-stone-500 font-semibold block">Số lượng đơn</span>
-              <span className="text-xl font-black text-stone-900 block mt-0.5">
+            <div className="p-3.5 bg-zinc-50 rounded-lg border border-zinc-200">
+              <span className="text-xs text-zinc-500 font-medium block">Số lượng đơn</span>
+              <span className="text-xl font-bold text-zinc-900 block mt-0.5 tabular-nums">
                 {validBills.length} đơn
               </span>
-              <span className="text-[11px] text-stone-400">
-                {voidBills.length > 0 ? `(${voidBills.length} đơn đã huỷ)` : '0 đơn huỷ'}
+              <span className="text-[11px] text-zinc-500">
+                {voidBills.length > 0 ? `(${voidBills.length} đơn đã hủy)` : '0 đơn hủy'}
               </span>
             </div>
 
-            <div className="p-3 bg-stone-50 rounded-2xl border border-stone-200">
-              <span className="text-xs text-stone-500 font-semibold block">Thu ngoài / Chi quỹ</span>
-              <span className="text-xl font-black text-stone-900 block mt-0.5">
+            <div className="p-3.5 bg-zinc-50 rounded-lg border border-zinc-200">
+              <span className="text-xs text-zinc-500 font-medium block">Thu ngoài / Chi quỹ</span>
+              <span className="text-xl font-bold text-zinc-900 block mt-0.5 tabular-nums">
                 +{formatVND(totalIn, false)} / -{formatVND(totalOut, false)}
               </span>
-              <span className="text-[11px] text-stone-400">
+              <span className="text-[11px] text-zinc-500">
                 {activeCashEntries.length} phiếu thu chi
               </span>
             </div>
@@ -515,25 +515,25 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
 
           {/* Cash Drawer Reconciliation (Only when 1 single day is selected) */}
           {isSingleDay && (
-            <div className="p-5 bg-amber-50/70 rounded-2xl border border-amber-200 space-y-3">
+            <div className="p-4 sm:p-5 bg-zinc-50 rounded-lg border border-zinc-200 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-bold text-amber-900 text-sm uppercase tracking-wider flex items-center gap-1.5">
-                  <Wallet className="w-4 h-4 text-amber-700" />
+                <h3 className="font-semibold text-zinc-900 text-sm flex items-center gap-1.5">
+                  <Wallet className="w-4 h-4 text-zinc-700" />
                   <span>Kiểm két cuối ngày ({formatVietnamDate(activeStartDate)})</span>
                 </h3>
                 {lastSavedNote && lastSavedNote.counted_cash !== null && (
-                  <div className="flex items-center gap-2 text-xs bg-white px-3 py-1 rounded-xl border border-amber-200 shadow-xs">
-                    <span className="text-stone-500 font-medium">Đã lưu trước đó:</span>
-                    <span className="font-black text-amber-800">{formatVND(lastSavedNote.counted_cash)}</span>
+                  <div className="flex items-center gap-2 text-xs bg-white px-3 py-1 rounded-md border border-zinc-200 tabular-nums">
+                    <span className="text-zinc-500">Đã lưu:</span>
+                    <span className="font-semibold text-zinc-900">{formatVND(lastSavedNote.counted_cash)}</span>
                     <button
                       type="button"
                       onClick={() => {
                         setCountedCashStr(formatVND(lastSavedNote.counted_cash!, false));
                         setClosingNote(lastSavedNote.note || '');
                       }}
-                      className="ml-1 text-[11px] font-bold text-amber-900 underline hover:text-amber-700 cursor-pointer"
+                      className="ml-1 text-xs font-medium text-zinc-700 underline hover:text-zinc-900 cursor-pointer"
                     >
-                      Điền lại số này
+                      Điền lại
                     </button>
                   </div>
                 )}
@@ -541,16 +541,16 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
                 <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  <label className="block text-xs font-medium text-zinc-600 mb-1">
                     Tiền mặt ròng theo hệ thống
                   </label>
-                  <div className="px-3.5 py-2.5 bg-white border border-stone-200 rounded-xl font-black text-base text-stone-900">
+                  <div className="px-3 py-2 bg-white border border-zinc-200 rounded-lg font-semibold text-sm text-zinc-900 tabular-nums">
                     {formatVND(netCash)}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  <label className="block text-xs font-medium text-zinc-600 mb-1">
                     Tiền đếm thực tế trong két
                   </label>
                   <input
@@ -562,23 +562,23 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
                       const parsed = parseVND(e.target.value);
                       setCountedCashStr(parsed > 0 ? formatVND(parsed, false) : '');
                     }}
-                    className="w-full px-3.5 py-2.5 bg-white border border-amber-300 rounded-xl font-bold text-base text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg font-semibold text-sm text-zinc-900 focus:outline-none focus:border-zinc-900 tabular-nums"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-stone-600 mb-1">
+                  <label className="block text-xs font-medium text-zinc-600 mb-1">
                     Chênh lệch (Thực tế − Hệ thống)
                   </label>
                   <div
-                    className={`px-3.5 py-2.5 rounded-xl font-black text-base border ${
+                    className={`px-3 py-2 rounded-lg font-semibold text-sm border tabular-nums ${
                       discrepancy === null
-                        ? 'bg-stone-100 text-stone-400 border-stone-200'
+                        ? 'bg-zinc-100 text-zinc-400 border-zinc-200'
                         : discrepancy === 0
-                        ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                         : discrepancy > 0
-                        ? 'bg-blue-100 text-blue-800 border-blue-300'
-                        : 'bg-red-100 text-red-800 border-red-300'
+                        ? 'bg-blue-50 text-blue-800 border-blue-200'
+                        : 'bg-red-50 text-red-800 border-red-200'
                     }`}
                   >
                     {discrepancy === null
@@ -592,19 +592,19 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-2 pt-2">
+              <div className="flex flex-col sm:flex-row gap-2 pt-1">
                 <input
                   type="text"
-                  placeholder="Ghi chú chốt két (tuỳ chọn)..."
+                  placeholder="Ghi chú chốt két (tùy chọn)..."
                   value={closingNote}
                   onChange={(e) => setClosingNote(e.target.value)}
-                  className="flex-1 px-3 py-2 bg-white border border-stone-200 rounded-xl text-xs text-stone-900 focus:outline-none"
+                  className="flex-1 px-3 py-2 bg-white border border-zinc-300 rounded-lg text-xs text-zinc-900 focus:outline-none focus:border-zinc-900"
                 />
                 <button
                   type="button"
                   disabled={isSavingNote}
                   onClick={handleSaveDayNote}
-                  className="px-4 py-2 bg-stone-900 hover:bg-stone-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>Lưu chốt két</span>
@@ -612,7 +612,7 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
               </div>
 
               {savedSuccess && (
-                <p className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
+                <p className="text-xs text-emerald-700 font-medium flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Đã lưu thông tin chốt két!
                 </p>
               )}
@@ -621,31 +621,31 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
 
           {/* Section: Items Sold Table */}
           <div className="space-y-2">
-            <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wider flex items-center gap-1.5">
-              <ItemIcon className="w-4 h-4 text-amber-600" />
+            <h3 className="font-semibold text-zinc-900 text-sm flex items-center gap-1.5">
+              <ItemIcon className="w-4 h-4 text-zinc-700" />
               <span>Bảng {industry.itemsSoldTitle.toLowerCase()} ({itemsSold.length})</span>
             </h3>
 
             {isLoading ? (
-              <p className="text-xs text-stone-400">Đang tải dữ liệu...</p>
+              <p className="text-xs text-zinc-400">Đang tải dữ liệu...</p>
             ) : itemsSold.length === 0 ? (
-              <p className="text-xs text-stone-400 italic">Không có {industry.itemWord} nào bán được trong kỳ này</p>
+              <p className="text-xs text-zinc-400">Không có {industry.itemWord} nào bán được trong kỳ này</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs sm:text-sm border-collapse">
                   <thead>
-                    <tr className="border-b border-stone-200 text-stone-500 text-xs font-semibold">
-                      <th className="py-2 text-left">{industry.itemNameLabel}</th>
-                      <th className="py-2 text-center">Số lượng</th>
-                      <th className="py-2 text-right">Tổng thành tiền</th>
+                    <tr className="border-b border-zinc-200 text-zinc-500 text-xs font-medium">
+                      <th className="py-2 text-left font-medium">{industry.itemNameLabel}</th>
+                      <th className="py-2 text-center font-medium">Số lượng</th>
+                      <th className="py-2 text-right font-medium">Tổng thành tiền</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100">
+                  <tbody className="divide-y divide-zinc-100">
                     {itemsSold.map((item, idx) => (
                       <tr key={idx}>
-                        <td className="py-2 font-medium text-stone-900">{item.name}</td>
-                        <td className="py-2 text-center font-bold text-amber-800">{item.qty}</td>
-                        <td className="py-2 text-right font-bold text-stone-800">{formatVND(item.total)}</td>
+                        <td className="py-2 font-medium text-zinc-900">{item.name}</td>
+                        <td className="py-2 text-center font-semibold text-zinc-900 tabular-nums">{item.qty}</td>
+                        <td className="py-2 text-right font-semibold text-zinc-900 tabular-nums">{formatVND(item.total)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -656,43 +656,43 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
 
           {/* Section: Bills List */}
           <div className="space-y-2">
-            <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wider flex items-center gap-1.5">
-              <Receipt className="w-4 h-4 text-amber-600" />
-              <span>Danh sách hoá đơn ({bills.length})</span>
+            <h3 className="font-semibold text-zinc-900 text-sm flex items-center gap-1.5">
+              <Receipt className="w-4 h-4 text-zinc-700" />
+              <span>Danh sách hóa đơn ({bills.length})</span>
             </h3>
 
             {isLoading ? (
-              <p className="text-xs text-stone-400">Đang tải dữ liệu...</p>
+              <p className="text-xs text-zinc-400">Đang tải dữ liệu...</p>
             ) : bills.length === 0 ? (
-              <p className="text-xs text-stone-400 italic">Không có hoá đơn nào trong khoảng thời gian này</p>
+              <p className="text-xs text-zinc-400">Không có hóa đơn nào trong khoảng thời gian này</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-stone-200 text-stone-500 font-semibold">
-                      <th className="py-1.5 text-left">Mã bill</th>
-                      <th className="py-1.5 text-left">Ngày</th>
-                      <th className="py-1.5 text-left">Giờ</th>
-                      <th className="py-1.5 text-left">Phương thức</th>
-                      <th className="py-1.5 text-left">Trạng thái</th>
-                      <th className="py-1.5 text-right">Tổng tiền</th>
+                    <tr className="border-b border-zinc-200 text-zinc-500 font-medium">
+                      <th className="py-1.5 text-left font-medium">Mã đơn</th>
+                      <th className="py-1.5 text-left font-medium">Ngày</th>
+                      <th className="py-1.5 text-left font-medium">Giờ</th>
+                      <th className="py-1.5 text-left font-medium">Phương thức</th>
+                      <th className="py-1.5 text-left font-medium">Trạng thái</th>
+                      <th className="py-1.5 text-right font-medium">Tổng tiền</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100">
+                  <tbody className="divide-y divide-zinc-100">
                     {bills.map((b) => (
                       <tr key={b.id} className={b.status === 'void' ? 'opacity-50 line-through' : ''}>
-                        <td className="py-1.5 font-mono font-bold">{b.code}</td>
-                        <td className="py-1.5 text-stone-500">{formatVietnamDate(b.business_date)}</td>
-                        <td className="py-1.5 text-stone-500">{formatVietnamTime(b.created_at)}</td>
+                        <td className="py-1.5 font-mono font-medium">{b.code}</td>
+                        <td className="py-1.5 text-zinc-500 tabular-nums">{formatVietnamDate(b.business_date)}</td>
+                        <td className="py-1.5 text-zinc-500 tabular-nums">{formatVietnamTime(b.created_at)}</td>
                         <td className="py-1.5">{b.payment_method === 'cash' ? 'Tiền mặt' : 'Chuyển khoản'}</td>
                         <td className="py-1.5">
                           {b.status === 'void' ? (
-                            <span className="text-red-600 font-bold">Đã huỷ</span>
+                            <span className="text-red-600 font-medium">Đã hủy</span>
                           ) : (
-                            <span className="text-emerald-700 font-semibold">Hợp lệ</span>
+                            <span className="text-emerald-700 font-medium">Hợp lệ</span>
                           )}
                         </td>
-                        <td className="py-1.5 text-right font-bold">{formatVND(b.total)}</td>
+                        <td className="py-1.5 text-right font-semibold tabular-nums">{formatVND(b.total)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -703,49 +703,49 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
 
           {/* Section: Cash entries list */}
           <div className="space-y-2">
-            <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wider flex items-center gap-1.5">
-              <Wallet className="w-4 h-4 text-amber-600" />
+            <h3 className="font-semibold text-zinc-900 text-sm flex items-center gap-1.5">
+              <Wallet className="w-4 h-4 text-zinc-700" />
               <span>Danh sách thu chi quỹ ({cashEntries.length})</span>
             </h3>
 
             {isLoading ? (
-              <p className="text-xs text-stone-400">Đang tải dữ liệu...</p>
+              <p className="text-xs text-zinc-400">Đang tải dữ liệu...</p>
             ) : cashEntries.length === 0 ? (
-              <p className="text-xs text-stone-400 italic">Không có khoản thu chi nào trong kỳ này</p>
+              <p className="text-xs text-zinc-400">Không có khoản thu chi nào trong kỳ này</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-stone-200 text-stone-500 font-semibold">
-                      <th className="py-1.5 text-left">Loại</th>
-                      <th className="py-1.5 text-left">Ngày</th>
-                      <th className="py-1.5 text-left">Giờ</th>
-                      <th className="py-1.5 text-left">Ghi chú</th>
-                      <th className="py-1.5 text-left">Trạng thái</th>
-                      <th className="py-1.5 text-right">Số tiền</th>
+                    <tr className="border-b border-zinc-200 text-zinc-500 font-medium">
+                      <th className="py-1.5 text-left font-medium">Loại</th>
+                      <th className="py-1.5 text-left font-medium">Ngày</th>
+                      <th className="py-1.5 text-left font-medium">Giờ</th>
+                      <th className="py-1.5 text-left font-medium">Ghi chú</th>
+                      <th className="py-1.5 text-left font-medium">Trạng thái</th>
+                      <th className="py-1.5 text-right font-medium">Số tiền</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100">
+                  <tbody className="divide-y divide-zinc-100">
                     {cashEntries.map((c) => (
                       <tr key={c.id} className={c.status === 'void' ? 'opacity-50 line-through' : ''}>
-                        <td className="py-1.5 font-semibold">
+                        <td className="py-1.5 font-medium">
                           {c.type === 'in' ? (
                             <span className="text-emerald-700">Thu ngoài</span>
                           ) : (
                             <span className="text-red-700">Chi tiền</span>
                           )}
                         </td>
-                        <td className="py-1.5 text-stone-500">{formatVietnamDate(c.business_date)}</td>
-                        <td className="py-1.5 text-stone-500">{formatVietnamTime(c.created_at)}</td>
+                        <td className="py-1.5 text-zinc-500 tabular-nums">{formatVietnamDate(c.business_date)}</td>
+                        <td className="py-1.5 text-zinc-500 tabular-nums">{formatVietnamTime(c.created_at)}</td>
                         <td className="py-1.5">{c.note}</td>
                         <td className="py-1.5">
                           {c.status === 'void' ? (
-                            <span className="text-red-600 font-bold">Đã huỷ</span>
+                            <span className="text-red-600 font-medium">Đã hủy</span>
                           ) : (
-                            <span className="text-emerald-700 font-semibold">Hợp lệ</span>
+                            <span className="text-emerald-700 font-medium">Hợp lệ</span>
                           )}
                         </td>
-                        <td className="py-1.5 text-right font-bold">
+                        <td className="py-1.5 text-right font-semibold tabular-nums">
                           {c.type === 'in' ? `+${formatVND(c.amount)}` : `-${formatVND(c.amount)}`}
                         </td>
                       </tr>
