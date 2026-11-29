@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { BusinessType, ShopSettings } from '../../types/database';
 import { api } from '../../lib/api';
-import { Coffee, Shirt, Store, MapPin, Phone, Loader2, LogOut } from 'lucide-react';
+import { Coffee, Shirt, Loader2, LogOut } from 'lucide-react';
 
 interface ShopOnboardingProps {
   onComplete: (settings: ShopSettings) => void;
@@ -52,21 +52,21 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F6F4] flex items-center justify-center p-4">
-      <div className="w-full max-w-xl bg-white rounded-xl shadow-sm border border-zinc-200 overflow-hidden">
+    <div data-industry={businessType} className="min-h-screen bg-canvas flex items-center justify-center p-4">
+      <div className="w-full max-w-xl bg-surface rounded-[6px] border border-line overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-zinc-200 flex items-center justify-between">
+        <div className="px-6 py-5 border-b border-line flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-zinc-900 rounded-lg flex items-center justify-center text-white shrink-0">
+            <div className="w-10 h-10 bg-brand rounded-[6px] flex items-center justify-center text-brand-ink shrink-0">
               {businessType === 'fashion' ? (
-                <Shirt className="w-4 h-4" />
+                <Shirt className="w-5 h-5" />
               ) : (
-                <Coffee className="w-4 h-4" />
+                <Coffee className="w-5 h-5" />
               )}
             </div>
             <div>
-              <h1 className="text-base font-semibold text-zinc-900">Thiết lập cửa hàng mới</h1>
-              <p className="text-xs text-zinc-500 mt-0.5">
+              <h1 className="text-base font-semibold text-ink">Thiết lập cửa hàng mới</h1>
+              <p className="text-xs text-ink-muted mt-0.5">
                 Chọn mô hình kinh doanh để cấu hình danh mục mặc định
               </p>
             </div>
@@ -74,7 +74,7 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
           <button
             type="button"
             onClick={onLogout}
-            className="p-2 rounded-lg border border-zinc-200 hover:bg-zinc-100 text-zinc-600 text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="min-h-[44px] px-3 py-2 rounded-[6px] border border-line hover:bg-surface-muted text-ink-muted text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors duration-150"
             title="Đăng xuất"
           >
             <LogOut className="w-4 h-4" />
@@ -86,33 +86,33 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {/* Business Type Selector */}
           <div>
-            <label className="block text-xs font-medium text-zinc-700 mb-2">
+            <label className="block text-xs font-medium text-ink mb-2">
               Ngành hàng kinh doanh *
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => handleSelectType('fashion')}
-                className={`p-3.5 rounded-lg border text-left transition-colors flex items-start gap-3 cursor-pointer ${
+                className={`min-h-[64px] p-3.5 rounded-[6px] border text-left transition-colors duration-150 flex items-start gap-3 cursor-pointer ${
                   businessType === 'fashion'
-                    ? 'border-zinc-900 bg-zinc-50 ring-1 ring-zinc-900'
-                    : 'border-zinc-200 hover:border-zinc-300 bg-white'
+                    ? 'border-brand bg-brand-soft'
+                    : 'border-line hover:border-line-strong bg-surface'
                 }`}
               >
                 <div
-                  className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 ${
+                  className={`w-9 h-9 rounded-[6px] flex items-center justify-center shrink-0 ${
                     businessType === 'fashion'
-                      ? 'bg-zinc-900 text-white'
-                      : 'bg-zinc-100 text-zinc-500'
+                      ? 'bg-brand text-brand-ink'
+                      : 'bg-surface-muted text-ink-muted'
                   }`}
                 >
                   <Shirt className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-semibold text-sm text-zinc-900 block">
+                  <span className="font-semibold text-sm text-ink block">
                     Quần Áo / Thời Trang
                   </span>
-                  <span className="text-xs text-zinc-500 block mt-0.5">
+                  <span className="text-xs text-ink-muted block mt-0.5">
                     Áo thun, Sơ mi, Quần Jean, Váy đầm...
                   </span>
                 </div>
@@ -121,26 +121,26 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
               <button
                 type="button"
                 onClick={() => handleSelectType('beverage')}
-                className={`p-3.5 rounded-lg border text-left transition-colors flex items-start gap-3 cursor-pointer ${
+                className={`min-h-[64px] p-3.5 rounded-[6px] border text-left transition-colors duration-150 flex items-start gap-3 cursor-pointer ${
                   businessType === 'beverage'
-                    ? 'border-zinc-900 bg-zinc-50 ring-1 ring-zinc-900'
-                    : 'border-zinc-200 hover:border-zinc-300 bg-white'
+                    ? 'border-brand bg-brand-soft'
+                    : 'border-line hover:border-line-strong bg-surface'
                 }`}
               >
                 <div
-                  className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 ${
+                  className={`w-9 h-9 rounded-[6px] flex items-center justify-center shrink-0 ${
                     businessType === 'beverage'
-                      ? 'bg-zinc-900 text-white'
-                      : 'bg-zinc-100 text-zinc-500'
+                      ? 'bg-brand text-brand-ink'
+                      : 'bg-surface-muted text-ink-muted'
                   }`}
                 >
                   <Coffee className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-semibold text-sm text-zinc-900 block">
+                  <span className="font-semibold text-sm text-ink block">
                     Tiệm Nước & Bánh
                   </span>
-                  <span className="text-xs text-zinc-500 block mt-0.5">
+                  <span className="text-xs text-ink-muted block mt-0.5">
                     Cà phê, Trà sữa, Matcha, Bánh ngọt...
                   </span>
                 </div>
@@ -150,67 +150,69 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
 
           {/* Shop Details */}
           <div className="space-y-3">
-            <label className="block text-xs font-medium text-zinc-700">
-              Thông tin cửa hàng (In trên hóa đơn)
-            </label>
-
-            <div className="relative">
-              <Store className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <div>
+              <label className="block text-xs font-medium text-ink mb-1.5">
+                Tên cửa hàng (In trên hóa đơn) *
+              </label>
               <input
                 type="text"
                 required
                 placeholder="Tên cửa hàng *"
                 value={shopName}
                 onChange={(e) => setShopName(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm font-medium text-zinc-900 focus:outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900"
+                className="w-full min-h-[44px] px-3.5 py-2 bg-surface border border-line-strong rounded-[6px] text-sm font-medium text-ink focus:outline-none focus:border-brand"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="relative">
-                <Phone className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <div>
+                <label className="block text-xs font-medium text-ink mb-1.5">
+                  Số điện thoại
+                </label>
                 <input
                   type="text"
                   placeholder="Số điện thoại"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm text-zinc-900 focus:outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900"
+                  className="w-full min-h-[44px] px-3.5 py-2 bg-surface border border-line-strong rounded-[6px] text-sm text-ink focus:outline-none focus:border-brand"
                 />
               </div>
 
-              <div className="relative">
-                <MapPin className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <div>
+                <label className="block text-xs font-medium text-ink mb-1.5">
+                  Địa chỉ cửa hàng
+                </label>
                 <input
                   type="text"
                   placeholder="Địa chỉ cửa hàng"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm text-zinc-900 focus:outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900"
+                  className="w-full min-h-[44px] px-3.5 py-2 bg-surface border border-line-strong rounded-[6px] text-sm text-ink focus:outline-none focus:border-brand"
                 />
               </div>
             </div>
           </div>
 
           {/* Sample Data Option */}
-          <label className="flex items-start gap-3 p-3.5 rounded-lg bg-zinc-50 border border-zinc-200 cursor-pointer hover:bg-zinc-100/70 transition-colors">
+          <label className="flex items-start gap-3 p-3.5 rounded-[6px] bg-surface-muted border border-line cursor-pointer hover:bg-line/50 transition-colors duration-150">
             <input
               type="checkbox"
               checked={withSampleData}
               onChange={(e) => setWithSampleData(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded accent-zinc-900"
+              className="mt-0.5 w-4 h-4 rounded accent-brand"
             />
             <div className="text-xs">
-              <span className="font-medium text-zinc-900 block">
+              <span className="font-medium text-ink block">
                 Tạo sẵn danh mục & {businessType === 'fashion' ? 'sản phẩm quần áo mẫu' : 'món nước mẫu'}
               </span>
-              <span className="text-zinc-500 block mt-0.5">
+              <span className="text-ink-muted block mt-0.5">
                 Bạn vẫn có thể thêm, sửa hoặc xóa tùy ý sau khi vào hệ thống.
               </span>
             </div>
           </label>
 
           {errorMsg && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs font-medium">
+            <div className="p-3 bg-danger-soft border border-danger/30 rounded-[6px] text-danger text-xs font-medium">
               {errorMsg}
             </div>
           )}
@@ -218,7 +220,7 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 cursor-pointer"
+            className="w-full min-h-[48px] py-2.5 bg-brand hover:bg-brand-hover text-brand-ink font-semibold rounded-[6px] transition-colors duration-150 flex items-center justify-center gap-2 text-sm disabled:opacity-50 cursor-pointer"
           >
             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
             <span>Hoàn tất & Vào bán hàng</span>

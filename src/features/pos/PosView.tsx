@@ -84,46 +84,47 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-[#F6F6F4] overflow-hidden relative">
+    <div className="flex-1 flex flex-col h-full bg-canvas overflow-hidden relative">
       {/* Top POS Header */}
-      <header className="h-14 bg-white border-b border-zinc-200 px-3 sm:px-4 flex items-center justify-between gap-3 shrink-0 select-none z-10">
+      <header className="h-14 bg-surface border-b border-line px-3 sm:px-4 flex items-center justify-between gap-3 shrink-0 select-none z-10">
         {/* Left: Hamburger Button */}
         <button
           type="button"
           onClick={onOpenDrawer}
-          className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 transition-colors shrink-0 cursor-pointer"
-          aria-label="Menu"
+          className="w-11 h-11 flex items-center justify-center rounded-[6px] border border-line bg-surface hover:bg-surface-muted text-ink transition-colors duration-150 shrink-0 cursor-pointer"
+          aria-label="Mở menu"
         >
-          <Menu className="w-4 h-4" />
+          <Menu className="w-5 h-5" />
         </button>
 
         {/* Center: Search Box */}
         <div className="flex-1 max-w-md relative">
-          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder={industry.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-8 py-2 bg-zinc-50 border border-zinc-200 rounded-lg text-xs sm:text-sm font-normal focus:outline-none focus:bg-white focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 transition-colors text-zinc-900 placeholder:text-zinc-400"
+            className="w-full min-h-[44px] pl-9 pr-10 py-2 bg-surface-muted border border-line rounded-[6px] text-sm font-normal focus:outline-none focus:bg-surface focus:border-brand transition-colors duration-150 text-ink placeholder:text-ink-muted"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 p-0.5 cursor-pointer"
+              className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-ink-muted hover:text-ink cursor-pointer"
+              aria-label="Xóa tìm kiếm"
             >
               <X className="w-4 h-4" />
             </button>
           )}
         </div>
 
-        {/* Right: Shop Name / Title */}
+        {/* Right: Shop Name */}
         <div className="hidden sm:block text-right">
-          <h1 className="font-semibold text-zinc-900 text-sm truncate max-w-[220px]">
+          <h1 className="font-semibold text-ink text-sm truncate max-w-[220px]">
             {shopSettings.shop_name}
           </h1>
-          <span className="text-xs text-zinc-500">Bán hàng tại quầy</span>
+          <span className="text-xs text-ink-muted">Bán tại quầy</span>
         </div>
       </header>
 
@@ -181,8 +182,8 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
 
       {/* Success Notification Toast */}
       {successToast && (
-        <div className="fixed top-4 right-4 z-50 bg-zinc-900 text-white px-4 py-2.5 rounded-lg shadow-lg border border-zinc-800 flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="fixed top-4 right-4 z-50 bg-ink text-surface px-4 py-3 rounded-[10px] shadow-overlay flex items-center gap-2.5">
+          <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
           <span className="font-medium text-sm">{successToast}</span>
         </div>
       )}

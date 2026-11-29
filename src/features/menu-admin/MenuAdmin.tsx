@@ -133,36 +133,36 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
     : products;
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-[#F6F6F4] overflow-hidden">
+    <div className="flex-1 flex flex-col h-full bg-canvas overflow-hidden">
       {/* Header */}
-      <div className="px-4 sm:px-6 py-3.5 bg-white border-b border-zinc-200 shrink-0 flex items-center justify-between">
+      <div className="px-4 sm:px-6 py-3 bg-surface border-b border-line shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <MenuIcon className="w-4 h-4 text-zinc-700" />
-          <h2 className="text-base font-semibold text-zinc-900">{industry.menuTitle}</h2>
+          <MenuIcon className="w-4 h-4 text-ink-muted" />
+          <h2 className="text-base font-semibold text-ink">{industry.menuTitle}</h2>
         </div>
 
         <button
           type="button"
           onClick={() => handleOpenProductModal()}
-          className="px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="min-h-[44px] px-4 py-2 bg-brand hover:bg-brand-hover text-brand-ink rounded-[6px] text-xs font-semibold flex items-center gap-1.5 transition-colors duration-150 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>{industry.addItemLabel}</span>
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-5">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
         {/* Category Management Bar */}
-        <div className="bg-white rounded-lg p-4 border border-zinc-200 space-y-3">
+        <section className="bg-surface rounded-[6px] p-4 border border-line space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-zinc-900 text-xs flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-zinc-600" />
+            <h3 className="font-semibold text-ink text-xs flex items-center gap-1.5">
+              <Layers className="w-4 h-4 text-ink-muted" />
               <span>{industry.categoryLabel}</span>
             </h3>
             <button
               type="button"
               onClick={() => setEditingCategory({ name: '', sort: categories.length + 1, active: true })}
-              className="text-xs font-medium text-zinc-700 hover:text-zinc-900 flex items-center gap-1 cursor-pointer"
+              className="min-h-[36px] px-2 text-xs font-medium text-brand hover:text-brand-hover flex items-center gap-1 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> Thêm danh mục
             </button>
@@ -175,10 +175,10 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                 <div
                   key={cat.id}
                   onClick={() => setSelectedCatId(cat.id)}
-                  className={`group px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-2 cursor-pointer transition-colors shrink-0 ${
+                  className={`group min-h-[40px] px-3 py-1.5 rounded-[6px] border text-xs font-medium flex items-center gap-2 cursor-pointer transition-colors duration-150 shrink-0 ${
                     isSelected
-                      ? 'bg-zinc-900 text-white border-zinc-900'
-                      : 'bg-zinc-50 border-zinc-200 text-zinc-700 hover:bg-zinc-100'
+                      ? 'bg-brand text-brand-ink border-brand'
+                      : 'bg-surface-muted border-line text-ink hover:bg-line'
                   } ${!cat.active ? 'opacity-50 line-through' : ''}`}
                 >
                   <span>{cat.name}</span>
@@ -189,7 +189,8 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                         e.stopPropagation();
                         setEditingCategory(cat);
                       }}
-                      className="p-1 hover:bg-black/10 rounded"
+                      className="p-1.5 hover:bg-ink/10 rounded-[6px] cursor-pointer"
+                      aria-label="Sửa danh mục"
                     >
                       <Edit2 className="w-3 h-3" />
                     </button>
@@ -199,7 +200,8 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                         e.stopPropagation();
                         handleToggleCategoryActive(cat);
                       }}
-                      className="p-1 hover:bg-black/10 rounded"
+                      className="p-1.5 hover:bg-ink/10 rounded-[6px] cursor-pointer"
+                      aria-label={cat.active ? 'Ẩn danh mục' : 'Hiện danh mục'}
                     >
                       {cat.active ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
                     </button>
@@ -208,15 +210,15 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
               );
             })}
           </div>
-        </div>
+        </section>
 
         {/* Products Table for Selected Category */}
-        <div className="bg-white rounded-lg p-5 border border-zinc-200 space-y-4">
+        <section className="bg-surface rounded-[6px] p-5 border border-line space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <h3 className="font-semibold text-zinc-900 text-sm">
+            <h3 className="font-semibold text-ink text-sm">
               Danh sách {industry.itemWord} ({filteredProducts.length})
             </h3>
-            <span className="text-xs text-zinc-500">
+            <span className="text-xs text-ink-muted">
               {industry.itemWordCap} đã ẩn sẽ không hiển thị trên màn hình bán hàng
             </span>
           </div>
@@ -224,7 +226,7 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-xs sm:text-sm border-collapse">
               <thead>
-                <tr className="border-b border-zinc-200 text-zinc-500 font-medium text-xs">
+                <tr className="border-b border-line text-ink-muted font-medium text-xs">
                   <th className="py-2 text-left font-medium">Thứ tự</th>
                   <th className="py-2 text-left font-medium">{industry.itemNameLabel}</th>
                   <th className="py-2 text-left font-medium">Danh mục</th>
@@ -233,56 +235,57 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                   <th className="py-2 text-right font-medium">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-line">
                 {filteredProducts.map((prod) => {
                   const cat = categories.find((c) => c.id === prod.category_id);
                   return (
                     <tr
                       key={prod.id}
-                      className={`hover:bg-zinc-50 ${!prod.active ? 'opacity-50 bg-zinc-50/50' : ''}`}
+                      className={`hover:bg-surface-muted ${!prod.active ? 'opacity-50' : ''}`}
                     >
-                      <td className="py-3 font-mono text-zinc-500 tabular-nums">{prod.sort}</td>
-                      <td className="py-3 font-medium text-zinc-900">
+                      <td className="py-2.5 font-mono text-ink-muted tabular-nums">{prod.sort}</td>
+                      <td className="py-2.5 font-medium text-ink">
                         {prod.name}
                         {!prod.active && (
-                          <span className="ml-2 text-xs text-zinc-400 font-normal">
+                          <span className="ml-2 text-xs text-ink-muted font-normal">
                             (Đang ẩn)
                           </span>
                         )}
                       </td>
-                      <td className="py-3 text-zinc-600">{cat?.name || '--'}</td>
-                      <td className="py-3 text-right font-semibold text-zinc-900 tabular-nums">
+                      <td className="py-2.5 text-ink-muted">{cat?.name || '--'}</td>
+                      <td className="py-2.5 text-right font-semibold text-ink tabular-nums">
                         {formatVND(prod.price)}
                       </td>
-                      <td className="py-3 text-center">
+                      <td className="py-2.5 text-center">
                         <button
                           type="button"
                           onClick={() => handleToggleProductActive(prod)}
-                          className={`px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${
+                          className={`min-h-[36px] px-2.5 py-1 rounded-[6px] text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${
                             prod.active
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                              : 'bg-zinc-100 text-zinc-600 border border-zinc-200'
+                              ? 'bg-success-soft text-success border border-success/30'
+                              : 'bg-surface-muted text-ink-muted border border-line'
                           }`}
                         >
                           {prod.active ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
                           <span>{prod.active ? 'Đang bán' : 'Ẩn'}</span>
                         </button>
                       </td>
-                      <td className="py-3 text-right">
+                      <td className="py-2.5 text-right">
                         <div className="inline-flex items-center gap-1.5 justify-end">
                           <button
                             type="button"
                             onClick={() => handleOpenProductModal(prod)}
-                            className="px-2.5 py-1.5 rounded-md border border-zinc-200 hover:bg-zinc-100 text-zinc-700 text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
+                            className="min-h-[36px] px-2.5 py-1.5 rounded-[6px] border border-line hover:bg-surface-muted text-ink text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
                           >
-                            <Edit2 className="w-3 h-3 text-zinc-500" />
+                            <Edit2 className="w-3 h-3 text-ink-muted" />
                             <span>Sửa</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDeleteProduct(prod)}
-                            className="p-1.5 rounded-md border border-zinc-200 hover:bg-red-50 hover:border-red-200 text-zinc-400 hover:text-red-600 transition-colors cursor-pointer"
+                            className="w-9 h-9 flex items-center justify-center rounded-[6px] border border-line hover:bg-danger-soft hover:border-danger/30 text-ink-muted hover:text-danger transition-colors duration-150 cursor-pointer"
                             title="Xóa món"
+                            aria-label="Xóa món"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -294,25 +297,25 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
       </div>
 
       {/* Category Modal */}
       {editingCategory && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-zinc-950/40"
+            className="fixed inset-0 bg-ink/40"
             onClick={() => setEditingCategory(null)}
           />
           <form
             onSubmit={handleSaveCategory}
-            className="relative bg-white rounded-xl p-5 max-w-sm w-full space-y-4 z-50 shadow-xl border border-zinc-200"
+            className="relative bg-surface rounded-[10px] p-5 max-w-sm w-full space-y-4 z-50 shadow-overlay border border-line"
           >
-            <h4 className="font-semibold text-zinc-900 text-base">
+            <h4 className="font-semibold text-ink text-base">
               {editingCategory.id ? 'Sửa danh mục' : 'Thêm danh mục'}
             </h4>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 mb-1">
+              <label className="block text-xs font-medium text-ink mb-1.5">
                 Tên danh mục *
               </label>
               <input
@@ -322,11 +325,11 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                 onChange={(e) =>
                   setEditingCategory({ ...editingCategory, name: e.target.value })
                 }
-                className="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-900"
+                className="w-full min-h-[44px] px-3 py-2 bg-surface border border-line-strong rounded-[6px] text-sm focus:outline-none focus:border-brand"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-zinc-700 mb-1">
+              <label className="block text-xs font-medium text-ink mb-1.5">
                 Thứ tự sắp xếp
               </label>
               <input
@@ -338,20 +341,20 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                     sort: parseInt(e.target.value, 10) || 0,
                   })
                 }
-                className="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-900"
+                className="w-full min-h-[44px] px-3 py-2 bg-surface border border-line-strong rounded-[6px] text-sm focus:outline-none focus:border-brand"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setEditingCategory(null)}
-                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-300 hover:bg-zinc-50 cursor-pointer"
+                className="min-h-[44px] px-4 py-2 text-xs font-medium rounded-[6px] border border-line-strong hover:bg-surface-muted cursor-pointer"
               >
                 Hủy
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white cursor-pointer"
+                className="min-h-[44px] px-4 py-2 text-xs font-semibold rounded-[6px] bg-brand hover:bg-brand-hover text-brand-ink cursor-pointer"
               >
                 Lưu danh mục
               </button>
@@ -364,19 +367,19 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
       {editingProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-zinc-950/40"
+            className="fixed inset-0 bg-ink/40"
             onClick={() => setEditingProduct(null)}
           />
           <form
             onSubmit={handleSaveProduct}
-            className="relative bg-white rounded-xl p-5 max-w-md w-full space-y-4 z-50 shadow-xl border border-zinc-200"
+            className="relative bg-surface rounded-[10px] p-5 max-w-md w-full space-y-4 z-50 shadow-overlay border border-line"
           >
-            <h4 className="font-semibold text-zinc-900 text-base">
+            <h4 className="font-semibold text-ink text-base">
               {editingProduct.id ? `Sửa thông tin ${industry.itemWord}` : industry.addItemLabel}
             </h4>
 
             <div>
-              <label className="block text-xs font-medium text-zinc-700 mb-1">
+              <label className="block text-xs font-medium text-ink mb-1.5">
                 {industry.itemNameLabel} *
               </label>
               <input
@@ -387,13 +390,13 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                 onChange={(e) =>
                   setEditingProduct({ ...editingProduct, name: e.target.value })
                 }
-                className="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-900 font-medium"
+                className="w-full min-h-[44px] px-3 py-2 bg-surface border border-line-strong rounded-[6px] text-sm focus:outline-none focus:border-brand font-medium"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-zinc-700 mb-1">
+                <label className="block text-xs font-medium text-ink mb-1.5">
                   Giá bán (VND) *
                 </label>
                 <input
@@ -406,12 +409,12 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                     const parsed = parseVND(e.target.value);
                     setProductPriceStr(parsed > 0 ? formatVND(parsed, false) : '');
                   }}
-                  className="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-900 font-semibold text-zinc-900 tabular-nums"
+                  className="w-full min-h-[44px] px-3 py-2 bg-surface border border-line-strong rounded-[6px] text-sm focus:outline-none focus:border-brand font-semibold text-ink tabular-nums"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-700 mb-1">
+                <label className="block text-xs font-medium text-ink mb-1.5">
                   Danh mục
                 </label>
                 <select
@@ -419,7 +422,7 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                   onChange={(e) =>
                     setEditingProduct({ ...editingProduct, category_id: e.target.value })
                   }
-                  className="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-900"
+                  className="w-full min-h-[44px] px-3 py-2 bg-surface border border-line-strong rounded-[6px] text-sm focus:outline-none focus:border-brand"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -431,7 +434,7 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-zinc-700 mb-1">
+              <label className="block text-xs font-medium text-ink mb-1.5">
                 Thứ tự sắp xếp
               </label>
               <input
@@ -443,7 +446,7 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                     sort: parseInt(e.target.value, 10) || 0,
                   })
                 }
-                className="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg text-xs focus:outline-none focus:border-zinc-900"
+                className="w-full min-h-[44px] px-3 py-2 bg-surface border border-line-strong rounded-[6px] text-xs focus:outline-none focus:border-brand"
               />
             </div>
 
@@ -451,13 +454,13 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
               <button
                 type="button"
                 onClick={() => setEditingProduct(null)}
-                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-zinc-300 hover:bg-zinc-50 cursor-pointer"
+                className="min-h-[44px] px-4 py-2 text-xs font-medium rounded-[6px] border border-line-strong hover:bg-surface-muted cursor-pointer"
               >
                 Hủy
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white cursor-pointer"
+                className="min-h-[44px] px-4 py-2 text-xs font-semibold rounded-[6px] bg-brand hover:bg-brand-hover text-brand-ink cursor-pointer"
               >
                 Lưu món
               </button>
