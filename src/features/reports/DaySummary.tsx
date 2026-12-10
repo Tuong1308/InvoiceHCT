@@ -142,6 +142,7 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
     .reduce((sum, b) => sum + b.total, 0);
 
   const totalRevenue = cashSales + transferSales;
+  const totalDiscount = validBills.reduce((sum, b) => sum + (b.discount_amount ?? 0), 0);
 
   const activeCashEntries = cashEntries.filter((e) => e.status === 'active');
   const totalIn = activeCashEntries
@@ -491,8 +492,13 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
                     placeholder="Nhập số tiền đếm được..."
                     value={countedCashStr}
                     onChange={(e) => {
-                      const parsed = parseVND(e.target.value);
-                      setCountedCashStr(parsed > 0 ? formatVND(parsed, false) : '');
+                      const rawDigits = e.target.value.replace(/[^\d]/g, '');
+                      if (rawDigits === '') {
+                        setCountedCashStr('');
+                        return;
+                      }
+                      const parsed = parseInt(rawDigits, 10);
+                      setCountedCashStr(formatVND(parsed, false));
                     }}
                     className="w-full min-h-[44px] px-3 py-2 bg-surface border border-line-strong rounded-[6px] font-semibold text-sm text-ink focus:outline-none focus:border-brand tabular-nums"
                   />
@@ -553,10 +559,17 @@ export const DaySummary: React.FC<DaySummaryProps> = ({ settings }) => {
 
           {/* Section: Items Sold Table */}
           <div className="space-y-2">
-            <h3 className="font-semibold text-ink text-sm flex items-center gap-1.5">
-              <ItemIcon className="w-4 h-4 text-ink-muted" />
-              <span>Bảng {industry.itemsSoldTitle.toLowerCase()} ({itemsSold.length})</span>
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-semibold text-ink text-sm flex items-center gap-1.5">
+                <ItemIcon className="w-4 h-4 text-ink-muted" />
+                <span>Bảng {industry.itemsSoldTitle.toLowerCase()} ({itemsSold.length})</span>
+              </h3>
+              {totalDiscount > 0 && (
+                <span className="text-xs text-ink-muted tabular-nums">
+                  * Doanh số từng món tính theo giá gốc (tổng giảm giá kỳ này: -{formatVND(totalDiscount)})
+                </span>
+              )}
+            </div>
 
             {isLoading ? (
               <p className="text-xs text-ink-muted">Đang tải dữ liệu...</p>

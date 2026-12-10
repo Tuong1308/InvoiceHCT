@@ -454,8 +454,8 @@ export async function exportReportXlsx(params: ExportReportXlsxParams): Promise<
     'STT',
     industry.itemNameLabel,
     'SL bán',
-    'Doanh thu (VND)',
-    '% doanh thu',
+    'Doanh số gốc (VND)',
+    '% doanh số',
   ]);
   itemsHeader.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
   itemsHeader.getCell(2).alignment = { horizontal: 'left', vertical: 'middle' };
@@ -508,6 +508,15 @@ export async function exportReportXlsx(params: ExportReportXlsxParams): Promise<
   itemsTotalRow.getCell(3).numFmt = QTY_FMT;
   itemsTotalRow.getCell(4).numFmt = MONEY_FMT;
   itemsTotalRow.getCell(5).numFmt = PCT_FMT;
+
+  if (totalDiscount > 0) {
+    itemsSheet.addRow([]);
+    const noteRow = itemsSheet.addRow([
+      '',
+      `Ghi chú: Doanh số từng món tính theo giá gốc trước giảm giá (tổng giảm giá kỳ này: -${totalDiscount.toLocaleString('vi-VN')}đ). Doanh thu thực thu sau giảm xem tại sheet Tổng quan / Hoá đơn.`,
+    ]);
+    noteRow.getCell(2).font = { name: 'Arial', size: 9, italic: true, color: { argb: COLOR_MUTED } };
+  }
 
   autoFitColumns(itemsSheet);
   applyPrintSetup(itemsSheet, settings.shop_name, 'portrait', '1:1');

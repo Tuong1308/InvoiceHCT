@@ -4,6 +4,7 @@ import { api } from '../../lib/api';
 import { matchesVietnameseSearch } from '../../lib/search';
 import { getIndustryConfig } from '../../lib/industry';
 import { resolveShopTheme, getShopLogo } from '../../lib/theme';
+import { useCartStore } from '../../stores/cart';
 import { CategorySidebar } from './CategorySidebar';
 import { ProductGrid } from './ProductGrid';
 import { CartPanel } from './CartPanel';
@@ -49,6 +50,7 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, shopLogo, onOpen
         const [cats, prods] = await Promise.all([api.getCategories(), api.getProducts()]);
         setCategories(cats);
         setProducts(prods);
+        useCartStore.getState().syncProducts(prods);
         const activeCats = cats.filter((c) => c.active);
         if (activeCats.length > 0 && (!selectedCategoryId || !activeCats.some((c) => c.id === selectedCategoryId))) {
           setSelectedCategoryId(activeCats[0].id);

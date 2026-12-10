@@ -96,9 +96,9 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
     }
   }, [isOpen]);
 
-  // Generate VietQR code when in transfer mode
+  // Generate VietQR code when in transfer mode and total > 0
   useEffect(() => {
-    if (isOpen && method === 'transfer' && shopSettings.account_no && shopSettings.bank_bin) {
+    if (isOpen && method === 'transfer' && total > 0 && shopSettings.account_no && shopSettings.bank_bin) {
       const qrString = buildVietQRString({
         bin: shopSettings.bank_bin,
         accountNo: shopSettings.account_no,
@@ -116,6 +116,8 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
       })
         .then((url) => setQrDataUrl(url))
         .catch((err) => console.error('QR code generation error:', err));
+    } else {
+      setQrDataUrl('');
     }
   }, [isOpen, method, shopSettings, total]);
 
@@ -344,7 +346,11 @@ export const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row items-center gap-4 p-4 bg-surface-muted border border-line rounded-[6px]">
                 <div className="w-40 h-40 bg-surface p-2 rounded-[6px] border border-line flex items-center justify-center shrink-0">
-                  {qrDataUrl ? (
+                  {total <= 0 ? (
+                    <span className="text-xs text-ink-muted text-center px-2">
+                      Đơn 0đ không cần quét mã QR
+                    </span>
+                  ) : qrDataUrl ? (
                     <img src={qrDataUrl} alt="VietQR" className="w-full h-full object-contain" />
                   ) : (
                     <Loader2 className="w-6 h-6 text-ink-muted animate-spin" />

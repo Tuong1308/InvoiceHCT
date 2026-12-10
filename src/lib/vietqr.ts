@@ -40,7 +40,9 @@ export interface VietQROptions {
  * Builds the EMVCo string for VietQR
  */
 export function buildVietQRString(options: VietQROptions): string {
-  const { bin, accountNo, amount, memo } = options;
+  const { amount, memo } = options;
+  const bin = options.bin.replace(/\s+/g, '');
+  const accountNo = options.accountNo.replace(/\s+/g, '');
 
   // Tag 00: Payload Format Indicator = '01'
   const tag00 = formatTLV('00', '01');

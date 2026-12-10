@@ -329,10 +329,20 @@ export const api = {
 
     const code = `${prefix}-${String(currentSeq).padStart(3, '0')}`;
 
+    if (!payload.items || payload.items.length === 0) {
+      throw new Error('Đơn hàng phải có ít nhất 1 món');
+    }
+    if (discountPercent < 0 || discountPercent > 100) {
+      throw new Error('Phần trăm giảm giá phải từ 0 đến 100');
+    }
+
     let subtotal = 0;
     const newItems: BillItem[] = [];
 
     for (const itemInput of payload.items) {
+      if (!Number.isInteger(itemInput.qty) || itemInput.qty <= 0) {
+        throw new Error('Số lượng món phải lớn hơn 0');
+      }
       const prod = products.find((p) => p.id === itemInput.product_id);
       if (!prod) {
         throw new Error(`Món không tồn tại: ${itemInput.product_id}`);
@@ -406,19 +416,34 @@ export const api = {
     }
 
     if (isSupabaseConfigured && supabase) {
-      let query = supabase.from('bills').select('*, items:bill_items(*)').order('created_at', { ascending: false });
-      if (startDate && endDate) {
-        query = query.gte('business_date', startDate).lte('business_date', endDate);
-      } else if (singleDate) {
-        query = query.eq('business_date', singleDate);
-      }
-      if (filterMethod && filterMethod !== 'all') query = query.eq('payment_method', filterMethod);
-      if (filterStatus && filterStatus !== 'all') query = query.eq('status', filterStatus);
-      if (searchCode && searchCode.trim()) query = query.ilike('code', `%${searchCode.trim()}%`);
+      const PAGE_SIZE = 1000;
+      const allRows: BillWithItems[] = [];
+      let from = 0;
 
-      const { data, error } = await query;
-      if (error) throw error;
-      return (data || []) as BillWithItems[];
+      while (true) {
+        let query = supabase
+          .from('bills')
+          .select('*, items:bill_items(*)')
+          .order('created_at', { ascending: false })
+          .range(from, from + PAGE_SIZE - 1);
+        if (startDate && endDate) {
+          query = query.gte('business_date', startDate).lte('business_date', endDate);
+        } else if (singleDate) {
+          query = query.eq('business_date', singleDate);
+        }
+        if (filterMethod && filterMethod !== 'all') query = query.eq('payment_method', filterMethod);
+        if (filterStatus && filterStatus !== 'all') query = query.eq('status', filterStatus);
+        if (searchCode && searchCode.trim()) query = query.ilike('code', `%${searchCode.trim()}%`);
+
+        const { data, error } = await query;
+        if (error) throw error;
+        const batch = (data || []) as BillWithItems[];
+        allRows.push(...batch);
+        if (batch.length < PAGE_SIZE) break;
+        from += PAGE_SIZE;
+      }
+
+      return allRows;
     }
 
     let bills = getFromStorage<Bill[]>(STORAGE_KEYS.BILLS, []);
@@ -513,15 +538,30 @@ export const api = {
     }
 
     if (isSupabaseConfigured && supabase) {
-      let query = supabase.from('cash_entries').select('*').order('created_at', { ascending: false });
-      if (startDate && endDate) {
-        query = query.gte('business_date', startDate).lte('business_date', endDate);
-      } else if (singleDate) {
-        query = query.eq('business_date', singleDate);
+      const PAGE_SIZE = 1000;
+      const allRows: CashEntry[] = [];
+      let from = 0;
+
+      while (true) {
+        let query = supabase
+          .from('cash_entries')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .range(from, from + PAGE_SIZE - 1);
+        if (startDate && endDate) {
+          query = query.gte('business_date', startDate).lte('business_date', endDate);
+        } else if (singleDate) {
+          query = query.eq('business_date', singleDate);
+        }
+        const { data, error } = await query;
+        if (error) throw error;
+        const batch = (data || []) as CashEntry[];
+        allRows.push(...batch);
+        if (batch.length < PAGE_SIZE) break;
+        from += PAGE_SIZE;
       }
-      const { data, error } = await query;
-      if (error) throw error;
-      return data || [];
+
+      return allRows;
     }
 
     let entries = getFromStorage<CashEntry[]>(STORAGE_KEYS.CASH_ENTRIES, []);

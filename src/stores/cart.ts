@@ -14,6 +14,7 @@ interface CartState {
   updateQty: (productId: string, qty: number) => void;
   deleteItem: (productId: string) => void;
   clearCart: () => void;
+  syncProducts: (products: Product[]) => void;
   getTotalCount: () => number;
   getTotalAmount: () => number;
   getItemQty: (productId: string) => number;
@@ -74,6 +75,22 @@ export const useCartStore = create<CartState>()(
 
       clearCart: () => {
         set({ items: [] });
+      },
+
+      syncProducts: (products: Product[]) => {
+        if (!products || products.length === 0) return;
+        const productMap = new Map(products.map((p) => [p.id, p]));
+        set((state) => {
+          if (state.items.length === 0) return state;
+          const synced = state.items
+            .map((item) => {
+              const latest = productMap.get(item.product.id);
+              if (!latest || !latest.active) return null;
+              return { ...item, product: latest };
+            })
+            .filter((item): item is CartItem => item !== null);
+          return { items: synced };
+        });
       },
 
       getTotalCount: () => {

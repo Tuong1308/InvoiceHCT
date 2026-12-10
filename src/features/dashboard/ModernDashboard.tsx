@@ -4,6 +4,7 @@ import { api } from '../../lib/api';
 import { formatVND, parseVND } from '../../lib/money';
 import {
   getVietnamBusinessDate,
+  addDaysToYmd,
   formatVietnamTime,
   formatVietnamDate,
 } from '../../lib/date';
@@ -51,6 +52,8 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
   const [bills, setBills] = useState<BillWithItems[]>([]);
   const [cashEntries, setCashEntries] = useState<CashEntry[]>([]);
   const [prevBills, setPrevBills] = useState<BillWithItems[]>([]);
+  const [todayBills, setTodayBills] = useState<BillWithItems[]>([]);
+  const [todayCashEntries, setTodayCashEntries] = useState<CashEntry[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   // Search filter for recent orders
@@ -69,30 +72,22 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
     new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
   );
 
-  // Compute active date range based on period
+  // Compute active date range based on period (strictly in Vietnam YYYY-MM-DD calendar)
   const { startDate, endDate, prevStartDate, prevEndDate, periodLabel } = useMemo(() => {
-    const today = new Date();
-    const formatDate = (d: Date) => d.toISOString().slice(0, 10);
-
     if (period === 'today') {
-      const yesterday = new Date(today);
-      yesterday.setDate(today.getDate() - 1);
+      const yesterdayStr = addDaysToYmd(todayStr, -1);
       return {
         startDate: todayStr,
         endDate: todayStr,
-        prevStartDate: formatDate(yesterday),
-        prevEndDate: formatDate(yesterday),
+        prevStartDate: yesterdayStr,
+        prevEndDate: yesterdayStr,
         periodLabel: `Hôm nay (${formatVietnamDate(todayStr)})`,
       };
     }
 
     if (period === 'yesterday') {
-      const yesterday = new Date(today);
-      yesterday.setDate(today.getDate() - 1);
-      const dayBefore = new Date(today);
-      dayBefore.setDate(today.getDate() - 2);
-      const yStr = formatDate(yesterday);
-      const dbStr = formatDate(dayBefore);
+      const yStr = addDaysToYmd(todayStr, -1);
+      const dbStr = addDaysToYmd(todayStr, -2);
       return {
         startDate: yStr,
         endDate: yStr,
@@ -103,50 +98,40 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
     }
 
     if (period === '7days') {
-      const start = new Date(today);
-      start.setDate(today.getDate() - 6);
-      const prevStart = new Date(today);
-      prevStart.setDate(today.getDate() - 13);
-      const prevEnd = new Date(today);
-      prevEnd.setDate(today.getDate() - 7);
       return {
-        startDate: formatDate(start),
+        startDate: addDaysToYmd(todayStr, -6),
         endDate: todayStr,
-        prevStartDate: formatDate(prevStart),
-        prevEndDate: formatDate(prevEnd),
+        prevStartDate: addDaysToYmd(todayStr, -13),
+        prevEndDate: addDaysToYmd(todayStr, -7),
         periodLabel: '7 ngày qua',
       };
     }
 
     if (period === '30days') {
-      const start = new Date(today);
-      start.setDate(today.getDate() - 29);
-      const prevStart = new Date(today);
-      prevStart.setDate(today.getDate() - 59);
-      const prevEnd = new Date(today);
-      prevEnd.setDate(today.getDate() - 30);
       return {
-        startDate: formatDate(start),
+        startDate: addDaysToYmd(todayStr, -29),
         endDate: todayStr,
-        prevStartDate: formatDate(prevStart),
-        prevEndDate: formatDate(prevEnd),
+        prevStartDate: addDaysToYmd(todayStr, -59),
+        prevEndDate: addDaysToYmd(todayStr, -30),
         periodLabel: '30 ngày qua',
       };
     }
 
     // this_month
-    const y = today.getFullYear();
-    const m = today.getMonth();
-    const firstDay = new Date(y, m, 1);
-    const lastDay = new Date(y, m + 1, 0);
-    const prevMonthFirst = new Date(y, m - 1, 1);
-    const prevMonthLast = new Date(y, m, 0);
+    const [y, m] = todayStr.split('-').map(Number);
+    const monthPrefix = `${y}-${String(m).padStart(2, '0')}`;
+    const lastDayNum = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const prevYear = m === 1 ? y - 1 : y;
+    const prevMonth = m === 1 ? 12 : m - 1;
+    const prevPrefix = `${prevYear}-${String(prevMonth).padStart(2, '0')}`;
+    const prevLastDayNum = new Date(Date.UTC(prevYear, prevMonth, 0)).getUTCDate();
+
     return {
-      startDate: formatDate(firstDay),
-      endDate: formatDate(lastDay),
-      prevStartDate: formatDate(prevMonthFirst),
-      prevEndDate: formatDate(prevMonthLast),
-      periodLabel: `Tháng ${m + 1}/${y}`,
+      startDate: `${monthPrefix}-01`,
+      endDate: `${monthPrefix}-${String(lastDayNum).padStart(2, '0')}`,
+      prevStartDate: `${prevPrefix}-01`,
+      prevEndDate: `${prevPrefix}-${String(prevLastDayNum).padStart(2, '0')}`,
+      periodLabel: `Tháng ${m}/${y}`,
     };
   }, [period, todayStr]);
 
@@ -154,15 +139,20 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
   const fetchData = async () => {
     try {
       setIsLoading(true);
-      const [b, c, pb, dn] = await Promise.all([
+      const isTodayOnly = startDate === todayStr && endDate === todayStr;
+      const [b, c, pb, dn, tb, tc] = await Promise.all([
         api.getBills({ startDate, endDate }),
         api.getCashEntries({ startDate, endDate }),
         api.getBills({ startDate: prevStartDate, endDate: prevEndDate }),
         api.getDayNote(todayStr),
+        isTodayOnly ? Promise.resolve(null) : api.getBills(todayStr),
+        isTodayOnly ? Promise.resolve(null) : api.getCashEntries(todayStr),
       ]);
       setBills(b);
       setCashEntries(c);
       setPrevBills(pb);
+      setTodayBills(tb ?? b);
+      setTodayCashEntries(tc ?? c);
       setLastUpdatedTime(
         new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
       );
@@ -292,9 +282,21 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
     return result.slice(0, 7); // Display top 7 recent orders
   }, [bills, searchQuery]);
 
+  // Today's net cash specifically for "Kiểm két & Chốt ca" (always scoped to todayStr)
+  const todayCashSales = todayBills
+    .filter((b) => b.status === 'paid' && b.payment_method === 'cash')
+    .reduce((sum, b) => sum + b.total, 0);
+  const todayCashIn = todayCashEntries
+    .filter((e) => e.status === 'active' && e.type === 'in')
+    .reduce((sum, e) => sum + e.amount, 0);
+  const todayCashOut = todayCashEntries
+    .filter((e) => e.status === 'active' && e.type === 'out')
+    .reduce((sum, e) => sum + e.amount, 0);
+  const todayNetCash = todayCashSales + todayCashIn - todayCashOut;
+
   // Drawer Reconciliation calculation
-  const countedCash = countedCashStr ? parseVND(countedCashStr) : null;
-  const discrepancy = countedCash !== null ? countedCash - netCash : null;
+  const countedCash = countedCashStr !== '' ? parseVND(countedCashStr) : null;
+  const discrepancy = countedCash !== null ? countedCash - todayNetCash : null;
 
   const handleSaveDayNote = async () => {
     if (countedCash === null) {
@@ -831,8 +833,8 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
 
               <div className="space-y-3 pt-1">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-ink-muted">Tiền mặt hệ thống</span>
-                  <span className="font-semibold text-ink tabular-nums">{formatVND(netCash)}</span>
+                  <span className="text-ink-muted">Tiền mặt hệ thống (hôm nay)</span>
+                  <span className="font-semibold text-ink tabular-nums">{formatVND(todayNetCash)}</span>
                 </div>
 
                 <div>
@@ -845,8 +847,13 @@ export const ModernDashboard: React.FC<ModernDashboardProps> = ({
                     placeholder="Nhập số tiền đếm được..."
                     value={countedCashStr}
                     onChange={(e) => {
-                      const parsed = parseVND(e.target.value);
-                      setCountedCashStr(parsed > 0 ? formatVND(parsed, false) : '');
+                      const rawDigits = e.target.value.replace(/[^\d]/g, '');
+                      if (rawDigits === '') {
+                        setCountedCashStr('');
+                        return;
+                      }
+                      const parsed = parseInt(rawDigits, 10);
+                      setCountedCashStr(formatVND(parsed, false));
                     }}
                     className="w-full min-h-[44px] px-3 py-2 bg-surface border border-line-strong rounded-[6px] text-sm font-semibold text-ink focus:outline-none focus:border-brand tabular-nums"
                   />
