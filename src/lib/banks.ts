@@ -12,7 +12,7 @@ export const VIETNAM_BANKS: BankInfo[] = [
   { bin: '970418', shortName: 'BIDV', name: 'Ngân hàng TMCP Đầu tư và Phát triển Việt Nam' },
   { bin: '970416', shortName: 'ACB', name: 'Ngân hàng TMCP Á Châu' },
   { bin: '970432', shortName: 'VPBank', name: 'Ngân hàng TMCP Việt Nam Thịnh Vượng' },
-  { bin: '970458', shortName: 'TPBank', name: 'Ngân hàng TMCP Tiên Phong' },
+  { bin: '970423', shortName: 'TPBank', name: 'Ngân hàng TMCP Tiên Phong' },
   { bin: '970403', shortName: 'Sacombank', name: 'Ngân hàng TMCP Sài Gòn Thương Tín' },
   { bin: '970437', shortName: 'HDBank', name: 'Ngân hàng TMCP Phát triển TP.HCM' },
   { bin: '970441', shortName: 'VIB', name: 'Ngân hàng TMCP Quốc tế Việt Nam' },

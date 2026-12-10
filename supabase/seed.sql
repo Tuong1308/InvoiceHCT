@@ -51,10 +51,10 @@ values (
   'TIỆM NƯỚC & BÁNH HCT',
   '123 Đường Số 8, P. Linh Trung, TP. Thủ Đức',
   '0909 123 456',
-  '970436',
-  'Vietcombank',
-  '0123456789',
-  'NGUYEN VAN A',
+  '970407',
+  'Techcombank',
+  '80907027747',
+  'NGUYEN MANH THUONG QUAN',
   'Cảm ơn và hẹn gặp lại quý khách!',
   '80mm'
 )
