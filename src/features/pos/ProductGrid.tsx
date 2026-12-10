@@ -3,17 +3,19 @@ import { Product, BusinessType } from '../../types/database';
 import { ProductCard } from './ProductCard';
 import { useCartStore } from '../../stores/cart';
 import { getIndustryConfig } from '../../lib/industry';
+import { getShopLogo } from '../../lib/theme';
 
 interface ProductGridProps {
   products: Product[];
   isLoading?: boolean;
   businessType?: BusinessType;
+  logoSrc?: string;
 }
 
-export const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading, businessType }) => {
+export const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading, businessType, logoSrc }) => {
   const { addItem, removeItem, getItemQty } = useCartStore();
   const industry = getIndustryConfig(businessType);
-  const isFashion = businessType === 'fashion';
+  const resolvedLogo = logoSrc || getShopLogo({ businessType, theme: 'default' });
 
   if (isLoading) {
     return (
@@ -29,8 +31,8 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading, b
     return (
       <div className="flex flex-col items-center justify-center p-12 text-ink-muted text-center">
         <img
-          src={isFashion ? '/stereotype-logo.jpg' : '/hct-logo.jpg'}
-          alt={isFashion ? 'Stereotype' : 'HCT'}
+          src={resolvedLogo}
+          alt={industry.defaultShopName}
           className="w-12 h-12 rounded-[6px] object-cover border border-line mb-3 opacity-85"
         />
         <p className="font-medium text-sm text-ink">{industry.emptyItemsText}</p>

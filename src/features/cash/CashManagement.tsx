@@ -384,7 +384,7 @@ export const CashManagement: React.FC = () => {
                 type="button"
                 disabled={isVoiding}
                 onClick={handleVoid}
-                className="min-h-[40px] px-3.5 py-1.5 text-xs font-medium rounded-[6px] bg-danger text-brand-ink cursor-pointer"
+                className="min-h-[40px] px-3.5 py-1.5 text-xs font-medium rounded-[6px] bg-danger text-white cursor-pointer"
               >
                 {isVoiding ? 'Đang hủy...' : 'Xác nhận hủy'}
               </button>

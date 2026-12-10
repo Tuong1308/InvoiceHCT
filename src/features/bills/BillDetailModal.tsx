@@ -108,7 +108,7 @@ export const BillDetailModal: React.FC<BillDetailModalProps> = ({
                 type="button"
                 disabled={isVoiding}
                 onClick={handleVoid}
-                className="min-h-[40px] px-3.5 py-1.5 rounded-[6px] bg-danger text-brand-ink text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-3.5 py-1.5 rounded-[6px] bg-danger text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer"
               >
                 {isVoiding && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Hủy hóa đơn</span>

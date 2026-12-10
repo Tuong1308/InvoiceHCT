@@ -13,6 +13,7 @@ import { ShopSettingsPage } from '../features/settings/ShopSettingsPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import { ShopOnboarding } from '../features/auth/ShopOnboarding';
 import { getIndustryConfig } from '../lib/industry';
+import { resolveShopTheme, getShopLogo } from '../lib/theme';
 import { useCartStore } from '../stores/cart';
 import {
   ShoppingBag,
@@ -45,6 +46,10 @@ export const App: React.FC = () => {
   const [needsOnboarding, setNeedsOnboarding] = useState<boolean>(false);
   const [activeScreen, setActiveScreen] = useState<Screen>('pos');
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
+  const [authMeta, setAuthMeta] = useState<{ email: string | null; theme: string | null }>({
+    email: null,
+    theme: null,
+  });
 
   const [shopSettings, setShopSettings] = useState<ShopSettings>({
     id: 1,
@@ -70,31 +75,63 @@ export const App: React.FC = () => {
     }
   };
 
-  // Sync industry theme attribute and favicon to document root
+  const shopTheme = resolveShopTheme({
+    userTheme: authMeta.theme,
+    userEmail: authMeta.email,
+    shopName: shopSettings.shop_name,
+  });
+  const shopLogo = getShopLogo({
+    businessType: shopSettings.business_type,
+    theme: shopTheme,
+  });
+
+  // Sync industry theme attribute, brand theme, and favicon to document root
   useEffect(() => {
     const isFashionTheme = shopSettings.business_type === 'fashion';
     document.documentElement.setAttribute('data-industry', isFashionTheme ? 'fashion' : 'beverage');
+    document.documentElement.setAttribute('data-theme', shopTheme);
     const iconLink = document.querySelector("link[rel='icon']") as HTMLLinkElement | null;
     if (iconLink) {
-      iconLink.href = isFashionTheme ? '/stereotype-logo.jpg' : '/hct-logo.jpg';
+      iconLink.href = shopLogo;
     }
     if (shopSettings.shop_name) {
       document.title = shopSettings.shop_name;
     }
-  }, [shopSettings.business_type, shopSettings.shop_name]);
+  }, [shopSettings.business_type, shopSettings.shop_name, shopTheme, shopLogo]);
+
+  const syncAuthMetaFromSession = async (): Promise<boolean> => {
+    if (isSupabaseConfigured && supabase) {
+      const { data } = await supabase.auth.getSession();
+      const user = data.session?.user;
+      setAuthMeta({
+        email: user?.email ?? null,
+        theme: (user?.user_metadata?.theme as string | undefined) ?? null,
+      });
+      return Boolean(data.session);
+    }
+
+    const raw = localStorage.getItem('pos_auth_session');
+    if (!raw) {
+      setAuthMeta({ email: null, theme: null });
+      return false;
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      setAuthMeta({
+        email: parsed?.email ?? null,
+        theme: parsed?.theme ?? null,
+      });
+    } catch {
+      setAuthMeta({ email: null, theme: null });
+    }
+    return true;
+  };
 
   // Check Auth State on mount
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        let loggedIn = false;
-        if (isSupabaseConfigured && supabase) {
-          const { data } = await supabase.auth.getSession();
-          loggedIn = Boolean(data.session);
-        } else {
-          const session = localStorage.getItem('pos_auth_session');
-          loggedIn = Boolean(session);
-        }
+        const loggedIn = await syncAuthMetaFromSession();
         setIsAuthenticated(loggedIn);
         if (loggedIn) {
           await loadShopForCurrentUser();
@@ -110,6 +147,7 @@ export const App: React.FC = () => {
 
   const handleLoginSuccess = async () => {
     useCartStore.getState().clearCart();
+    await syncAuthMetaFromSession();
     setIsAuthenticated(true);
     setActiveScreen('pos');
     await loadShopForCurrentUser();
@@ -122,6 +160,7 @@ export const App: React.FC = () => {
       localStorage.removeItem('pos_auth_session');
     }
     useCartStore.getState().clearCart();
+    setAuthMeta({ email: null, theme: null });
     setIsAuthenticated(false);
     setNeedsOnboarding(false);
     setIsDrawerOpen(false);
@@ -151,6 +190,8 @@ export const App: React.FC = () => {
   if (needsOnboarding) {
     return (
       <ShopOnboarding
+        userEmail={authMeta.email}
+        userTheme={authMeta.theme}
         onComplete={(newSettings) => {
           setShopSettings(newSettings);
           setNeedsOnboarding(false);
@@ -179,6 +220,7 @@ export const App: React.FC = () => {
   return (
     <div
       data-industry={shopSettings.business_type === 'fashion' ? 'fashion' : 'beverage'}
+      data-theme={shopTheme}
       className="flex h-screen w-screen bg-canvas text-ink overflow-hidden font-sans"
     >
       {/* Drawer Overlay Backdrop */}
@@ -200,7 +242,7 @@ export const App: React.FC = () => {
           <div className="px-4 py-3.5 border-b border-line flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
-                src={isFashion ? '/stereotype-logo.jpg' : '/hct-logo.jpg'}
+                src={shopLogo}
                 alt={shopSettings.shop_name}
                 className="w-9 h-9 rounded-[6px] object-cover border border-line shrink-0"
               />
@@ -272,6 +314,7 @@ export const App: React.FC = () => {
         {activeScreen === 'pos' && (
           <PosView
             shopSettings={shopSettings}
+            shopLogo={shopLogo}
             onOpenDrawer={() => setIsDrawerOpen(true)}
           />
         )}

@@ -42,6 +42,21 @@
     --color-brand-ink: #FFFFFF;
   }
 
+  [data-theme="butterman"] {
+    --color-canvas: #FAF8F2;
+    --color-surface: #FFFFFF;
+    --color-surface-muted: #F3EFE2;
+    --color-ink: #141210;
+    --color-ink-muted: #5C5549;
+    --color-line: #E6DFC8;
+    --color-line-strong: #D1C6A5;
+
+    --color-brand: #F4C424;
+    --color-brand-hover: #DDA80E;
+    --color-brand-soft: #FEF8DF;
+    --color-brand-ink: #141210;
+  }
+
   * {
     -webkit-tap-highlight-color: transparent;
   }
@@ -56,6 +71,10 @@
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
+}
+
+[data-theme="butterman"] .text-brand {
+  color: #141210;
 }
 
 @media (prefers-reduced-motion: reduce) {

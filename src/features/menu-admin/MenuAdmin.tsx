@@ -503,7 +503,7 @@ export const MenuAdmin: React.FC<MenuAdminProps> = ({ businessType }) => {
                         onClick={() =>
                           setEditingProduct({ ...editingProduct, image_url: null })
                         }
-                        className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-danger text-brand-ink flex items-center justify-center cursor-pointer"
+                        className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-danger text-white flex items-center justify-center cursor-pointer"
                         aria-label="Xóa ảnh"
                       >
                         <X className="w-3.5 h-3.5" />

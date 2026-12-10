@@ -3,6 +3,7 @@ import { BillWithItems, CashEntry, ShopSettings } from '../types/database';
 import { IndustryConfig } from './industry';
 import { formatVietnamDateTime } from './date';
 import { removeVietnameseTones } from './search';
+import { resolveShopTheme } from './theme';
 
 export interface SoldItemSummary {
   name: string;
@@ -227,7 +228,13 @@ export async function exportReportXlsx(params: ExportReportXlsxParams): Promise<
     closingNote,
   } = params;
 
-  const brandArgb = settings.business_type === 'fashion' ? 'FFB91C1C' : 'FF3399CC';
+  const shopTheme = resolveShopTheme({ shopName: settings.shop_name });
+  const brandArgb =
+    shopTheme === 'butterman'
+      ? 'FF141210'
+      : settings.business_type === 'fashion'
+        ? 'FFB91C1C'
+        : 'FF3399CC';
 
   const workbook: ExcelJS.Workbook = new ExcelJSClass.Workbook();
   workbook.creator = settings.shop_name || 'POS';

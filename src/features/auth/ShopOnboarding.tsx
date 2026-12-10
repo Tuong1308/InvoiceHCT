@@ -1,16 +1,29 @@
 import React, { useState } from 'react';
 import { BusinessType, ShopSettings } from '../../types/database';
 import { api } from '../../lib/api';
+import { resolveShopTheme, getShopLogo } from '../../lib/theme';
 import { Coffee, Shirt, Loader2, LogOut } from 'lucide-react';
 
 interface ShopOnboardingProps {
+  userEmail?: string | null;
+  userTheme?: string | null;
   onComplete: (settings: ShopSettings) => void;
   onLogout: () => void;
 }
 
-export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLogout }) => {
-  const [businessType, setBusinessType] = useState<BusinessType>('fashion');
-  const [shopName, setShopName] = useState<string>('HCT FASHION STORE');
+export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({
+  userEmail,
+  userTheme,
+  onComplete,
+  onLogout,
+}) => {
+  const isButtermanDefault = resolveShopTheme({ userTheme, userEmail }) === 'butterman';
+  const [businessType, setBusinessType] = useState<BusinessType>(
+    isButtermanDefault ? 'beverage' : 'fashion'
+  );
+  const [shopName, setShopName] = useState<string>(
+    isButtermanDefault ? 'BƠ by butterman' : 'HCT FASHION STORE'
+  );
   const [phone, setPhone] = useState<string>('0909 123 456');
   const [address, setAddress] = useState<string>('TP. Hồ Chí Minh');
   const [withSampleData, setWithSampleData] = useState<boolean>(true);
@@ -51,14 +64,21 @@ export const ShopOnboarding: React.FC<ShopOnboardingProps> = ({ onComplete, onLo
     }
   };
 
+  const shopTheme = resolveShopTheme({ userTheme, userEmail, shopName });
+  const shopLogo = getShopLogo({ businessType, theme: shopTheme });
+
   return (
-    <div data-industry={businessType} className="min-h-screen bg-canvas flex items-center justify-center p-4">
+    <div
+      data-industry={businessType}
+      data-theme={shopTheme}
+      className="min-h-screen bg-canvas flex items-center justify-center p-4"
+    >
       <div className="w-full max-w-xl bg-surface rounded-[6px] border border-line overflow-hidden">
         {/* Header */}
         <div className="px-6 py-5 border-b border-line flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img
-              src={businessType === 'fashion' ? '/stereotype-logo.jpg' : '/hct-logo.jpg'}
+              src={shopLogo}
               alt="Shop Logo"
               className="w-10 h-10 rounded-[6px] object-cover border border-line shrink-0"
             />

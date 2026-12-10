@@ -3,6 +3,7 @@ import { Category, Product, ShopSettings, BillWithItems } from '../../types/data
 import { api } from '../../lib/api';
 import { matchesVietnameseSearch } from '../../lib/search';
 import { getIndustryConfig } from '../../lib/industry';
+import { resolveShopTheme, getShopLogo } from '../../lib/theme';
 import { CategorySidebar } from './CategorySidebar';
 import { ProductGrid } from './ProductGrid';
 import { CartPanel } from './CartPanel';
@@ -14,11 +15,18 @@ import { Search, Menu, X, CheckCircle2 } from 'lucide-react';
 
 interface PosViewProps {
   shopSettings: ShopSettings;
+  shopLogo?: string;
   onOpenDrawer: () => void;
 }
 
-export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) => {
+export const PosView: React.FC<PosViewProps> = ({ shopSettings, shopLogo, onOpenDrawer }) => {
   const industry = getIndustryConfig(shopSettings.business_type);
+  const resolvedLogo =
+    shopLogo ||
+    getShopLogo({
+      businessType: shopSettings.business_type,
+      theme: resolveShopTheme({ shopName: shopSettings.shop_name }),
+    });
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -131,7 +139,7 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
             <span className="text-xs text-ink-muted">Bán tại quầy</span>
           </div>
           <img
-            src={shopSettings.business_type === 'fashion' ? '/stereotype-logo.jpg' : '/hct-logo.jpg'}
+            src={resolvedLogo}
             alt={shopSettings.shop_name}
             className="w-9 h-9 rounded-[6px] object-cover border border-line shrink-0"
           />
@@ -157,6 +165,7 @@ export const PosView: React.FC<PosViewProps> = ({ shopSettings, onOpenDrawer }) 
             products={displayedProducts}
             isLoading={isLoading}
             businessType={shopSettings.business_type}
+            logoSrc={resolvedLogo}
           />
         </main>
 

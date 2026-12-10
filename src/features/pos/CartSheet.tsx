@@ -124,7 +124,7 @@ export const CartSheet: React.FC<CartSheetProps> = ({ isOpen, onClose, onCheckou
                     setShowConfirmClear(false);
                     onClose();
                   }}
-                  className="min-h-[36px] px-3 py-1.5 text-xs font-medium text-brand-ink bg-danger rounded-[6px] cursor-pointer"
+                  className="min-h-[36px] px-3 py-1.5 text-xs font-medium text-white bg-danger rounded-[6px] cursor-pointer"
                 >
                   Xóa
                 </button>
