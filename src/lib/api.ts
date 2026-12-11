@@ -301,7 +301,8 @@ export const api = {
         p_cash_received: payload.cash_received ?? null,
         p_items: payload.items,
       };
-      if (discountPercent > 0) {
+      const hasItemSizes = payload.items.some((item) => item.size?.trim());
+      if (discountPercent > 0 || hasItemSizes) {
         rpcParams.p_discount_percent = discountPercent;
       }
       const { data, error } = await supabase.rpc('create_bill', rpcParams);
@@ -348,12 +349,13 @@ export const api = {
         throw new Error(`Món không tồn tại: ${itemInput.product_id}`);
       }
       const lineTotal = prod.price * itemInput.qty;
+      const size = itemInput.size?.trim();
       subtotal += lineTotal;
       newItems.push({
         id: crypto.randomUUID(),
         bill_id: payload.id,
         product_id: prod.id,
-        name_snapshot: itemInput.size ? `${prod.name} (Size ${itemInput.size})` : prod.name,
+        name_snapshot: size ? `${prod.name} (Size ${size})` : prod.name,
         price_snapshot: prod.price,
         qty: itemInput.qty,
         line_total: lineTotal,

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BillWithItems, ShopSettings } from '../../types/database';
 import { api } from '../../lib/api';
+import { splitBillItemName } from '../../lib/billItem';
 import { formatVND } from '../../lib/money';
 import { getVietnamBusinessDate, formatVietnamTime } from '../../lib/date';
 import { BillDetailModal } from './BillDetailModal';
@@ -11,6 +12,7 @@ interface BillHistoryProps {
 }
 
 export const BillHistory: React.FC<BillHistoryProps> = ({ settings }) => {
+  const isFashion = settings.business_type === 'fashion';
   const [date, setDate] = useState<string>(getVietnamBusinessDate());
   const [filterMethod, setFilterMethod] = useState<string>('all');
   const [filterStatus, setFilterStatus] = useState<string>('all');
@@ -165,6 +167,22 @@ export const BillHistory: React.FC<BillHistoryProps> = ({ settings }) => {
                           </span>
                         )}
                       </div>
+                      {isFashion && bill.items.length > 0 && (
+                        <ul className="mt-1.5 space-y-0.5 text-xs text-ink">
+                          {bill.items.map((item) => {
+                            const { name, size } = splitBillItemName(item.name_snapshot);
+
+                            return (
+                              <li key={item.id}>
+                                {item.qty}× {name}{' '}
+                                <span className="font-medium text-ink-muted">
+                                  · {size ? `Size ${size}` : 'Chưa ghi size'}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
                     </div>
                   </div>
 

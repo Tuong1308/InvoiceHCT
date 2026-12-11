@@ -1,6 +1,7 @@
 import { useEffect, useState, forwardRef } from 'react';
 import QRCode from 'qrcode';
 import { BillWithItems, ShopSettings } from '../../types/database';
+import { splitBillItemName } from '../../lib/billItem';
 import { formatVND } from '../../lib/money';
 import { formatVietnamDateTime } from '../../lib/date';
 import { buildVietQRString } from '../../lib/vietqr';
@@ -32,6 +33,7 @@ export const BillPrint = forwardRef<HTMLDivElement, BillPrintProps>(({ bill, set
   }, [bill, settings]);
 
   const isVoid = bill.status === 'void';
+  const isFashion = settings.business_type === 'fashion';
   const paperWidth = settings.bill_paper_size === '80mm' ? 'max-w-[80mm]' : 'max-w-[148mm]';
 
   return (
@@ -88,16 +90,26 @@ export const BillPrint = forwardRef<HTMLDivElement, BillPrintProps>(({ bill, set
           </tr>
         </thead>
         <tbody>
-          {bill.items.map((item) => (
-            <tr key={item.id} className="border-b border-stone-100">
-              <td className="py-1 pr-1 font-medium leading-tight">
-                {item.name_snapshot}
-              </td>
-              <td className="py-1 px-1 text-center font-bold">{item.qty}</td>
-              <td className="py-1 px-1 text-right">{formatVND(item.price_snapshot, false)}</td>
-              <td className="py-1 pl-1 text-right font-bold">{formatVND(item.line_total, false)}</td>
-            </tr>
-          ))}
+          {bill.items.map((item) => {
+            const { name, size } = isFashion
+              ? splitBillItemName(item.name_snapshot)
+              : { name: item.name_snapshot, size: null };
+
+            return (
+              <tr key={item.id} className="border-b border-stone-100">
+                <td className="py-1 pr-1 font-medium leading-tight">
+                  {name}
+                  {size && <span className="block font-semibold">Size {size}</span>}
+                  {isFashion && !size && (
+                    <span className="block text-stone-600 print:hidden">Chưa ghi size</span>
+                  )}
+                </td>
+                <td className="py-1 px-1 text-center font-bold">{item.qty}</td>
+                <td className="py-1 px-1 text-right">{formatVND(item.price_snapshot, false)}</td>
+                <td className="py-1 pl-1 text-right font-bold">{formatVND(item.line_total, false)}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
 
